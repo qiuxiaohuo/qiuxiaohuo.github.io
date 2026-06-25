@@ -22,21 +22,20 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="参考文献: Gilbert Strang, Introduction to applied mathematics 解析函数在曲线上的积分: Cauchy 定理 首先, 先计算一些简单的复积分例子做一下热身: 例 1 函数 \(f(z) &#x3D; z^2\) 在圆 \(\odot:z&#x3D;Re^{i \theta}\) 上的积分为 \[ \int_{\odot} f(z) ~\mathrm{d}z &#x3D; \i">
+    <meta name="description" content="这篇文档整理了一些复积分中的定理和公式，主要参考文献是 Gilbert Strang，Introduction to applied mathematics。 Cauchy 定理 首先计算一些简单的复积分例子热一下身： 例 1 函数 \(f(z) &#x3D; z^2\) 在圆 \(\odot:z&#x3D;Re^{i \theta}\) 上的积分为 \[ \int_{\odot} f(z) ~\mathrm{d}z">
 <meta property="og:type" content="article">
 <meta property="og:title" content="一些复积分中的定理和公式">
 <meta property="og:url" content="http://qiuxiaohuo.github.io/math/%E4%B8%80%E4%BA%9B%E5%A4%8D%E7%A7%AF%E5%88%86%E4%B8%AD%E7%9A%84%E5%AE%9A%E7%90%86%E5%92%8C%E5%85%AC%E5%BC%8F/index.html">
 <meta property="og:site_name" content="邱小伙的博客">
-<meta property="og:description" content="参考文献: Gilbert Strang, Introduction to applied mathematics 解析函数在曲线上的积分: Cauchy 定理 首先, 先计算一些简单的复积分例子做一下热身: 例 1 函数 \(f(z) &#x3D; z^2\) 在圆 \(\odot:z&#x3D;Re^{i \theta}\) 上的积分为 \[ \int_{\odot} f(z) ~\mathrm{d}z &#x3D; \i">
+<meta property="og:description" content="这篇文档整理了一些复积分中的定理和公式，主要参考文献是 Gilbert Strang，Introduction to applied mathematics。 Cauchy 定理 首先计算一些简单的复积分例子热一下身： 例 1 函数 \(f(z) &#x3D; z^2\) 在圆 \(\odot:z&#x3D;Re^{i \theta}\) 上的积分为 \[ \int_{\odot} f(z) ~\mathrm{d}z">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://raw.githubusercontent.com/qiuxiaohuo/picgo-bed/main/figs/202405261829260.png">
 <meta property="article:published_time" content="2024-05-26T08:48:16.000Z">
-<meta property="article:modified_time" content="2025-10-30T07:48:11.089Z">
+<meta property="article:modified_time" content="2026-06-25T11:10:31.631Z">
 <meta property="article:author" content="Qiu Xiaohuo">
 <meta property="article:tag" content="Cauchy 定理">
 <meta property="article:tag" content="Cauchy 积分公式">
 <meta property="article:tag" content="Liouville 定理">
-<meta property="article:tag" content="Stokes 公式">
 <meta property="article:tag" content="极值原理">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/qiuxiaohuo/picgo-bed/main/figs/202405261829260.png">
@@ -133,7 +132,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -184,8 +183,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A3%E6%9E%90%E5%87%BD%E6%95%B0%E5%9C%A8%E6%9B%B2%E7%BA%BF%E4%B8%8A%E7%9A%84%E7%A7%AF%E5%88%86-cauchy-%E5%AE%9A%E7%90%86"><span class="nav-number">1.</span> <span class="nav-text">解析函数在曲线上的积分:
-Cauchy 定理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BE%8B-1"><span class="nav-number">1.1.</span> <span class="nav-text">例 1</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BE%8B-2"><span class="nav-number">1.2.</span> <span class="nav-text">例 2</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BE%8B-3"><span class="nav-number">1.3.</span> <span class="nav-text">例 3</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#cauchys-theorem"><span class="nav-number">1.4.</span> <span class="nav-text">Cauchy’s Theorem</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E4%BE%8B-4"><span class="nav-number">1.5.</span> <span class="nav-text">例 4</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#cauchy-%E7%A7%AF%E5%88%86%E5%85%AC%E5%BC%8F"><span class="nav-number">2.</span> <span class="nav-text">Cauchy 积分公式</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#cauchys-integral-formula"><span class="nav-number">2.1.</span> <span class="nav-text">Cauchy’s integral formula</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E8%A7%A3%E6%9E%90%E5%87%BD%E6%95%B0%E7%9A%84%E6%9E%81%E5%80%BC%E5%8E%9F%E7%90%86"><span class="nav-number">2.2.</span> <span class="nav-text">解析函数的极值原理</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#liouville-%E5%AE%9A%E7%90%86"><span class="nav-number">2.3.</span> <span class="nav-text">Liouville 定理</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#cauchy-%E5%AE%9A%E7%90%86"><span class="nav-number">1.</span> <span class="nav-text">Cauchy 定理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%81%E5%80%BC%E5%8E%9F%E7%90%86"><span class="nav-number">2.</span> <span class="nav-text">极值原理</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -200,18 +198,18 @@ Cauchy 定理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">47</span>
+          <span class="site-state-item-count">30</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-count">5</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">93</span>
+        <span class="site-state-item-count">69</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -289,7 +287,7 @@ Cauchy 定理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2025-10-30 15:48:11" itemprop="dateModified" datetime="2025-10-30T15:48:11+08:00">2025-10-30</time>
+      <time title="修改时间：2026-06-25 19:10:31" itemprop="dateModified" datetime="2026-06-25T19:10:31+08:00">2026-06-25</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -297,7 +295,7 @@ Cauchy 定理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E5%A4%8D%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">复分析</span></a>
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
         </span>
     </span>
 
@@ -317,21 +315,20 @@ Cauchy 定理</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong><em>参考文献: Gilbert Strang, Introduction to applied
-mathematics</em></strong></p>
-<h2 id="解析函数在曲线上的积分-cauchy-定理">解析函数在曲线上的积分:
-Cauchy 定理</h2>
-<p>首先, 先计算一些简单的复积分例子做一下热身:</p>
-<div class="note primary no-icon"><h5 id="例-1">例 1</h5>
+    <div class="post-body" itemprop="articleBody"><p>这篇文档整理了一些复积分中的定理和公式，主要参考文献是 <em>Gilbert
+Strang，Introduction to applied mathematics</em>。</p>
+<h2 id="cauchy-定理">Cauchy 定理</h2>
+<p>首先计算一些简单的复积分例子热一下身：</p>
+<p><strong>例 1</strong></p>
 <p>函数 <span class="math inline">\(f(z) = z^2\)</span> 在圆 <span
 class="math inline">\(\odot:z=Re^{i \theta}\)</span> 上的积分为 <span
 class="math display">\[
 \int_{\odot} f(z) ~\mathrm{d}z
 = \int_{0}^{2\pi} R^2 e^{i2\theta} i R e^{i\theta} ~\mathrm{d}\theta
 = \frac{R^3}{3} \left. e^{i3\theta}\right|_{0}^{2\pi}
-= 0
+= 0.
 \]</span></p>
-<h5 id="例-2">例 2</h5>
+<p><strong>例 2</strong></p>
 <p>函数 <span class="math inline">\(f(z) = z^{1/2}\)</span> 在圆 <span
 class="math inline">\(\odot:z=Re^{i \theta}\)</span> 上的积分为 <span
 class="math display">\[
@@ -339,235 +336,225 @@ class="math display">\[
 = \int_{0}^{2\pi} R^{1/2} e^{i\theta/2} i R e^{i\theta}
 ~\mathrm{d}\theta
 = \frac{R^{3/2}}{3/2} \left. e^{i3\theta/2}\right|_{0}^{2\pi}
-= -\frac{4}{3}R^{3/2}
+= -\frac{4}{3}R^{3/2}.
 \]</span></p>
-<h5 id="例-3">例 3</h5>
+<p><strong>例 3</strong></p>
 <p>函数 <span class="math inline">\(f(z) = 1/z\)</span> 在圆 <span
 class="math inline">\(\odot:z=Re^{i \theta}\)</span> 上的积分为 <span
 class="math display">\[
 \int_{\odot} f(z) ~\mathrm{d}z
 = \int_{0}^{2\pi} \frac{1}{R e^{i\theta}} i R e^{i\theta}
 ~\mathrm{d}\theta
-= 2\pi i
-\]</span></p>
-</div>
-<span id="more"></span>
-<p>上面的算例当然是特地设计的,
-目的是引出一般的解析函数在闭曲线上的积分定理, 也即 <strong>Cauchy
-定理</strong>:</p>
-<div class="note success no-icon"><h5 id="cauchys-theorem">Cauchy’s Theorem</h5>
-<p>If <span class="math inline">\(f\)</span> is analytic in a simply
-connected region containing the closed curve <span
-class="math inline">\(C\)</span>, then <span class="math display">\[
-\int_C f(z) \mathrm{d}z = 0
-\tag{3}
-\]</span></p>
-</div>
-<p>通过该定理, 可以直接得到例 1 的结果, 因为圆盘 <span
+= 2\pi i.
+\]</span>
+提供上述算例的目的是引出一般的解析函数在闭曲线上的积分定理，也即
+<strong>Cauchy 定理：If <span class="math inline">\(f\)</span> is
+analytic in a simply connected region containing the closed curve <span
+class="math inline">\(C\)</span>, then</strong></p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cauchy}
+\int_C f(z) \mathrm{d}z = 0.
+\end{equation}
+\]</span> 通过该定理，可以直接得到例 1 的结果，因为圆盘 <span
 class="math inline">\(S:x^2 + y^2 \leq R^2\)</span> 包含曲线 <span
-class="math inline">\(C\)</span>, 并且函数 <span
+class="math inline">\(C\)</span>，并且函数 <span
 class="math inline">\(f(z)=z^2\)</span> 在 <span
-class="math inline">\(S\)</span> 上是解析的.</p>
-<p>例 2 和例 3 是作为 Cauchy 定理的补充说明:</p>
+class="math inline">\(S\)</span> 上是解析的。例 2 和例 3 可作为 Cauchy
+定理的补充说明:</p>
 <ul>
 <li>简单连通区域 (simply connected region)
-是<strong>没有孔洞</strong>的区域. 例如, 函数 <span
+是<strong>没有孔洞</strong>的区域。例如，函数 <span
 class="math inline">\(f(z)=1/z\)</span> 在区域 <span
-class="math inline">\(1/2 &lt; |z| &lt; 2\)</span> 之间是解析的,
-并且该圆环区域包含圆 <span class="math inline">\(\odot\)</span> , 但是,
-该区域不是简单连通的. 包含圆 <span class="math inline">\(\odot\)</span>
-的区域必定包含点 <span class="math inline">\(z=0\)</span>, 而函数在
-<span class="math inline">\(z=0\)</span> 处不是解析的. 之后会看到,
-正是在这一点的奇异性, 使得 <span class="math inline">\(1/z\)</span>
-在曲线 <span class="math inline">\(C\)</span> 上的积分不等于 0.</li>
+class="math inline">\(1/2 &lt; |z| &lt; 2\)</span>
+之间是解析的，并且该圆环区域包含圆 <span
+class="math inline">\(\odot\)</span>
+，但是，该区域不是简单连通的。包含圆 <span
+class="math inline">\(\odot\)</span> 的区域必定包含点 <span
+class="math inline">\(z=0\)</span>，而函数在 <span
+class="math inline">\(z=0\)</span>
+处不是解析的。之后会看到，正是在这一点的奇异性，使得 <span
+class="math inline">\(1/z\)</span> 在曲线 <span
+class="math inline">\(C\)</span> 上的积分不等于 0。</li>
 <li>函数 <span class="math inline">\(f\)</span>
-也必须是<strong>单值</strong>的, 否则式 (3) 的积分可能不等于 0,
-已经通过例 3 说明了这一点.</li>
+也必须是<strong>单值</strong>的，否则式 (3) 的积分可能不等于 0。例 3
+说明了这一点。</li>
 </ul>
-<p>这一定理的证明需要用到解析函数最重要的性质:
-<strong>解析函数的实部与虚部 <span class="math inline">\(u\)</span>
-<span class="math inline">\(v\)</span>​ 满足 Cauchy-Riemann 条件</strong>
+<p>这一定理的证明需要用到解析函数最重要的性质：<strong>解析函数的实部与虚部
+<span class="math inline">\(u\)</span> 和 <span
+class="math inline">\(v\)</span>​ 满足 Cauchy-Riemann 条件：</strong>
 <span class="math display">\[
-\boxed{
 - \frac{\partial v}{\partial x} = \frac{\partial u}{\partial y}, \quad
-\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}
-}
-\]</span> 将复积分 (3) 分成实部与虚部两部分: <span
-class="math display">\[
+\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}.
+\]</span> 将复积分 <span
+class="math inline">\(\eqref{eq:cauchy}\)</span> 分成实部与虚部两部分：
+<span class="math display">\[
 \int_C f(z) ~\mathrm{d}z = \int_C (u + iv)(\mathrm{d}x + i\mathrm{d}y)
 = \int_C u\mathrm{d}x - v\mathrm{d}y
-+ i\int_C v\mathrm{d}x + u\mathrm{d}y
-\]</span> 第二类曲线积分可以通过 Stokes 公式转换到曲线内部区域上的积分:
++ i\int_C v\mathrm{d}x + u\mathrm{d}y.
+\]</span> 第二类曲线积分可以通过 Stokes 公式转换到曲线内部区域上的积分：
 <span class="math display">\[
 \int_C f_1 ~\mathrm{d}x + f_2 ~\mathrm{d}y
 = \iint_{S} \mathrm{curl~}f ~\mathrm{d}x \mathrm{d}y, \quad
 \mathrm{curl~}f = \begin{vmatrix}
 \partial/\partial x &amp; \partial/\partial y \\
 f_1 &amp; f_2
-\end{vmatrix}
+\end{vmatrix},
 \]</span> 所以 <span class="math display">\[
 \int_C u\mathrm{d}x - v\mathrm{d}y
 = \iint_{S} - \frac{\partial v}{\partial x} - \frac{\partial u}{\partial
 y} ~\mathrm{d}x\mathrm{d}y,\quad
 \int_C v\mathrm{d}x + u\mathrm{d}y
 = \iint_{S} \frac{\partial u}{\partial x} - \frac{\partial v}{\partial
-y} ~\mathrm{d}x\mathrm{d}y
-\]</span> 再根据 Cauchy-Riemann 条件, 就得到了定理式 (3) 的结论.</p>
-<p>需要补充说明的是, Cauchy 定理反过来并不成立, 也即如果某一函数 <span
+y} ~\mathrm{d}x\mathrm{d}y.
+\]</span> 再根据 Cauchy-Riemann 条件，就得到了定理式 (3) 的结论。<span
+class="math inline">\(\blacksquare\)</span> 需要补充说明的是，Cauchy
+定理反过来并不成立，也即如果某一函数 <span
 class="math inline">\(f\)</span> 对复平面任意环绕闭合曲线 <span
-class="math inline">\(C\)</span> 的积分都等于 0, 这也不能确定函数 <span
-class="math inline">\(f\)</span> 在复平面上就是解析的, 比如说:</p>
-<div class="note primary no-icon"><h5 id="例-4">例 4</h5>
-<p>函数 <span class="math inline">\(f(z) = 1/z^n\)</span>, <span
+class="math inline">\(C\)</span> 的积分都等于 0，这也不能确定函数 <span
+class="math inline">\(f\)</span> 在复平面上就是解析的，比如说函数 <span
+class="math inline">\(f(z) = 1/z^n\)</span>，<span
 class="math inline">\(n&gt;1\)</span> 在圆 <span
-class="math inline">\(\odot:z=Re^{i \theta}\)</span> 上的积分为 <span
-class="math display">\[
+class="math inline">\(\odot:z=Re^{i \theta}\)</span> 上的积分为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:xx}
 \int_{\odot} f(z) ~\mathrm{d}z
 = i R^{1-n} \int_{0}^{2\pi} e^{i (1-n)\theta} ~\mathrm{d}\theta
-= 0
-\]</span></p>
-</div>
-<h2 id="cauchy-积分公式">Cauchy 积分公式</h2>
-<p>现在知道, 解析函数在闭合曲线上的积分结果等于 0. 接下来考察一下,
-如果函数在闭合曲线 <span class="math inline">\(C\)</span> 围成的区域
-<span class="math inline">\(S\)</span> 上个别点处不解析
-(这样的点称为<strong>奇点</strong>),
-那么沿闭合曲线积分会得到什么结果.</p>
-<p>从例 2 可以看到, 在 <span class="math inline">\(z=0\)</span>
-处不解析的函数 <span class="math inline">\(f(z) = 1/z\)</span>, 沿圆
-<span class="math inline">\(C\)</span> 的积分等于 <span
-class="math inline">\(2\pi i\)</span>, 与半径 <span
-class="math inline">\(R\)</span> 无关. 所以可以合理地猜想
-(虽然早就知道结论了), 是否对任意的环绕 <span
+= 0.
+\end{equation}
+\]</span> ## Cauchy 积分公式</p>
+<p>现在知道，解析函数在闭合曲线上的积分结果等于
+0。接下来考察一下，如果函数在闭合曲线 <span
+class="math inline">\(C\)</span> 围成的区域 <span
+class="math inline">\(S\)</span>
+上个别点处不解析（这样的点称为<strong>奇点</strong>），那么沿闭合曲线积分会得到什么结果。从例
+2 可以看到，在 <span class="math inline">\(z=0\)</span> 处不解析的函数
+<span class="math inline">\(f(z) = 1/z\)</span>，沿圆 <span
+class="math inline">\(C\)</span> 的积分等于 <span
+class="math inline">\(2\pi i\)</span>，与半径 <span
+class="math inline">\(R\)</span>
+无关。所以可以合理地猜想，是否对任意的环绕 <span
 class="math inline">\(z=0\)</span> 的闭合曲线 <span
-class="math inline">\(C\)</span>, <span
-class="math inline">\(1/z\)</span> 的积分结果都是一样的呢? 有如下结论:
-<span class="math display">\[
-\boxed{
+class="math inline">\(C\)</span>，<span
+class="math inline">\(1/z\)</span>
+的积分结果都是一样的呢？有如下结论:</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:itg_cauchy}
 \int_C \frac{1}{z-a} ~\mathrm{d}z = 2\pi i, \quad \forall \text{~closed
-curve~} C \text{~around~} a
-}
-\tag{8}
-\]</span> 证明只需要看下面这一张图. 环绕圆 <span
+curve~} C \text{~around~} a.
+\end{equation}
+\]</span> 定理的证明只需要看下面这一张图。设环绕圆 <span
 class="math inline">\(\odot\)</span> 与曲线 <span
-class="math inline">\(C\)</span> 的积分为 <span class="math display">\[
-I = \int_C \frac{1}{z-a} ~\mathrm{d}z
-- \int_{\odot} \frac{1}{z-a} ~\mathrm{d}z
-\]</span> 同样, 该积分也可以看作是环绕图中阴影区域做的积分.
-因为阴影区域不包含奇点, 所以根据 Cauchy 定理, 积分等于 0: <span
+class="math inline">\(C\)</span> 的积分之差为 <span
 class="math display">\[
-\int_C \frac{1}{z-a} ~\mathrm{d}z - \int_{\odot} \frac{1}{z-a}
-~\mathrm{d}z = 0
+I = \int_C \frac{1}{z-a} ~\mathrm{d}z
+- \int_{\odot} \frac{1}{z-a} ~\mathrm{d}z,
+\]</span>
+该积分可以看作是环绕图中阴影区域做的积分。因为阴影区域不包含奇点，所以根据
+Cauchy 定理，积分等于 0： <span class="math display">\[
+I = \int_C \frac{1}{z-a} ~\mathrm{d}z - \int_{\odot} \frac{1}{z-a}
+~\mathrm{d}z = 0. \ \blacksquare
 \]</span>
 <img data-src="https://raw.githubusercontent.com/qiuxiaohuo/picgo-bed/main/figs/202405261829260.png" alt="image-20240526182910161" style="zoom: 50%;" /></p>
-<p>上述证明过程同样也可以将例 4 的结果推广到任意环绕奇点的闭合曲线 <span
+<p>同样也可以将例 <span class="math inline">\(\eqref{eq:xx}\)</span>
+的结果推广到任意环绕奇点的闭合曲线 <span
 class="math inline">\(C\)</span> 上: <span class="math display">\[
-\int_C \frac{1}{(z-a)^n} ~\mathrm{d}z = 0, \quad \forall n&gt;1
-\]</span> 式 (8) 可以说是复积分中最重要的积分,
-因为还可以将它进一步地推广. 对任意在区域 <span
+\int_C \frac{1}{(z-a)^n} ~\mathrm{d}z = 0, \quad \forall n&gt;1.
+\]</span> 式 <span class="math inline">\(\eqref{eq:itg_cauchy}\)</span>
+可以说是复积分中最重要的公式，可以将它进一步地推广：对任意在区域 <span
 class="math inline">\(S\)</span> 上解析的函数 <span
-class="math inline">\(f(z)\)</span>, <span
+class="math inline">\(f(z)\)</span>，<span
 class="math inline">\(f(z)/(z-a)\)</span> 在 <span
-class="math inline">\(z=a\)</span> 处奇异. 但是可以构造函数 <span
-class="math inline">\(F(z)\)</span>: <span class="math display">\[
-F(z) = \frac{f(z) - f(a)}{z-a}
+class="math inline">\(z=a\)</span> 处奇异。但是可以构造函数 <span
+class="math inline">\(F(z)\)</span>， <span class="math display">\[
+F(z) = \frac{f(z) - f(a)}{z-a}.
 \]</span> 函数 <span class="math inline">\(F\)</span> 在 <span
-class="math inline">\(z=a\)</span> 处是解析的 (用专业的术语说, <span
+class="math inline">\(z=a\)</span> 处是解析的 (用专业的术语说，<span
 class="math inline">\(z=a\)</span> 是函数 <span
-class="math inline">\(F(z)\)</span> 的可去奇点), 因此在区域 <span
-class="math inline">\(S\)</span> 中, 包含奇点 <span
+class="math inline">\(F(z)\)</span> 的可去奇点)，因此在区域 <span
+class="math inline">\(S\)</span> 中，包含奇点 <span
 class="math inline">\(z=a\)</span> 的闭合曲线 <span
-class="math inline">\(C\)</span> 上的积分等于 0: <span
+class="math inline">\(C\)</span> 上的积分等于 0， <span
 class="math display">\[
 \int_{C} F(z) ~\mathrm{d}z = 0 \quad \Rightarrow \quad
-\int_C \frac{f(z)}{z-a} ~\mathrm{d}z - 2\pi i f(a) = 0
-\]</span> 这样就得到了 <strong>Cauchy 积分公式:</strong></p>
-<div class="note success no-icon"><h5 id="cauchys-integral-formula">Cauchy’s integral formula</h5>
-<p>If <span class="math inline">\(a\)</span> is any point inside the
-simple closed curve <span class="math inline">\(C\)</span>, and <span
+\int_C \frac{f(z)}{z-a} ~\mathrm{d}z - 2\pi i f(a) = 0.
+\]</span> 这样就得到了 <strong>Cauchy 积分公式：If <span
+class="math inline">\(a\)</span> is any point inside the simple closed
+curve <span class="math inline">\(C\)</span>, and <span
 class="math inline">\(f\)</span> is analytic inside and on <span
-class="math inline">\(C\)</span>, then <span class="math display">\[
+class="math inline">\(C\)</span>, then</strong></p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:jifen}
 f(a) = \frac{1}{2\pi i} \int_C \frac{f(z)}{z-a} ~\mathrm{d}z
-\tag{10}
-\]</span></p>
-</div>
-<p>以下摘自教材中对公式 (10) 的解释:</p>
-<blockquote>
-<p>To know <span class="math inline">\(f\)</span> on <span
-class="math inline">\(C\)</span> is to know <span
-class="math inline">\(f\)</span> everywhere inside; there is not much
-freedom for analytic functions. Equation (8) was the special case <span
-class="math inline">\(f=1\)</span>​.</p>
-<p>知道 <span class="math inline">\(f\)</span> 在曲线 <span
-class="math inline">\(C\)</span> 上的值, 就等于知道 <span
-class="math inline">\(f\)</span> 在曲线内部每一点处的值.
-对于解析函数而言, 没有太多可自由发挥的空间. 式 (8) 是上式 <span
-class="math inline">\(f \equiv 1\)</span> 的特例.</p>
-</blockquote>
-<p>知道解析函数 <span class="math inline">\(f\)</span> 在曲线 <span
-class="math inline">\(C\)</span> 上的值, 还可以确定内部每一点的导数值,
-如果将式 (10) 看作是关于 <span class="math inline">\(a\)</span> 的函数,
-两边对 <span class="math inline">\(a\)</span> 求导数得到 <span
+\end{equation}
+\]</span> 知道 <span class="math inline">\(f\)</span> 在曲线 <span
+class="math inline">\(C\)</span> 上的值，就等于知道 <span
+class="math inline">\(f\)</span>
+在曲线内部每一点处的值。对于解析函数而言，没有太多可自由发挥的空间。式
+<span class="math inline">\(\eqref{eq:itg_cauchy}\)</span> 是上式 <span
+class="math inline">\(f \equiv 1\)</span> 的特例。知道解析函数 <span
+class="math inline">\(f\)</span> 在曲线 <span
+class="math inline">\(C\)</span>
+上的值，还可以确定内部每一点的导数值，如果将式 (10) 看作是关于 <span
+class="math inline">\(a\)</span> 的函数，两边对 <span
+class="math inline">\(a\)</span> 求导数得到 <span
 class="math display">\[
 f&#39;(a) = \frac{1}{2\pi i} \int_C \frac{f(z)}{(z-a)^2} ~\mathrm{d}z
-\tag{12}
-\]</span> 由此还可以推广到任意高阶导数. 所以说, 解析函数性质是非常好的,
-但因此解析函数的性态会受到诸多限制. 应用 Cauchy 积分公式,
-可以直接得到一些对一般解析函数定性上的限制, 比如说,</p>
-<div class="note success no-icon"><h5 id="解析函数的极值原理">解析函数的极值原理</h5>
-<p>如果函数 <span class="math inline">\(f\)</span> 是解析的, 那么 <span
-class="math inline">\(|f|\)</span> 的最大值只会在边界上取到.</p>
-</div>
-<p>在这里只给出边界为圆的证明. 考虑以点 <span
-class="math inline">\(z=a\)</span> 为中心, 半径为 <span
+\]</span>
+由此还可以推广到任意高阶导数。所以说，解析函数性质是非常好的，但因此解析函数的性态会受到诸多限制，见下文给出的解析函数相关定理。</p>
+<h2 id="极值原理">极值原理</h2>
+<p>应用 Cauchy
+积分公式，可以直接得到对一般解析函数的限制，这就得到<strong>解析函数的极值原理：如果函数
+<span class="math inline">\(f\)</span> 是解析的，那么 <span
+class="math inline">\(|f|\)</span>
+的最大值只会在边界上取到。</strong>在这里只给出边界为圆的证明。考虑以点
+<span class="math inline">\(z=a\)</span> 为中心，半径为 <span
 class="math inline">\(R\)</span> 的圆 <span
-class="math inline">\(\odot\)</span>, 根据式 (10) 有 <span
+class="math inline">\(\odot\)</span>，根据式 <span
+class="math inline">\(\eqref{eq:jifen}\)</span> 有 <span
 class="math display">\[
 f(a) = \frac{1}{2\pi } \int_{0}^{2\pi} f(a + R e^{i\theta})
-~\mathrm{d}\theta
+~\mathrm{d}\theta.
 \]</span> 上式右端恰好等于 <span class="math inline">\(f(z)\)</span>
-在圆 <span class="math inline">\(\odot\)</span> 上的积分平均. 因此,
-除非在圆 <span class="math inline">\(\odot\)</span> 上 <span
-class="math inline">\(f \equiv \mathrm{const}\)</span>,
-否则必然存在某一点 <span class="math inline">\(z_0\)</span>, 使得 <span
-class="math inline">\(|f(z_0)| &gt; |f(a)|\)</span>. 对上式取实部,
-就可以用来说明 Laplace 方程的极值原理.</p>
-<p>如果更进一步， 考虑式 (12) 在圆上的曲线积分: <span
-class="math display">\[
+在圆 <span class="math inline">\(\odot\)</span>
+上的积分平均。因此，除非在圆 <span class="math inline">\(\odot\)</span>
+上 <span class="math inline">\(f \equiv
+\mathrm{const}\)</span>，否则边界上必然存在某一点 <span
+class="math inline">\(z_0\)</span>，使得 <span
+class="math inline">\(|f(z_0)| &gt;
+|f(a)|\)</span>。对上式取实部，就可以用来说明 Laplace
+方程的极值原理。如果更进一步， 考虑式 (12) 在圆上的曲线积分:</p>
+<p><span class="math display">\[
 f&#39;(a) = \frac{1}{2\pi i} \int_{\odot} \frac{f(z)}{(z-a)^2}
 ~\mathrm{d}z
 = \frac{1}{2\pi} \int_{0}^{2\pi} \frac{f(a + R e^{i\theta})}{R
-e^{i\theta}}  ~\mathrm{d}\theta
-\]</span> 按照与极值原理证明相同的方法, 点 <span
+e^{i\theta}}  ~\mathrm{d}\theta.
+\]</span> 按照与极值原理证明相同的方法，点 <span
 class="math inline">\(a\)</span> 的导数模 <span
-class="math inline">\(|f&#39;(a)| &lt; |f(z_0)|/R\)</span>, 其中 <span
+class="math inline">\(|f&#39;(a)| &lt; |f(z_0)|/R\)</span>，其中 <span
 class="math inline">\(z_0\)</span> 为任意环绕点 <span
-class="math inline">\(a\)</span> 曲线上的某一点. 在对 <span
+class="math inline">\(a\)</span> 曲线上的某一点。在对 <span
 class="math inline">\(|f&#39;(a)|\)</span>
 的估计式右端出现了与曲线尺寸相关的参数 (半径 <span
-class="math inline">\(R\)</span>), 如果 <span
-class="math inline">\(f\)</span> 在整个复平面有界, 那么 <span
+class="math inline">\(R\)</span>)，如果 <span
+class="math inline">\(f\)</span> 在整个复平面有界，那么 <span
 class="math inline">\(|f&#39;(a)| &lt; C/R\)</span> 对任意 <span
-class="math inline">\(R\)</span> 成立, 这就等价于 <span
+class="math inline">\(R\)</span> 成立，这就等价于 <span
 class="math display">\[
-f&#39;(a) \equiv 0, \quad \forall a \in \mathbb{C}
-\]</span> 所以 <span class="math inline">\(f\)</span> 只能是常数. 这就是
-Liouville 定理:</p>
-<div class="note success no-icon"><h5 id="liouville-定理">Liouville 定理</h5>
-<p>如果函数 <span class="math inline">\(f\)</span>
-是在整个复平面上<strong>解析</strong>且<strong>有界</strong>, 那么 <span
-class="math inline">\(f\)</span> 一定是常数.</p>
-</div>
-<p>Liouville 定理反过来可以说明, 如果函数 <span
-class="math inline">\(f\)</span> 在整个复平面上有界, 并且不等于常数,
-那么函数 <span class="math inline">\(f\)</span> 在复平面上必定存在极点.
-例如, 函数 <span class="math inline">\(f(z) = 1/(1+z^2)\)</span>
-在整个复平面上的模值小于等于 1. 虽然在实数轴上, 函数 <span
-class="math inline">\(1/(1+x^2)\)</span> 都是有意义的,
-但是如果放到整个复平面上来看, 函数 <span
-class="math inline">\(f(z)\)</span> 存在两个极点, <span
+f&#39;(a) \equiv 0, \quad \forall a \in \mathbb{C},
+\]</span> 所以 <span class="math inline">\(f\)</span> 只能是常数。这就是
+<strong>Liouville 定理：如果函数 <span class="math inline">\(f\)</span>
+是在整个复平面上解析且有界，那么 <span class="math inline">\(f\)</span>
+一定是常数。</strong>Liouville 定理反过来可以说明，如果函数 <span
+class="math inline">\(f\)</span>
+在整个复平面上有界，并且不等于常数，那么函数 <span
+class="math inline">\(f\)</span> 在复平面上必定存在极点。例如，函数
+<span class="math inline">\(f(z) = 1/(1+z^2)\)</span>
+在整个复平面上的模值小于等于 1。虽然在实数轴上，函数 <span
+class="math inline">\(1/(1+x^2)\)</span>
+都是有意义的，但是如果放到整个复平面上来看，函数 <span
+class="math inline">\(f(z)\)</span> 存在两个极点，<span
 class="math inline">\(z=i\)</span> 和 <span
-class="math inline">\(z=-i\)</span>.</p>
+class="math inline">\(z=-i\)</span>。</p>
 
     </div>
 
@@ -578,7 +565,6 @@ class="math inline">\(z=-i\)</span>.</p>
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/Cauchy-%E5%AE%9A%E7%90%86/" rel="tag"># Cauchy 定理</a>
-              <a href="/tags/Stokes-%E5%85%AC%E5%BC%8F/" rel="tag"># Stokes 公式</a>
               <a href="/tags/Cauchy-%E7%A7%AF%E5%88%86%E5%85%AC%E5%BC%8F/" rel="tag"># Cauchy 积分公式</a>
               <a href="/tags/%E6%9E%81%E5%80%BC%E5%8E%9F%E7%90%86/" rel="tag"># 极值原理</a>
               <a href="/tags/Liouville-%E5%AE%9A%E7%90%86/" rel="tag"># Liouville 定理</a>
@@ -588,12 +574,12 @@ class="math inline">\(z=-i\)</span>.</p>
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/math/Fourier-analysis/Gauss-%E5%87%BD%E6%95%B0%E7%9A%84-Fourier-%E5%8F%98%E6%8D%A2%E4%B8%8E%E9%80%86%E5%8F%98%E6%8D%A2/" rel="prev" title="Gaussian 函数的 Fourier 变换与逆变换">
-                  <i class="fa fa-angle-left"></i> Gaussian 函数的 Fourier 变换与逆变换
+                <a href="/math/Fourier-Gauss-%E5%87%BD%E6%95%B0%E7%9A%84-Fourier-%E5%8F%98%E6%8D%A2%E4%B8%8E%E9%80%86%E5%8F%98%E6%8D%A2/" rel="prev" title="Gaussian 函数的 Fourier 变换与逆变换公式">
+                  <i class="fa fa-angle-left"></i> Gaussian 函数的 Fourier 变换与逆变换公式
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/math/PDE/Laplace-%E5%92%8C%E7%83%AD%E4%BC%A0%E5%AF%BC%E6%96%B9%E7%A8%8B%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A7%A3/" rel="next" title="Laplace 和热传导方程的基本解">
+                <a href="/math/Laplace-%E5%92%8C%E7%83%AD%E4%BC%A0%E5%AF%BC%E6%96%B9%E7%A8%8B%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A7%A3/" rel="next" title="Laplace 和热传导方程的基本解">
                   Laplace 和热传导方程的基本解 <i class="fa fa-angle-right"></i>
                 </a>
             </div>

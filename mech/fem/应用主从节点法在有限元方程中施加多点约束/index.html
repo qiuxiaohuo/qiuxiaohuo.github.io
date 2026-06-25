@@ -22,28 +22,29 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="有限元离散后, 要求节点处内力与外力平衡, \(\boldsymbol{\mathsf{f}}^{\mathrm{int}}&#x3D;\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\). 其中, 内力可由刚度矩阵 \(\boldsymbol{\mathsf{K}}\) 和节点自由度列阵 \(\boldsymbol{\mathsf{d}}\) 给出, 最终得到离散后的平衡方程:">
+    <meta name="description" content="有限元离散后，要求节点处内力与外力平衡，\(\boldsymbol{\mathsf{f}}^{\mathrm{int}}&#x3D;\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\)。其中，内力可由刚度矩阵 \(\boldsymbol{\mathsf{K}}\) 和节点自由度列阵 \(\boldsymbol{\mathsf{d}}\) 给出，最终得到离散后的平衡方程： \[ \">
 <meta property="og:type" content="article">
-<meta property="og:title" content="应用主从节点法在有限元方程中施加多点约束">
+<meta property="og:title" content="应用主从节点法施加多点约束">
 <meta property="og:url" content="http://qiuxiaohuo.github.io/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E5%9C%A8%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E7%A8%8B%E4%B8%AD%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/index.html">
 <meta property="og:site_name" content="邱小伙的博客">
-<meta property="og:description" content="有限元离散后, 要求节点处内力与外力平衡, \(\boldsymbol{\mathsf{f}}^{\mathrm{int}}&#x3D;\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\). 其中, 内力可由刚度矩阵 \(\boldsymbol{\mathsf{K}}\) 和节点自由度列阵 \(\boldsymbol{\mathsf{d}}\) 给出, 最终得到离散后的平衡方程:">
+<meta property="og:description" content="有限元离散后，要求节点处内力与外力平衡，\(\boldsymbol{\mathsf{f}}^{\mathrm{int}}&#x3D;\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\)。其中，内力可由刚度矩阵 \(\boldsymbol{\mathsf{K}}\) 和节点自由度列阵 \(\boldsymbol{\mathsf{d}}\) 给出，最终得到离散后的平衡方程： \[ \">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-10-30T06:54:39.000Z">
-<meta property="article:modified_time" content="2026-06-24T09:38:44.072Z">
+<meta property="article:modified_time" content="2026-06-25T11:19:40.056Z">
 <meta property="article:author" content="Qiu Xiaohuo">
-<meta property="article:tag" content="多尺度">
+<meta property="article:tag" content="多尺度计算">
 <meta property="article:tag" content="多点约束">
+<meta property="article:tag" content="有限元">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="http://qiuxiaohuo.github.io/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E5%9C%A8%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E7%A8%8B%E4%B8%AD%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://qiuxiaohuo.github.io/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E5%9C%A8%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E7%A8%8B%E4%B8%AD%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/","path":"mech/fem/应用主从节点法在有限元方程中施加多点约束/","title":"应用主从节点法在有限元方程中施加多点约束"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://qiuxiaohuo.github.io/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E5%9C%A8%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E7%A8%8B%E4%B8%AD%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/","path":"mech/fem/应用主从节点法在有限元方程中施加多点约束/","title":"应用主从节点法施加多点约束"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>应用主从节点法在有限元方程中施加多点约束 | 邱小伙的博客</title>
+<title>应用主从节点法施加多点约束 | 邱小伙的博客</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -128,7 +129,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -179,7 +180,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">主从节点法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8-%E7%BA%BF%E4%B8%8B%E9%98%B6%E6%AE%B5%E6%B1%82%E8%A7%A3%E5%BD%B1%E5%93%8D%E5%BC%A0%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">应用: 线下阶段求解影响张量</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%95%E8%83%9E%E9%97%AE%E9%A2%98%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E5%AF%B9%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="nav-number">2.1.</span> <span class="nav-text">单胞问题主从节点对的确定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E8%B0%83%E6%95%B4"><span class="nav-number">2.2.</span> <span class="nav-text">线性方程组的调整</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">主从节点法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BA%94%E7%94%A8%E7%BA%BF%E4%B8%8B%E9%98%B6%E6%AE%B5%E6%B1%82%E8%A7%A3%E5%BD%B1%E5%93%8D%E5%BC%A0%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">应用：线下阶段求解影响张量</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%95%E8%83%9E%E9%97%AE%E9%A2%98%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E5%AF%B9%E7%9A%84%E7%A1%AE%E5%AE%9A"><span class="nav-number">2.1.</span> <span class="nav-text">单胞问题主从节点对的确定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E8%B0%83%E6%95%B4"><span class="nav-number">2.2.</span> <span class="nav-text">线性方程组的调整</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -194,18 +195,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">47</span>
+          <span class="site-state-item-count">30</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-count">5</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">93</span>
+        <span class="site-state-item-count">69</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -260,12 +261,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="应用主从节点法在有限元方程中施加多点约束 | 邱小伙的博客">
+      <meta itemprop="name" content="应用主从节点法施加多点约束 | 邱小伙的博客">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          应用主从节点法在有限元方程中施加多点约束
+          应用主从节点法施加多点约束
         </h1>
 
         <div class="post-meta-container">
@@ -283,7 +284,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-24 17:38:44" itemprop="dateModified" datetime="2026-06-24T17:38:44+08:00">2026-06-24</time>
+      <time title="修改时间：2026-06-25 19:19:40" itemprop="dateModified" datetime="2026-06-25T19:19:40+08:00">2026-06-25</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -291,7 +292,7 @@
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">有限元方法</span></a>
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
         </span>
     </span>
 
@@ -311,46 +312,40 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>有限元离散后, 要求节点处内力与外力平衡, <span
-class="math inline">\(\boldsymbol{\mathsf{f}}^{\mathrm{int}}=\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\)</span>.
-其中, 内力可由刚度矩阵 <span
-class="math inline">\(\boldsymbol{\mathsf{K}}\)</span> 和节点自由度列阵
-<span class="math inline">\(\boldsymbol{\mathsf{d}}\)</span> 给出,
-最终得到离散后的平衡方程: <span class="math display">\[
+    <div class="post-body" itemprop="articleBody"><p>有限元离散后，要求节点处内力与外力平衡，<span
+class="math inline">\(\boldsymbol{\mathsf{f}}^{\mathrm{int}}=\boldsymbol{\mathsf{f}}^{\mathrm{ext}}\)</span>。其中，内力可由刚度矩阵
+<span class="math inline">\(\boldsymbol{\mathsf{K}}\)</span>
+和节点自由度列阵 <span
+class="math inline">\(\boldsymbol{\mathsf{d}}\)</span>
+给出，最终得到离散后的平衡方程： <span class="math display">\[
 \begin{equation}
 \boldsymbol{\mathsf{K}} \boldsymbol{\mathsf{d}} =
 \boldsymbol{\mathsf{f}}^{\mathrm{ext}}.
 \end{equation}
-\]</span> 除平衡方程之外, 节点之间一般还需满足若干运动学约束: <span
+\]</span> 除平衡方程之外，节点之间一般还需满足若干运动学约束： <span
 class="math display">\[
 F_{k}( \boldsymbol{d}_{a}, \ldots ) = \boldsymbol{0}, \quad k=1,\ldots
-\]</span> <span id="more"></span>当上述运动学约束只与单个节点 <span
-class="math inline">\(\boldsymbol{d}_{a}\)</span> 的自由度相关时,
-此时等价于在该节点处施加位移边界条件. 当运动学约束与多个节点相关时,
-此时称该约束为<strong>多点约束</strong>. 由于这些运动学约束的存在,
-刚度矩阵 <span class="math inline">\(\boldsymbol{\mathsf{K}}\)</span>
-一般不是满秩矩阵, 需要在施加约束之后才能唯一定解节点位移.
-施加位移边界条件 (单点约束) 可直接消除刚度矩阵对应自由度编号的行和列,
-而施加多点约束一般有如下三种方式: (1) 主从节点法 (2) 罚函数法 和 (3)
-拉格朗日乘子法.</p>
-<p>主从节点法是将多点约束直接代入到线性方程组中, 消除从节点自由度.
-虽然该方法思路简单, 但由于</p>
+\]</span> 当上述运动学约束只与单个节点 <span
+class="math inline">\(\boldsymbol{d}_{a}\)</span>
+的自由度相关时，此时等价于在该节点处施加位移边界条件。当运动学约束与多个节点相关时，此时称该约束为<strong>多点约束</strong>。由于这些运动学约束的存在，刚度矩阵
+<span class="math inline">\(\boldsymbol{\mathsf{K}}\)</span>
+一般不是满秩矩阵，需要在施加约束之后才能唯一定解节点位移。施加位移边界条件
+(单点约束)
+可直接消除刚度矩阵对应自由度编号的行和列，而施加多点约束一般有如下三种方式：(1)
+主从节点法 (2) 罚函数法 和 (3) 拉格朗日乘子法。</p>
+<p>主从节点法是将多点约束直接代入到线性方程组中，消除从节点自由度。虽然该方法思路简单，但由于</p>
 <ol type="1">
-<li>确定主从节点对的方案并不唯一, 并且很难找到一个通用的算法,
-在任意给定的约束方程组中确定正确约束数量的主从节点对;</li>
-<li>施加约束需要对刚度矩阵的元素进行调整, 移动或删除操作,
-这可能会在刚度矩阵按照稀疏矩阵存储时遇到困难;</li>
+<li>确定主从节点对的方案并不唯一，并且很难找到一个通用的算法，在任意给定的约束方程组中确定正确约束数量的主从节点对;</li>
+<li>施加约束需要对刚度矩阵的元素进行调整，移动或删除操作，这可能会在刚度矩阵按照稀疏矩阵存储时遇到困难;</li>
 <li>该方法只能施加线性约束条件,</li>
 </ol>
 <p>所以主从节点法在<strong>通用性</strong>方面远不如 罚函数法 或
-拉格朗日乘子法. 不过在针对特定问题时 (例如,
-求解在周期性边界条件约束下单胞内的线弹性问题), 多点约束的形式较单一,
-所以仍可以找到一套系统的算法,
-确定问题中的主从节点对和高效调整刚度矩阵.</p>
+拉格朗日乘子法。不过在针对特定问题时
+(例如，求解在周期性边界条件约束下单胞内的线弹性问题)，多点约束的形式较单一，所以仍可以找到一套系统的算法，确定问题中的主从节点对和高效调整刚度矩阵。</p>
 <h2 id="主从节点法">主从节点法</h2>
-<p>主从节点法本质上是代入方法, 对于原始未知量 <span
-class="math inline">\(\boldsymbol{\mathsf{d}}\)</span>, 维度为
-<code>NDOF x 1</code>, 在施加 <code>NcDOF</code> 约束之后, 可通过数量为
+<p>主从节点法本质上是代入方法，对于原始未知量 <span
+class="math inline">\(\boldsymbol{\mathsf{d}}\)</span>，维度为
+<code>NDOF x 1</code>，在施加 <code>NcDOF</code> 约束之后，可通过数量为
 <code>NiDOF=NDOF-NcDOF</code> 的<strong>独立</strong>未知量 <span
 class="math inline">\(\hat{\boldsymbol{\mathsf{d}}}\)</span> 表示为
 <span class="math display">\[
@@ -361,9 +356,9 @@ class="math inline">\(\hat{\boldsymbol{\mathsf{d}}}\)</span> 表示为
 \underbrace{\hat{\boldsymbol{\mathsf{d}}}}_{\scriptsize
 \mathrm{NiDOF}\times1}.
 \end{equation}
-\]</span> 将该方程代入平衡方程之后, 再左乘 <span
-class="math inline">\(\boldsymbol{\mathsf{T}}^{\top}\)</span>,
-就得到满秩的线性代数方程组: <span class="math display">\[
+\]</span> 将该方程代入平衡方程之后，再左乘 <span
+class="math inline">\(\boldsymbol{\mathsf{T}}^{\top}\)</span>，就得到满秩的线性代数方程组：
+<span class="math display">\[
 \begin{equation}
 \underbrace{\hat{\boldsymbol{\mathsf{K}}}}_{\scriptsize
 \mathrm{NiDOF}\times\mathrm{NiDOF}}\
@@ -377,82 +372,73 @@ class="math inline">\(\boldsymbol{\mathsf{T}}^{\top}\)</span>,
 \boldsymbol{\mathsf{f}}.
 \end{equation}
 \]</span></p>
-<p>约束自由度又可以分成两类: 施加位移边界条件的自由度 和
-多点约束中的从节点自由度, 其数量分别为 <code>NdcDOF</code> 和
-<code>NscDOF</code>. 因此, 最终方程中独立未知数的个数为 <span
+<p>约束自由度又可以分成两类：施加位移边界条件的自由度 和
+多点约束中的从节点自由度，其数量分别为 <code>NdcDOF</code> 和
+<code>NscDOF</code>。因此，最终方程中独立未知数的个数为 <span
 class="math display">\[
 \mathrm{NiDOF} = \mathrm{NDOF} - \mathrm{NdcDOF} - \mathrm{NscDOF}
 \]</span></p>
-<p>使用主从节点法的主要难点在于:</p>
+<p>使用主从节点法的主要难点在于：</p>
 <ol type="1">
-<li>如何确保约束矩阵 <span
-class="math inline">\(\boldsymbol{\mathsf{T}}\)</span> 是满秩矩阵?</li>
-<li>如何在代码实现中避免构造 <span
-class="math inline">\(\boldsymbol{\mathsf{T}}\)</span>
-获取修正后的刚度矩阵 <span
-class="math inline">\(\hat{\boldsymbol{\mathsf{K}}}\)</span>?</li>
+<li>确保约束矩阵 <span
+class="math inline">\(\boldsymbol{\mathsf{T}}\)</span> 是满秩矩阵。</li>
+<li>在代码实现中避免构造 <span
+class="math inline">\(\boldsymbol{\mathsf{T}}\)</span>，获取修正后的刚度矩阵
+<span
+class="math inline">\(\hat{\boldsymbol{\mathsf{K}}}\)</span>。</li>
 </ol>
-<p>以下将针对线下阶段影响张量的求解,
-分别给出对上述两个问题的具体实现.</p>
-<h2 id="应用-线下阶段求解影响张量">应用: 线下阶段求解影响张量</h2>
-<p>在对方形单胞相对面 <span class="math inline">\(S^{-}\)</span>, <span
-class="math inline">\(S^{+}\)</span> 施加周期性边界条件时,
-方形单胞的相对面节点位移满足如下约束: <span class="math display">\[
+<p>以下将针对线下阶段影响张量的求解，分别给出对上述两个问题的具体实现。</p>
+<h2 id="应用线下阶段求解影响张量">应用：线下阶段求解影响张量</h2>
+<p>在对方形单胞相对面 <span class="math inline">\(S^{-}\)</span>，<span
+class="math inline">\(S^{+}\)</span>
+施加周期性边界条件时，方形单胞的相对面节点位移满足如下约束： <span
+class="math display">\[
 \boldsymbol{d}_{a}^{+}-\boldsymbol{d}_{a}^{-} = \boldsymbol{d}_{b}^{+} -
 \boldsymbol{d}_{b}^{-}, \quad
 \forall ~\text{node}~ a,b \in S
 \]</span></p>
 <h3 id="单胞问题主从节点对的确定">单胞问题主从节点对的确定</h3>
-<p>在求解影响张量时, 施加在单胞上的宏观应变等于零, 这意味着对于方形单胞,
-8 个角点的位移全部等于零: <span class="math display">\[
+<p>在求解影响张量时，施加在单胞上的宏观应变等于零，这意味着对于方形单胞，8
+个角点的位移全部等于零： <span class="math display">\[
 \boldsymbol{d}_{a}=0, \quad \text{node}\ a \text{ at corner}
-\]</span> 正是因为宏观应变等于零, 所以对任意相对面上的节点, 位移均相等:
+\]</span> 正是因为宏观应变等于零，所以对任意相对面上的节点，位移均相等：
 <span class="math display">\[
 \begin{equation}
 \boldsymbol{d}_{a}^{+} = \boldsymbol{d}_{a}^{-}, \quad \forall
 ~\text{node}~ a,b \in S
 \end{equation}
-\]</span> 因此, 确定约束矩阵 <span
-class="math inline">\(\boldsymbol{\mathsf{T}}\)</span>,
-就转变为寻找所有在 (1) 边界面 和 (2) 棱线 处的节点对 <span
-class="math inline">\(\{ a^{+}, a^{-} \}\)</span>, <span
-class="math inline">\(\{a^{++}, a^{+-}, a^{-+}, a^{--}\}\)</span>,
-并在节点对中确定一个节点作为主节点, 其它所有节点作为从节点,
-将从节点的三个自由度全部设置为属性 <code>slave</code>,
-将在之后调整线性方程组时消去该自由度.</p>
-<blockquote>
-<p>[!NOTE]</p>
-<p><span class="math inline">\(\text{FE}^{2}\)</span>
-问题中单胞的宏观应变不等于零, 因此两个节点之间的约束关系并不是齐次的,
-在确定约束关系时与此处给出的方法不同.</p>
-</blockquote>
+\]</span> 因此，确定约束矩阵 <span
+class="math inline">\(\boldsymbol{\mathsf{T}}\)</span>，就转变为寻找所有在
+(1) 边界面 和 (2) 棱线 处的节点对 <span class="math inline">\(\{ a^{+},
+a^{-} \}\)</span>，<span class="math inline">\(\{a^{++}, a^{+-}, a^{-+},
+a^{--}\}\)</span>，并在节点对中确定一个节点作为主节点，其它所有节点作为从节点，将从节点的三个自由度全部设置为属性
+<code>slave</code>，将在之后调整线性方程组时消去该自由度。</p>
 <h3 id="线性方程组的调整">线性方程组的调整</h3>
-<p>首先, 对于属于位移边界条件的自由度, 在组装全局刚度矩阵时直接跳过,
-由此得到数量为 <code>NDOF-NdcDOF</code> 的线性方程组: <span
-class="math display">\[
+<p>首先，对于属于位移边界条件的自由度，在组装全局刚度矩阵时直接跳过，由此得到数量为
+<code>NDOF-NdcDOF</code> 的线性方程组： <span class="math display">\[
 \boldsymbol{\mathsf{K}}_{uu} \boldsymbol{\mathsf{d}}_{u} =
 \boldsymbol{\mathsf{f}}_{u}
 \]</span> 将未知量 <span
 class="math inline">\(\boldsymbol{\mathsf{d}}_{u}\)</span> 分解为 <span
 class="math inline">\((\hat{\boldsymbol{\mathsf{d}}};
-\boldsymbol{\mathsf{d}}_{s})\)</span>, 其中 <span
+\boldsymbol{\mathsf{d}}_{s})\)</span>，其中 <span
 class="math inline">\(\hat{\boldsymbol{\mathsf{d}}}\)</span>
-表示独立的自由度, 维度为 <code>NiDOF x 1</code>, <span
+表示独立的自由度，维度为 <code>NiDOF x 1</code>，<span
 class="math inline">\(\boldsymbol{\mathsf{d}}_{s}\)</span>
-表示从属自由度, 维度为 <code>NscDOF x 1</code>. 对于式 (4) 中的约束关系,
-可以定义维度为 <code>NscDOF x NiDOF</code> 矩阵 <span
-class="math inline">\(\boldsymbol{\mathsf{A}}\)</span>, 在第
-<code>sidx</code> 行处只在列索引为 <code>s2mMap(sidx)</code> 处等于1,
-其它位置均等于零, <code>s2mMap</code>
-将从属自由度索引映射到对应的主自由度索引. 由此, 式 (4) 约束关系,
-以及约束矩阵 <span
+表示从属自由度，维度为 <code>NscDOF x 1</code>。对于式 (4)
+中的约束关系，可以定义维度为 <code>NscDOF x NiDOF</code> 矩阵 <span
+class="math inline">\(\boldsymbol{\mathsf{A}}\)</span>，在第
+<code>sidx</code> 行处只在列索引为 <code>s2mMap(sidx)</code>
+处等于1，其它位置均等于零，<code>s2mMap</code>
+将从属自由度索引映射到对应的主自由度索引。由此，式 (4)
+约束关系，以及约束矩阵 <span
 class="math inline">\(\boldsymbol{\mathsf{T}}\)</span> 可以表示为 <span
 class="math display">\[
 \boldsymbol{\mathsf{d}}_{s} = \boldsymbol{\mathsf{A}}
 \hat{\boldsymbol{\mathsf{d}}}, \quad
 \boldsymbol{\mathsf{T}} = \begin{bmatrix}\boldsymbol{\mathsf{I}} \\
 \boldsymbol{\mathsf{A}} \end{bmatrix}
-\]</span> 所以, 添加约束关系后的刚度矩阵和外力列阵等于 <span
+\]</span> 所以，添加约束关系后的刚度矩阵和外力列阵等于 <span
 class="math display">\[
 \hat{\boldsymbol{\mathsf{K}}} = \begin{bmatrix}\boldsymbol{\mathsf{I}}
 &amp; \boldsymbol{\mathsf{A}} ^{\top}\end{bmatrix}
@@ -461,10 +447,10 @@ class="math display">\[
 \hat{\boldsymbol{\mathsf{f}}} = \begin{bmatrix}\boldsymbol{\mathsf{I}}
 &amp; \boldsymbol{\mathsf{A}} ^{\top}\end{bmatrix}
 \boldsymbol{\mathsf{f}}.
-\]</span> 此时, <span
+\]</span> 此时，<span
 class="math inline">\(\boldsymbol{\mathsf{A}}^{\top}\)</span>
 的作用相当于将索引为 <code>sidx</code> 的从属自由度组装在
-<code>s2mMap(sidx)</code> 位置.</p>
+<code>s2mMap(sidx)</code> 位置。</p>
 
     </div>
 
@@ -474,16 +460,17 @@ class="math inline">\(\boldsymbol{\mathsf{A}}^{\top}\)</span>
 
     <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/%E6%9C%89%E9%99%90%E5%85%83/" rel="tag"># 有限元</a>
               <a href="/tags/%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/" rel="tag"># 多点约束</a>
-              <a href="/tags/%E5%A4%9A%E5%B0%BA%E5%BA%A6/" rel="tag"># 多尺度</a>
+              <a href="/tags/%E5%A4%9A%E5%B0%BA%E5%BA%A6%E8%AE%A1%E7%AE%97/" rel="tag"># 多尺度计算</a>
           </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/dict/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%9B%B8%E5%85%B3%E6%93%8D%E4%BD%9C/" rel="prev" title="Abaqus 常用命令与操作">
-                  <i class="fa fa-angle-left"></i> Abaqus 常用命令与操作
+                <a href="/dict/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%9B%B8%E5%85%B3%E6%93%8D%E4%BD%9C/" rel="prev" title="ABAQUS 常用命令与操作">
+                  <i class="fa fa-angle-left"></i> ABAQUS 常用命令与操作
                 </a>
             </div>
             <div class="post-nav-item">

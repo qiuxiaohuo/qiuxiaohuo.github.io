@@ -22,17 +22,18 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="空间坐标下的守恒方程可通过输运定理获得, 而对于物质坐标下的守恒方程, 通过积分参数变换的方式获得. 因此在本文中, 首先陈述微元在不同参数表示下的变换关系, 然后再根据空间坐标下的守恒方程, 通过参数变换, 得到物质坐标下的守恒方程.">
+    <meta name="description" content="空间坐标下的守恒方程可通过输运定理获得，而对于物质坐标下的守恒方程，通过积分参数变换的方式获得。因此在本文中，首先陈述微元在不同参数表示下的变换关系，然后再根据空间坐标下的守恒方程，通过参数变换，得到物质坐标下的守恒方程。 微元的参数变换关系 以下分别给出线微元、体微元和面微元的参数变换关系。线微元可通过变形梯度得到 \[ \boxed{ \mathrm{d} x &#x3D; F \cdot \mathr">
 <meta property="og:type" content="article">
 <meta property="og:title" content="使用物质坐标描述的守恒方程">
 <meta property="og:url" content="http://qiuxiaohuo.github.io/mech/continuum/%E7%89%A9%E8%B4%A8%E5%9D%90%E6%A0%87%E4%B8%8B%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/index.html">
 <meta property="og:site_name" content="邱小伙的博客">
-<meta property="og:description" content="空间坐标下的守恒方程可通过输运定理获得, 而对于物质坐标下的守恒方程, 通过积分参数变换的方式获得. 因此在本文中, 首先陈述微元在不同参数表示下的变换关系, 然后再根据空间坐标下的守恒方程, 通过参数变换, 得到物质坐标下的守恒方程.">
+<meta property="og:description" content="空间坐标下的守恒方程可通过输运定理获得，而对于物质坐标下的守恒方程，通过积分参数变换的方式获得。因此在本文中，首先陈述微元在不同参数表示下的变换关系，然后再根据空间坐标下的守恒方程，通过参数变换，得到物质坐标下的守恒方程。 微元的参数变换关系 以下分别给出线微元、体微元和面微元的参数变换关系。线微元可通过变形梯度得到 \[ \boxed{ \mathrm{d} x &#x3D; F \cdot \mathr">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-08-04T03:07:59.000Z">
-<meta property="article:modified_time" content="2026-06-24T09:39:59.744Z">
+<meta property="article:modified_time" content="2026-06-25T11:17:29.760Z">
 <meta property="article:author" content="Qiu Xiaohuo">
-<meta property="article:tag" content="守恒定律">
+<meta property="article:tag" content="守恒方程">
+<meta property="article:tag" content="连续介质力学">
 <meta name="twitter:card" content="summary">
 
 
@@ -127,7 +128,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -178,7 +179,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%AE%E5%85%83%E7%9A%84%E5%8F%82%E6%95%B0%E5%8F%98%E6%8D%A2%E5%85%B3%E7%B3%BB"><span class="nav-number">1.</span> <span class="nav-text">微元的参数变换关系</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BA%BF%E5%BE%AE%E5%85%83"><span class="nav-number">1.1.</span> <span class="nav-text">线微元</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%93%E5%BE%AE%E5%85%83"><span class="nav-number">1.2.</span> <span class="nav-text">体微元</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9D%A2%E5%BE%AE%E5%85%83"><span class="nav-number">1.3.</span> <span class="nav-text">面微元</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%BD%E6%95%B0%E8%AE%B0%E5%8F%B7%E8%AF%B4%E6%98%8E"><span class="nav-number">2.</span> <span class="nav-text">函数记号说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B4%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">质量守恒定律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">4.</span> <span class="nav-text">动量守恒定律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%92%E5%8A%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">角动量守恒定律</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%AE%E5%85%83%E7%9A%84%E5%8F%82%E6%95%B0%E5%8F%98%E6%8D%A2%E5%85%B3%E7%B3%BB"><span class="nav-number">1.</span> <span class="nav-text">微元的参数变换关系</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%BD%E6%95%B0%E8%AE%B0%E5%8F%B7%E8%AF%B4%E6%98%8E"><span class="nav-number">2.</span> <span class="nav-text">函数记号说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B4%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">质量守恒定律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8A%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">4.</span> <span class="nav-text">动量守恒定律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%92%E5%8A%A8%E9%87%8F%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">角动量守恒定律</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -193,18 +194,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">47</span>
+          <span class="site-state-item-count">30</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-count">5</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">93</span>
+        <span class="site-state-item-count">69</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -282,7 +283,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-24 17:39:59" itemprop="dateModified" datetime="2026-06-24T17:39:59+08:00">2026-06-24</time>
+      <time title="修改时间：2026-06-25 19:17:29" itemprop="dateModified" datetime="2026-06-25T19:17:29+08:00">2026-06-25</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,7 +291,7 @@
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
         </span>
     </span>
 
@@ -310,59 +311,57 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>空间坐标下的守恒方程可通过输运定理获得, 而对于物质坐标下的守恒方程,
-通过积分参数变换的方式获得. 因此在本文中,
-首先陈述微元在不同参数表示下的变换关系, 然后再根据空间坐标下的守恒方程,
-通过参数变换, 得到物质坐标下的守恒方程.<span id="more"></span></p>
+    <div class="post-body" itemprop="articleBody"><p>空间坐标下的守恒方程可通过输运定理获得，而对于物质坐标下的守恒方程，通过积分参数变换的方式获得。因此在本文中，首先陈述微元在不同参数表示下的变换关系，然后再根据空间坐标下的守恒方程，通过参数变换，得到物质坐标下的守恒方程。</p>
 <h2 id="微元的参数变换关系">微元的参数变换关系</h2>
-<h3 id="线微元">线微元</h3>
-<p>可通过变形梯度得到 <span class="math display">\[
+<p>以下分别给出线微元、体微元和面微元的参数变换关系。<strong>线微元</strong>可通过变形梯度得到
+<span class="math display">\[
 \boxed{
 \mathrm{d} x = F \cdot \mathrm{d} X, \quad \mathrm{or} \quad
 \mathrm{d} X = F^{-1} \cdot ~\mathrm{d}X
 }
 \tag{1}
 \]</span></p>
-<h3 id="体微元">体微元</h3>
 <p>线微元建立起参数 <span class="math inline">\(X \leftrightarrow
-x\)</span> 邻域的仿射变换关系 <span class="math inline">\(F\)</span>.
-对于仿射变换, 体积微元通过 <span class="math inline">\(F\)</span>
-的行列式相关联, 定义 <span class="math inline">\(J \triangleq \det
-F\)</span>, 那么 <span class="math display">\[
+x\)</span> 邻域的仿射变换关系 <span
+class="math inline">\(F\)</span>。对于仿射变换，<strong>体微元</strong>通过
+<span class="math inline">\(F\)</span> 的行列式相关联，定义 <span
+class="math inline">\(J \triangleq \det F\)</span>，那么 <span
+class="math display">\[
 \boxed{
 \mathrm{d} v = J \mathrm{d} V, \quad \mathrm{or} \quad
 \mathrm{d} V = \frac{1}{J} ~\mathrm{d} v
 }
 \tag{2}
 \]</span></p>
-<h3 id="面微元">面微元</h3>
-<p>参考构型和当前构型中的面微元分别定义为 <span class="math display">\[
+<p>而参考构型和当前构型中的<strong>面微元</strong>分别定义为 <span
+class="math display">\[
 \mathrm{d} A \triangleq N ~\mathrm{d} \Sigma, \quad
 \mathrm{d} a \triangleq n ~\mathrm{d} \sigma
-\]</span> 式中, <span class="math inline">\(N\)</span> 和 <span
-class="math inline">\(n\)</span> 表示面微元的法向方向, <span
+\]</span> 式中，<span class="math inline">\(N\)</span> 和 <span
+class="math inline">\(n\)</span> 表示面微元的法向方向，<span
 class="math inline">\(\mathrm{d} \Sigma\)</span> 和 <span
-class="math inline">\(\mathrm{d} \sigma\)</span> 表示面微元面积大小.
-考虑参考构型中的两段线微元<span class="math inline">\(~\mathrm{d}
-X^1\)</span> 和<span class="math inline">\(~\mathrm{d}X^2\)</span>,
-作为面微元的两条边, 因此, 参考构型中的面微元可以表示为 <span
-class="math display">\[
+class="math inline">\(\mathrm{d} \sigma\)</span>
+表示面微元面积大小。考虑参考构型中的两段线微元<span
+class="math inline">\(~\mathrm{d} X^1\)</span> 和<span
+class="math inline">\(~\mathrm{d}X^2\)</span>，作为面微元的两条边，因此，参考构型中的面微元可以表示为
+<span class="math display">\[
 \mathrm{d} A = \mathrm{d} X^1 \times ~\mathrm{d} X^2
-\]</span> 变形后, 面微元 <span class="math inline">\(\mathrm{d}
-A\)</span> 变形为 <span class="math inline">\(\mathrm{d} a\)</span>,
-组成 <span class="math inline">\(\mathrm{d} a\)</span> 的两边分别为
-<span class="math inline">\(\mathrm{d} x^1\)</span> 和 <span
-class="math inline">\(\mathrm{d} x^2\)</span>: <span
+\]</span> 变形后，面微元 <span class="math inline">\(\mathrm{d}
+A\)</span> 变形为 <span class="math inline">\(\mathrm{d}
+a\)</span>，组成 <span class="math inline">\(\mathrm{d} a\)</span>
+的两边分别为 <span class="math inline">\(\mathrm{d} x^1\)</span> 和
+<span class="math inline">\(\mathrm{d} x^2\)</span>： <span
 class="math display">\[
 \mathrm{d} a = \mathrm{d}x^1 \times \mathrm{d}x^2 = (F ~\mathrm{d}X^1)
 \times (F ~\mathrm{d}X^2)
 \]</span></p>
-<p>写成分量形式, 就得到 <span class="math display">\[
+<p>写成分量形式，就得到 <span class="math display">\[
 n_i \mathrm{d} \sigma = e_{ijk} F_{jJ} \mathrm{d}X_{J}^1 F_{kK}
 \mathrm{d}X_{K}^2
-\]</span> 上式两端同乘 <span class="math inline">\(F_{iI}\)</span>,
-同时应用 <span class="math inline">\(e_{ijk}F_{iI}F_{jJ}F_{kK} = e_{IJK}
-\det F\)</span>, 得到 <span class="math display">\[
+\]</span> 上式两端同乘 <span
+class="math inline">\(F_{iI}\)</span>，同时应用 <span
+class="math inline">\(e_{ijk}F_{iI}F_{jJ}F_{kK} = e_{IJK} \det
+F\)</span>，得到 <span class="math display">\[
 n_i F_{iI} \mathrm{d} \sigma = \det F ~e_{IJK} \mathrm{d}X_{J}^1
 \mathrm{d}X_{K}^2
 \]</span> 因此 <span class="math display">\[
@@ -374,23 +373,24 @@ n_i F_{iI} \mathrm{d} \sigma = \det F ~e_{IJK} \mathrm{d}X_{J}^1
 \tag{3}
 \]</span></p>
 <blockquote>
-<p>[!NOTE]</p>
-<p>需要指出, 平面的法向 <span class="math inline">\(N\)</span>
+<p><strong>Remark</strong></p>
+<p>需要指出，平面的法向 <span class="math inline">\(N\)</span>
 在变形后为 <span class="math display">\[
 \tilde{n} = F \cdot N
-\]</span> 一般不等于, 也不平行于 <span class="math inline">\(n\)</span>.
-若 <span class="math inline">\(\tilde{n} \parallel n\)</span>, 那么
-<span class="math display">\[
+\]</span> 一般不等于和不平行于 <span
+class="math inline">\(n\)</span>。若 <span
+class="math inline">\(\tilde{n} \parallel n\)</span>，那么 <span
+class="math display">\[
 F \cdot N = \mu F^{-\top} \cdot N \Rightarrow F^{\top} \cdot F \cdot N =
 \mu N
 \]</span> 也即 <span class="math inline">\(N\)</span> 是右 Cauchy-Green
-张量的特征向量.</p>
+张量的特征向量。</p>
 </blockquote>
 <h2 id="函数记号说明">函数记号说明</h2>
 <p>函数 <span class="math inline">\(f\)</span> 定义在 <span
-class="math inline">\(E_3 \times (0,T)\)</span> 上, 其中 <span
-class="math inline">\(E_3\)</span> 为 Euclidean 点空间. 函数 <span
-class="math inline">\(f\)</span> 可以表示为空间坐标形式和物质坐标形式:
+class="math inline">\(E_3 \times (0,T)\)</span> 上，其中 <span
+class="math inline">\(E_3\)</span> 为 Euclidean 点空间。函数 <span
+class="math inline">\(f\)</span> 可以表示为空间坐标形式和物质坐标形式：
 <span class="math display">\[
 f = \hat{f}(X,t), \quad \mathrm{or} \quad
 f = \breve{f}(x,t)
@@ -406,33 +406,36 @@ class="math display">\[
 \hat{f} = \breve{f}(\varphi(X,t), t), \quad
 \breve{f} = \hat{f}(\varphi^{-1}(x,t), t)
 \]</span> 函数 <span class="math inline">\(f\)</span>
-的空间变量类型一般可以通过积分微元等语境中推断得到, 为了记号的清晰, 使用
+的空间变量类型一般可以通过积分微元等语境中推断得到，为了记号的清晰，使用
 <span class="math inline">\(f\)</span> 指代 <span
 class="math inline">\(\hat{f}\)</span> 或 <span
-class="math inline">\(\breve{f}\)</span> 中的一种. 用下标 <span
+class="math inline">\(\breve{f}\)</span> 中的一种。用下标 <span
 class="math inline">\(\square_{\tau}\)</span> 表示在时刻 <span
-class="math inline">\(\tau\)</span> 构型的变量. 当 <span
-class="math inline">\(\tau=0\)</span> 时, 对应构型为参考构型,
-此时的变量默认用物质坐标描述. 例如, <span
-class="math inline">\(B_0\)</span> 表示材料在参考构型下占据的空间区域,
-<span class="math inline">\(\rho_0\)</span> 表示 <span
-class="math inline">\(t=0\)</span> 时刻材料的密度, <span
-class="math inline">\(\rho_0(X) = \hat{\rho}(X,0)\)</span>.
-如果省略下标, 那么默认为时刻 <span class="math inline">\(t\)</span>
-当前构型下的变量.</p>
+class="math inline">\(\tau\)</span> 构型的变量。 当 <span
+class="math inline">\(\tau=0\)</span>
+时，对应构型为参考构型，此时的变量默认用物质坐标描述。例如，<span
+class="math inline">\(B_0\)</span>
+表示材料在参考构型下占据的空间区域，<span
+class="math inline">\(\rho_0\)</span> 表示 <span
+class="math inline">\(t=0\)</span> 时刻材料的密度，<span
+class="math inline">\(\rho_0(X) =
+\hat{\rho}(X,0)\)</span>。如果省略下标，那么默认为时刻 <span
+class="math inline">\(t\)</span> 当前构型下的变量。</p>
 <h2 id="质量守恒定律">质量守恒定律</h2>
-<p>考虑参考构型中的区域 <span class="math inline">\(B_0\)</span>,
-该区域的质量为 <span class="math display">\[
+<p>考虑参考构型中的区域 <span
+class="math inline">\(B_0\)</span>，该区域的质量为 <span
+class="math display">\[
 M = \int_{B_0} \rho_0 ~\mathrm{d} X
-\]</span> 经变形后, 区域为 <span class="math inline">\(B\)</span>,
-其中的质量为 <span class="math display">\[
+\]</span> 经变形后，区域为 <span
+class="math inline">\(B\)</span>，其中的质量为 <span
+class="math display">\[
 m = \int_{B} \rho ~\mathrm{d}x
-\]</span> 作积分变换, 得到 <span class="math display">\[
+\]</span> 作积分变换，得到 <span class="math display">\[
 m = \int_{B_0} \rho J~\mathrm{d}X
 \]</span> 根据质量守恒有 <span class="math display">\[
 M \equiv m \Rightarrow \int_{B_0} \rho_0 - J\rho ~\mathrm{d} X \equiv 0
-\]</span> 上式对任何区域 <span class="math inline">\(B_0\)</span> 成立,
-所以 <span class="math display">\[
+\]</span> 上式对任何区域 <span class="math inline">\(B_0\)</span>
+成立，所以 <span class="math display">\[
 \boxed{
 \rho_0 - J \rho = 0
 }
@@ -441,11 +444,11 @@ M \equiv m \Rightarrow \int_{B_0} \rho_0 - J\rho ~\mathrm{d} X \equiv 0
 <h2 id="动量守恒定律">动量守恒定律</h2>
 <p>空间坐标下的动量守恒定律为 <span class="math display">\[
 \sigma \cdot \nabla + \rho b = \rho a
-\]</span> 为了表示成物质坐标的形式, 首先将上式还原为积分形式 <span
+\]</span> 为了表示成物质坐标的形式，首先将上式还原为积分形式 <span
 class="math display">\[
 \int_{B} \sigma \cdot \nabla + \rho b - \rho a ~\mathrm{d}x = 0
 \tag{5}
-\]</span> 作变量替换, 上式中第二项和第三项为 <span
+\]</span> 作变量替换，上式中第二项和第三项为 <span
 class="math display">\[
 \int_{B} \rho b - \rho a ~\mathrm{d}x
 = \int_{B_0} (\rho b - \rho a)J\mathrm{d}X
@@ -454,7 +457,7 @@ class="math inline">\(\partial B\)</span> 上的积分 <span
 class="math display">\[
 \int_{B} \sigma \cdot \nabla ~\mathrm{d}x = \int_{\partial B} \sigma
 \cdot n ~\mathrm{d}\sigma
-\]</span> 再根据面微元的变换公式 (3), 得到 <span class="math display">\[
+\]</span> 再根据面微元的变换公式 (3)，得到 <span class="math display">\[
 \int_{\partial B}  \sigma \cdot n ~\mathrm{d}\sigma
 = \int_{\partial B_0} J \sigma \cdot F^{-\top} \cdot N ~\mathrm{d}\Sigma
 \]</span> 定义第一类 P-K 应力为 <span class="math display">\[
@@ -463,9 +466,10 @@ P \triangleq J \sigma \cdot F^{-\top} \Rightarrow \sigma = \frac{1}{J} P
 \]</span> 代入式 (5) 中得到 <span class="math display">\[
 \int_{\partial B_0} P \cdot N ~\mathrm{d}\Sigma
 + \int_{B_0} (\rho b - \rho a)J\mathrm{d}X = 0
-\]</span> 在 <span class="math inline">\(B_0\)</span> 上应用散度定理,
-以及 <span class="math inline">\(B_0\)</span> 的任意性,
-就得到物质坐标表示的动量守恒定律: <span class="math display">\[
+\]</span> 在 <span class="math inline">\(B_0\)</span>
+上应用散度定理，以及 <span class="math inline">\(B_0\)</span>
+的任意性，就得到物质坐标表示的动量守恒定律： <span
+class="math display">\[
 \boxed{
 P \cdot \nabla_0 + \rho b - \rho a = 0
 }
@@ -474,7 +478,7 @@ P \cdot \nabla_0 + \rho b - \rho a = 0
 <h2 id="角动量守恒定律">角动量守恒定律</h2>
 <p>根据公式 <span class="math display">\[
 \int_{B} e_{ijk} \sigma_{jk} ~\mathrm{d}x = 0
-\]</span> 做参数变换, 得到 <span class="math display">\[
+\]</span> 做参数变换，得到 <span class="math display">\[
 \int_{B_0} e_{ijk} P_{jJ} F_{kJ} ~\mathrm{d}X = 0
 \]</span> 最终得到 <span class="math display">\[
 P \cdot F^{\top} = F \cdot P^{\top}
@@ -488,20 +492,21 @@ P \cdot F^{\top} = F \cdot P^{\top}
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/%E5%AE%88%E6%81%92%E5%AE%9A%E5%BE%8B/" rel="tag"># 守恒定律</a>
+              <a href="/tags/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" rel="tag"># 连续介质力学</a>
+              <a href="/tags/%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" rel="tag"># 守恒方程</a>
           </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/math/%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5/" rel="prev" title="行列式相关概念">
-                  <i class="fa fa-angle-left"></i> 行列式相关概念
+                <a href="/mech/continuum/%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E4%B8%8B%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" rel="prev" title="使用空间坐标描述的守恒方程">
+                  <i class="fa fa-angle-left"></i> 使用空间坐标描述的守恒方程
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/mech/continuum/%E5%BA%94%E5%8A%9B%E5%BC%A0%E9%87%8F%E7%9A%84%E4%B8%8D%E5%90%8C%E5%AE%9A%E4%B9%89/" rel="next" title="应力张量的不同定义">
-                  应力张量的不同定义 <i class="fa fa-angle-right"></i>
+                <a href="/dict/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%9B%B8%E5%85%B3%E6%93%8D%E4%BD%9C/" rel="next" title="ABAQUS 常用命令与操作">
+                  ABAQUS 常用命令与操作 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
