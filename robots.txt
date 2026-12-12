@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /nichijou/
+Disallow: /douban/
+Allow: /
+
+Sitemap: https://qiuxiaohuo.github.io/sitemap.xml

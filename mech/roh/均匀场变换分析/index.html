@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="从渐进均质化理论可以看到，宏观尺度的应力 \(\boldsymbol{\sigma}^{\mathtt{c}}\) 是通过求解细观尺度 \(\mathcal{O}(\zeta^{-1})\) 阶的单胞控制方程，再在单胞区域内作体积平均得到的。本文关注如何求解该单胞方程。 单胞方程的弱形式 这一小节将重新描述渐进均质化得到的单胞方程，并给出对应的弱形式，由此看到和一阶计算均质化能量一致性条件的关联。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="均匀场变换分析">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="从渐进均质化理论可以看到，宏观尺度的应力 \(\boldsymbol{\sigma}^{\mathtt{c}}\) 是通过求解细观尺度 \(\mathcal{O}(\zeta^{-1})\) 阶的单胞控制方程，再在单胞区域内作体积平均得到的。本文关注如何求解该单胞方程。 单胞方程的弱形式 这一小节将重新描述渐进均质化得到的单胞方程，并给出对应的弱形式，由此看到和一阶计算均质化能量一致性条件的关联。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-07T03:22:44.000Z">
+<meta property="article:modified_time" content="2026-12-11T08:12:09.094Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Green 函数">
+<meta property="article:tag" content="TFA">
+<meta property="article:tag" content="场变换算子">
+<meta property="article:tag" content="均匀场变换分析">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/","path":"mech/roh/均匀场变换分析/","title":"均匀场变换分析"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>均匀场变换分析 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%95%E8%83%9E%E6%96%B9%E7%A8%8B%E7%9A%84%E5%BC%B1%E5%BD%A2%E5%BC%8F"><span class="nav-number">1.</span> <span class="nav-text">单胞方程的弱形式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%95%E8%83%9E%E6%96%B9%E7%A8%8B%E7%9A%84-green-%E5%87%BD%E6%95%B0"><span class="nav-number">2.</span> <span class="nav-text">单胞方程的 Green 函数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%BA%E5%8F%98%E6%8D%A2%E7%AE%97%E5%AD%90"><span class="nav-number">3.</span> <span class="nav-text">场变换算子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E7%89%87%E5%B8%B8%E5%80%BC%E5%88%86%E5%B8%83%E7%9A%84%E6%9C%AC%E5%BE%81%E5%BA%94%E5%8F%98%E5%9C%BA"><span class="nav-number">4.</span> <span class="nav-text">分片常值分布的本征应变场</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="均匀场变换分析 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          均匀场变换分析
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-07 11:22:44" itemprop="dateCreated datePublished" datetime="2026-08-07T11:22:44+08:00">2026-08-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 16:12:09" itemprop="dateModified" datetime="2026-12-11T16:12:09+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" itemprop="url" rel="index"><span itemprop="name">降阶多尺度</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>从渐进均质化理论可以看到，宏观尺度的应力 <span
+class="math inline">\(\boldsymbol{\sigma}^{\mathtt{c}}\)</span>
+是通过求解细观尺度 <span
+class="math inline">\(\mathcal{O}(\zeta^{-1})\)</span>
+阶的单胞控制方程，再在单胞区域内作体积平均得到的。本文关注如何求解该单胞方程。</p>
+<h2 id="单胞方程的弱形式">单胞方程的弱形式</h2>
+<p>这一小节将重新描述渐进均质化得到的单胞方程，并给出对应的弱形式，由此看到和一阶计算均质化能量一致性条件的关联。为了记法上的清晰，将渐进均质化得到的不同阶场变量重写为</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\left\{\begin{aligned}
+&amp;\boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}})\to
+\boldsymbol{\mathsf{u}}^{\mathtt{c}}(\boldsymbol{\mathsf{x}}), \quad
+\boldsymbol{\mathsf{u}}^{(1)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}})\to
+\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}}), \\
+&amp;\nabla_{\mathtt{x}}^{\mathtt{s}}\boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}})\to
+\boldsymbol{\varepsilon}^{\mathtt{c}}(\boldsymbol{\mathsf{x}}), \quad
+\nabla_{\mathtt{y}}^{\mathtt{s}}\boldsymbol{\mathsf{u}}^{(1)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}})\to
+\tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}}), \\
+&amp;\boldsymbol{\mu}^{(0)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}})\to
+\boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}}),
+\end{aligned}\right.
+\end{equation}
+\]</span></p>
+<p>式中，上标 <span class="math inline">\(\square^{\mathtt{f}}\)</span>
+表示细观尺度的场变量，与细观尺度的坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span> 相关；<span
+class="math inline">\(\tilde{\square}\)</span>
+描述场变量的扰动项，其体积积分 <span class="math inline">\(\langle
+\tilde{\square} \rangle\)</span>
+等于零，之后将进一步说明。由于单胞方程的定解区域在单胞 <span
+class="math inline">\(\Theta\)</span> 内，宏观坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+可视作参数，本文将暂时略去场变量对 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+的依赖关系。定义细观尺度的应变和应力场分别为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_cstt}
+\boldsymbol{\varepsilon}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+\triangleq \boldsymbol{\varepsilon}^{\mathtt{c}} +
+\tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}),\quad
+\boldsymbol{\sigma}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+\triangleq \mathbb{L}(\boldsymbol{\mathsf{y}}):\big(
+\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+- \boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}) \big),
+\end{equation}
+\]</span></p>
+<p>于是单胞方程可重新表示为无体力项的平衡方程，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_equili}
+\nabla_{\mathtt{y}} \cdot \boldsymbol{\sigma}^{\mathtt{f}} =
+\boldsymbol{\mathsf{0}}, \quad \boldsymbol{\mathsf{y}} \in \Theta.
+\end{equation}
+\]</span></p>
+<p>限定位移 <span
+class="math inline">\(\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}\)</span>
+和应力 <span
+class="math inline">\(\boldsymbol{\sigma}^{\mathtt{f}}\)</span>
+在边界处分别满足周期和反周期边界条件：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_bc}
+\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}|_{\partial \Theta^{-}} =
+\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}|_{\partial
+\Theta^{+}},\quad
+\boldsymbol{\sigma}^{\mathtt{f}}\cdot\boldsymbol{\mathsf{n}}|_{\partial
+\Theta^{-}}
+=
+-\boldsymbol{\sigma}^{\mathtt{f}}\cdot\boldsymbol{\mathsf{n}}|_{\partial
+\Theta^{+}},
+\end{equation}
+\]</span></p>
+<p>此时式 <span
+class="math inline">\(\eqref{eq:fine_scale_equili}\)</span>、<span
+class="math inline">\(\eqref{eq:fine_scale_cstt}\)</span> 和 <span
+class="math inline">\(\eqref{eq:fine_scale_bc}\)</span>
+共同组成细观尺度的单胞方程。接下来将给出与单胞方程等价的弱形式，读者将看到，这一弱形式恰好是
+Hill–Mandel 宏细观能量一致性原理的数学表达。选取运动学允许的测试函数
+<span
+class="math inline">\(\delta\tilde{\boldsymbol{\mathsf{v}}}\)</span>，与控制方程
+<span class="math inline">\(\eqref{eq:fine_scale_equili}\)</span>
+相乘后在单胞域内积分，并应用分部积分公式，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\int_{\Theta} \big( \nabla_{\mathtt{y}}\cdot
+\boldsymbol{\sigma}^{\mathtt{f}} \big) \cdot
+\delta\tilde{\boldsymbol{\mathsf{v}}}
+\,\mathrm{d}\boldsymbol{\mathsf{y}}
+= - \int_{\Theta} \boldsymbol{\sigma}^{\mathtt{f}} : \big(
+\nabla_{\mathtt{y}}\delta\tilde{\boldsymbol{\mathsf{v}}} \big)
+\,\mathrm{d}\boldsymbol{\mathsf{y}}
++ \int_{\partial\Theta} \delta \tilde{\boldsymbol{\mathsf{v}}}
+\cdot \big( \boldsymbol{\sigma}^{\mathtt{f}} \cdot
+\boldsymbol{\mathsf{n}} \big) \,\mathrm{d} S,
+\end{equation}
+\]</span></p>
+<p>由边界条件 <span
+class="math inline">\(\eqref{eq:fine_scale_bc}\)</span>
+可知，上式右侧的边界积分项等于零。弱形式因而可陈述为：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_weak_form}
+\int_{\Theta} \boldsymbol{\sigma}^{\mathtt{f}} : \big(
+\nabla_{\mathtt{y}}\delta\tilde{\boldsymbol{\mathsf{v}}} \big)
+\,\mathrm{d}\boldsymbol{\mathsf{y}} = 0, \quad
+\forall \delta \tilde{\boldsymbol{\mathsf{v}}} \in H_{\mathtt{per}}^{1}.
+\end{equation}
+\]</span></p>
+<p>在周期性边界条件设置下，扰动应变场的体积平均等于零，也即</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:zero_mean_fluc}
+\langle \tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}} \rangle
+= \frac{1}{|\Theta|} \int_{\Theta} \nabla_{\mathtt{y}}^{\mathtt{s}}
+\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}
+\,\mathrm{d}\boldsymbol{\mathsf{y}}
+= \frac{1}{2|\Theta|} \int_{\partial\Theta}
+\boldsymbol{\mathsf{n}}\otimes\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}
++
+\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}\otimes\boldsymbol{\mathsf{n}}
+\,\mathrm{d}S = \boldsymbol{\mathsf{0}},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+是单胞边界的外法向，第二个等号由 Gauss
+定理得到，第三个等号由周期性边界条件 <span
+class="math inline">\(\eqref{eq:fine_scale_bc}\)</span> 得到。因此，对式
+<span class="math inline">\(\eqref{eq:fine_scale_cstt}\)</span>
+给出的细观尺度应变和应力场作体积平均，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_strain_stress}
+\langle \boldsymbol{\varepsilon}^{\mathtt{f}} \rangle =
+\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \langle \tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}} \rangle
+= \boldsymbol{\varepsilon}^{\mathtt{c}}, \quad
+\langle \boldsymbol{\sigma}^{\mathtt{f}} \rangle =
+\boldsymbol{\sigma}^{\mathtt{c}}.
+\end{equation}
+\]</span></p>
+<p>由式 <span
+class="math inline">\(\eqref{eq:macro_strain_stress}\)</span>
+可以看到，在本文处理的单胞方程中，宏观应力和应变总是等于细观尺度应力和应变场的体积平均，以后本文将不再区分宏观应力/应变和平均应力/应变。若给定宏观应变增量
+<span class="math inline">\(\Delta
+\boldsymbol{\varepsilon}^{\mathtt{c}}\)</span>，在细观尺度下，容许应变场
+<span
+class="math inline">\(\delta\boldsymbol{\varepsilon}^{\mathtt{f}}\triangleq\delta\boldsymbol{\varepsilon}^{\mathtt{c}}+\nabla_{\mathtt{y}}\delta\tilde{\boldsymbol{\mathsf{v}}}\)</span>
+所做虚功等于</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:hill_mandel_cond}
+\begin{aligned}
+\langle \boldsymbol{\sigma}^{\mathtt{f}} :
+\delta\boldsymbol{\varepsilon}^{\mathtt{f}} \rangle
+&amp;= \frac{1}{|\Theta|} \Big( \int_{\Theta}
+\boldsymbol{\sigma}^{\mathtt{f}} \,\mathrm{d}\boldsymbol{\mathsf{y}}
+\Big)
+: \delta\boldsymbol{\varepsilon}^{\mathtt{c}}  
++ \frac{1}{|\Theta|} \underbrace{\int_{\Theta}
+\boldsymbol{\sigma}^{\mathtt{f}}
+: \nabla_{\mathtt{y}}\delta\tilde{\boldsymbol{\mathsf{v}}}
+\,\mathrm{d}\boldsymbol{\mathsf{y}}}_{=0,\, \text{ref.
+}\eqref{eq:fine_scale_weak_form}} \\
+&amp;= \boldsymbol{\sigma}^{\mathtt{c}} :
+\delta\boldsymbol{\varepsilon}^{\mathtt{c}},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>这就给出了 Hill–Mandel
+条件，即宏观尺度的虚功密度等于细观尺度虚功的体积平均。</p>
+<h2 id="单胞方程的-green-函数">单胞方程的 Green 函数</h2>
+<p>虽然上一节给出的单胞方程可直接通过有限元方法计算，但是当如下情景共同出现时，直接求解单胞方程的计算量将是难以承受的：</p>
+<ol type="1">
+<li>单胞几何形貌复杂，例如通过 CT
+扫描得到的图片、拓扑优化得到的复杂结构、生成的含多个夹杂的 RVE
+等。这将使用大量的单元表征复杂夹杂形状的边界。</li>
+<li>单胞组分具有材料非线性。这意味着在求解单胞问题时，将使用多个增量步、在每个增量步中多次迭代、在每次迭代的每一个积分点上多次求解非线性方程以更新应力。</li>
+</ol>
+<p>此外，宏观应力 <span
+class="math inline">\(\boldsymbol{\sigma}^{\mathtt{c}}\)</span>
+的表达式中，细观尺度的贡献来自位移场梯度 <span
+class="math inline">\(\nabla_{\mathtt{y}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(1)}\)</span>
+和本征应变 <span
+class="math inline">\(\boldsymbol{\mu}^{(0)}\)</span>，并不直接需要单胞内的位移场分布。这似乎意味着一种直接计算单胞内应变和应力场的数值方法，可能比以节点位移自由度为未知量的有限元方法更加高效。Moulinec
+和 Suquet (1994) 提出的 FFT
+方法印证了这一观点。在这一小节中将通过弹性力学的 Green
+函数表示单胞方程的应变场，读者将会在下一节中看到，方程解的 Green
+函数表示为单胞问题的降阶计算提供基础。</p>
+<p>以下推导过程将使用张量的指标记法，并默认张量的分量在三维空间中笛卡尔坐标系下给出。Green
+函数 <span class="math inline">\(G_{k}^{m}\)</span> 是如下方程的解：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:green_func}
+L_{ijkl}G_{k,lj}^{m} + \delta_{im}
+\delta(\boldsymbol{\mathsf{y}}-\boldsymbol{\mathsf{y}}&#39;) = 0,
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\delta(\boldsymbol{\mathsf{y}}-\boldsymbol{\mathsf{y}}&#39;)\)</span>
+是三维空间中的 Dirac 分布，<span
+class="math inline">\(\delta_{im}\)</span> 是 Kronecker Delta
+记号，四阶张量 <span class="math inline">\(L_{ijkl}\)</span>
+是弹性刚度张量，具有主对称性和次对称性，也即 <span
+class="math inline">\(L_{ijkl}=L_{klij}\)</span> 和 <span
+class="math inline">\(L_{ijkl}=L_{jikl}=L_{ijlk}\)</span>。Green 函数
+<span class="math inline">\(G_{k}^{m}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)\)</span> 的物理含义是：作用在点 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}&#39;\)</span>，方向为
+<span class="math inline">\(m\)</span>
+的单位集中力在弹性介质内产生的在点 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>，方向为 <span
+class="math inline">\(k\)</span> 的位移分量。需要指出的是，式 <span
+class="math inline">\(\eqref{eq:green_func}\)</span> 给出的 Green
+函数还需要匹配边界条件才能完全定解。特别地，在无穷大各向同性均质弹性区域内，此处定义的
+Green 函数又称为 Kelvin 基本解。根据弹性力学的互易原理，Green
+函数具有如下互易性：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:recip_green}
+G_{k}^{m}(\boldsymbol{\mathsf{y}},\,  \boldsymbol{\mathsf{y}}&#39;) =
+G_{m}^{k}(\boldsymbol{\mathsf{y}}&#39;,\,  \boldsymbol{\mathsf{y}}).
+\end{equation}
+\]</span></p>
+<p>即使本文求解的单胞问题 <span
+class="math inline">\(\eqref{eq:fine_scale_equili}\)</span>
+定解在有限尺寸的非均质单胞 <span class="math inline">\(\Theta\)</span>
+内，其 Green
+函数仍满足上述性质。不过，只有在无穷大均质弹性区域内（可以是各向异性），Green
+函数才具有如下平移不变性</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:trans_invar}
+G_{k}^{m}(\boldsymbol{\mathsf{y}},\,  \boldsymbol{\mathsf{y}}&#39;)
+= G_{k}^{m}(\boldsymbol{\mathsf{y}}+\boldsymbol{\mathsf{a}},\,  
+\boldsymbol{\mathsf{y}}&#39;+\boldsymbol{\mathsf{a}}) , \quad \forall
+\boldsymbol{\mathsf{a}}\in \mathbb{R}^{3}
+\end{equation}
+\]</span></p>
+<p>和中心反演对称性</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:central_symm}
+G_{k}^{m}(\boldsymbol{\mathsf{y}}, \boldsymbol{\mathsf{y}}&#39;) =
+G_{k}^{m}(\boldsymbol{\mathsf{y}}&#39;, \boldsymbol{\mathsf{y}}),
+\end{equation}
+\]</span></p>
+<p>此时才可以将 Green 函数记作 <span
+class="math inline">\(G_{k}^{m}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)=\hat{G}_{k}^{m}(\boldsymbol{\mathsf{y}} -
+\boldsymbol{\mathsf{y}}&#39;)\)</span>。现在将细观应力场的表达式 <span
+class="math inline">\(\eqref{eq:fine_scale_cstt}\)</span> 代入到平衡方程
+<span class="math inline">\(\eqref{eq:fine_scale_equili}\)</span>
+中，整理之后得到</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\nabla_{\mathtt{y}}\cdot\big(
+\mathbb{L}:\tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}} \big)
+= - \nabla_{\mathtt{y}}\cdot \boldsymbol{\lambda},\quad
+\boldsymbol{\lambda} \triangleq \mathbb{L}:\big(
+\boldsymbol{\varepsilon}^{\mathtt{c}}  - \boldsymbol{\mu}^{\mathtt{f}}
+\big)
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{\lambda}\)</span>
+称为本征应力。应用 Green 函数，单胞内的位移可以表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:green_disp}
+\begin{aligned}
+\tilde{u}_{k}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+&amp;= \int_{\Theta}
+G_{k}^{m} ( \boldsymbol{\mathsf{y}},\,  \boldsymbol{\mathsf{y}}&#39; )
+\frac{\partial \lambda_{mn}(\boldsymbol{\mathsf{y}}&#39;)}{\partial
+y_{n}^\prime} \, \mathrm{d} \boldsymbol{\mathsf{y}}&#39; \\
+&amp;+ \int_{\partial\Theta} G_{k}^{m} (
+\boldsymbol{\mathsf{y}},\,  \boldsymbol{\mathsf{y}}&#39; )
+t_{m}(\boldsymbol{\mathsf{y}}&#39;) \,\mathrm{d}S&#39;
+- \int_{\partial\Theta}
+\tilde{u}_{m}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}&#39; )
+T_{k}^{m}(\boldsymbol{\mathsf{y}},\, \boldsymbol{\mathsf{y}}&#39;)
+\,\mathrm{d}S&#39;,
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(t_{m}\)</span> 和 <span
+class="math inline">\(T_{k}^{m}\)</span> 分别是弹性位移解 <span
+class="math inline">\(\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}\)</span>
+和 Green 函数贡献的边界处的力：</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+t_{m} = L_{mnij}\tilde{u}_{i,j}^{\mathtt{f}} n_{n}, \quad
+T_{k}^{m} = L_{klij}G_{i,j}^{m} n_{l}
+\end{equation}
+\]</span></p>
+<p>在周期性边界条件设置下，<span
+class="math inline">\(T_{k}^{m}|_{\partial\Theta^{-}} =
+-T_{k}^{m}|_{\partial\Theta^{+}}\)</span>，因此关于 <span
+class="math inline">\(T_{k}^{m}\)</span> 的面积分等于零。对式 <span
+class="math inline">\(\eqref{eq:green_disp}\)</span>
+应用分部积分，得到</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\begin{aligned}
+\tilde{u}_{k}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= &amp;-\int_{\Theta}
+G_{k}^{m,n} ( \boldsymbol{\mathsf{y}},\, \boldsymbol{\mathsf{y}}&#39; )
+\lambda_{mn}(\boldsymbol{\mathsf{y}}&#39;) \, \mathrm{d}
+\boldsymbol{\mathsf{y}}&#39;\\
+&amp;+ \int_{\partial\Theta} G_{k}^{m} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; )
+\big[ t_{m}(\boldsymbol{\mathsf{y}}&#39;) +
+\lambda_{mn}(\boldsymbol{\mathsf{y}}&#39;)n_{n}(\boldsymbol{\mathsf{y}}&#39;)
+\big]
+\,\mathrm{d}S&#39;,\\
+&amp;\quad \quad G_{k}^{m,n} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; )
+\triangleq \frac{1}{2} \Big( \frac{\partial G_{k}^{m} (
+\boldsymbol{\mathsf{y}},\, \boldsymbol{\mathsf{y}}&#39; ) }{\partial
+y_{n}&#39;}
++ \frac{\partial G_{k}^{n} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) }{\partial y_{m}&#39;} \Big),
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中出现的 <span class="math inline">\(G_{k}^{m,n}\)</span>
+的定义用到了本征应力的对称性，<span
+class="math inline">\(\lambda_{mn}=\lambda_{nm}\)</span>。注意到上式中边界积分项中
+<span
+class="math inline">\(t_{m}+\lambda_{mn}n_{n}=\sigma_{mn}^{\mathtt{f}}n_{n}\)</span>，其中细观应力场满足反周期性条件
+<span
+class="math inline">\(\eqref{eq:fine_scale_bc}\)</span>，因此边界项积分后等于零。继续对
+<span
+class="math inline">\(\tilde{\boldsymbol{\mathsf{u}}}^{\mathtt{f}}\)</span>
+关于坐标 <span class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>
+求偏导数，并代入本征应力场的表达式，得到单胞内应变扰动场的 Green
+函数表示：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stran_green_repre}
+\tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= -\int_{\Theta}
+\boldsymbol{\Gamma} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; )
+: \mathbb{L}(\boldsymbol{\mathsf{y}}&#39;)
+: \big[ \boldsymbol{\varepsilon}^{\mathtt{c}}  
+- \boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}&#39;) \big]
+\, \mathrm{d} \boldsymbol{\mathsf{y}}&#39;,
+\end{equation}
+\]</span></p>
+<p>其中，Green 算子 <span
+class="math inline">\(\boldsymbol{\Gamma}\)</span>（取值为四阶张量）定义为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_green_op}
+\begin{aligned}
+\boldsymbol{\Gamma}&amp;=\Gamma_{kl}^{mn} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) \\
+&amp;\triangleq \frac{1}{4}\Big(
+\frac{\partial^{2}   G_{k}^{m} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) }{\partial y_{n}&#39;\partial y_{l}}
++ \frac{\partial^{2} G_{k}^{n} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) }{\partial y_{m}&#39;\partial y_{l}}
++ \frac{\partial^{2} G_{l}^{m} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) }{\partial y_{n}&#39;\partial y_{k}}
++ \frac{\partial^{2} G_{l}^{n} ( \boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39; ) }{\partial y_{m}&#39;\partial y_{k}}
+\Big).
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>通过 Green 算子 <span
+class="math inline">\(\boldsymbol{\Gamma}\)</span>，式 <span
+class="math inline">\(\eqref{eq:stran_green_repre}\)</span>
+给出了单胞方程应变扰动场。有如下对 Green 算子 <span
+class="math inline">\(\boldsymbol{\Gamma}\)</span> 的评注：</p>
+<ol type="1">
+<li>Green 算子 <span class="math inline">\(\boldsymbol{\Gamma}\)</span>
+继承了 Green 函数的互易性，也即 <span
+class="math inline">\(\Gamma_{kl}^{mn}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)=\Gamma_{mn}^{kl}(\boldsymbol{\mathsf{y}}&#39;,\,
+\boldsymbol{\mathsf{y}})\)</span>。</li>
+<li>Green 算子 <span class="math inline">\(\boldsymbol{\Gamma}\)</span>
+具有次对称性，也即 <span
+class="math inline">\(\Gamma_{kl}^{mn}=\Gamma_{lk}^{mn}=\Gamma_{kl}^{nm}\)</span>，但因为
+Green
+函数可能不具备平移不变性和中心反演对称性，因此一般不具有主对称性，也即
+<span class="math inline">\(\Gamma_{kl}^{mn} \neq
+\Gamma_{mn}^{kl}\)</span>。</li>
+<li>Green 算子 <span class="math inline">\(\boldsymbol{\Gamma}\)</span>
+与（1）定解区域 <span
+class="math inline">\(\Theta\)</span>、（2）弹性刚度张量分布函数 <span
+class="math inline">\(\mathbb{L}(\boldsymbol{\mathsf{y}})\)</span>、（3）边界条件
+<span class="math inline">\(\mathcal{B}\)</span> 三者密切相关。</li>
+</ol>
+<h2 id="场变换算子">场变换算子</h2>
+<p>式 <span class="math inline">\(\eqref{eq:stran_green_repre}\)</span>
+事实上给出了本征应变场到应变扰动场的映射，因此定义如下场变换算子 <span
+class="math inline">\(\mathcal{D}\)</span>，将本征应变场 <span
+class="math inline">\(\boldsymbol{\mu}\)</span> 变换为单胞域内的影响函数
+<span class="math inline">\(\mathcal{D}*\boldsymbol{\mu}\)</span>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_trans_op}
+\mathcal{D}*\boldsymbol{\mu}(\boldsymbol{\mathsf{y}})
+\triangleq \int_{\Theta} \boldsymbol{\Gamma}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)
+: \mathbb{L}(\boldsymbol{\mathsf{y}}&#39;) :
+\boldsymbol{\mu}(\boldsymbol{\mathsf{y}}&#39;)\,\mathrm{d}\boldsymbol{\mathsf{y}}&#39;,
+\end{equation}
+\]</span></p>
+<p>那么，单胞内的应变场 <span
+class="math inline">\(\eqref{eq:stran_green_repre}\)</span>
+可以用场变换算子重新表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_strain_fluc_transop}
+\boldsymbol{\varepsilon}^{\mathtt{f}}
+= \boldsymbol{\varepsilon}^{\mathtt{c}}
++ \tilde{\boldsymbol{\varepsilon}}^{\mathtt{f}}
+=
+\boldsymbol{\varepsilon}^{\mathtt{c}}-\mathcal{D}*\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \mathcal{D}*\boldsymbol{\mu}^{\mathtt{f}}.
+\end{equation}
+\]</span></p>
+<p>通过定义式 <span
+class="math inline">\(\eqref{eq:def_trans_op}\)</span> 以及 Green 算子
+<span class="math inline">\(\boldsymbol{\Gamma}\)</span>
+的性质，可得到场变换算子具有如下性质：</p>
+<ol type="1">
+<li><p>算子 <span class="math inline">\(\mathcal{D}\)</span>
+是线性算子。</p></li>
+<li><p>对任意的本征应变场 <span
+class="math inline">\(\boldsymbol{\mu}\)</span>，影响函数 <span
+class="math inline">\(\mathcal{D}*\boldsymbol{\mu}\)</span>
+是一个相容的应变扰动场，也即</p></li>
+</ol>
+<p><span class="math display">\[
+\begin{equation}\label{eq:transop_zero_mean}
+\langle \mathcal{D}*\boldsymbol{\mu} \rangle = \boldsymbol{\mathsf{0}}.
+\end{equation}
+\]</span></p>
+<ol start="3" type="1">
+<li>对任意相容的应变扰动场 <span
+class="math inline">\(\tilde{\boldsymbol{\varepsilon}}\)</span>，算子
+<span class="math inline">\(\mathcal{D}\)</span>
+将该应变场映射至自身，</li>
+</ol>
+<p><span class="math display">\[
+\begin{equation}\label{eq:transop_fixed_point}
+\mathcal{D}*\tilde{\boldsymbol{\varepsilon}} =
+\tilde{\boldsymbol{\varepsilon}}.
+\end{equation}
+\]</span></p>
+<p>其中第三条性质的证明可参考 Fish et al. (2014)。根据场变换算子的定义
+<span class="math inline">\(\eqref{eq:def_trans_op}\)</span>，以及算子
+<span class="math inline">\(\mathcal{D}\)</span> 的线性，式 <span
+class="math inline">\(\eqref{eq:fine_scale_strain_fluc_transop}\)</span>
+由宏观应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{c}}\)</span>
+贡献的影响函数可分解为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_elastic_infl_func}
+\begin{aligned}
+\boldsymbol{\varepsilon}^{\mathtt{c}}-\mathcal{D}*\boldsymbol{\varepsilon}^{\mathtt{c}}
+&amp;= \boldsymbol{\varepsilon}^{\mathtt{c}}-\int_{\Theta}
+\boldsymbol{\Gamma}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)
+: \mathbb{L}(\boldsymbol{\mathsf{y}}&#39;) :
+\boldsymbol{\varepsilon}^{\mathtt{c}}\,\mathrm{d}\boldsymbol{\mathsf{y}}&#39;
+\\
+&amp;= \mathbb{I}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}}-\Big( \int_{\Theta}
+\boldsymbol{\Gamma}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{y}}&#39;)
+: \mathbb{L}(\boldsymbol{\mathsf{y}}&#39;) :
+\mathbb{I}(\boldsymbol{\mathsf{y}}&#39;)
+\,\mathrm{d}\boldsymbol{\mathsf{y}}&#39; \Big)
+: \boldsymbol{\varepsilon}^{\mathtt{c}} \\
+&amp;\triangleq \mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\mathbb{I}(\boldsymbol{\mathsf{y}})\)</span>
+是在单胞区域 <span class="math inline">\(\Theta\)</span>
+内取值为四阶单位张量的常值函数；四阶单位张量定义为 <span
+class="math inline">\((\mathbb{I})_{ij}^{kl}\triangleq\frac{1}{2}(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})\)</span>，具有主对称性和次对称性；四阶张量场
+<span class="math inline">\(\mathbb{E}(\boldsymbol{\mathsf{y}})\)</span>
+称为弹性应变影响函数。当不考虑材料非线性时，也即本征应变恒等于零，根据式
+<span class="math inline">\(\eqref{eq:fine_scale_cstt}\)</span>、<span
+class="math inline">\(\eqref{eq:fine_scale_strain_fluc_transop}\)</span>、<span
+class="math inline">\(\eqref{eq:def_elastic_infl_func}\)</span>，细观尺度的应变和应力场分别等于</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fins_scale_strain_stress_infl}
+\boldsymbol{\varepsilon}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= \mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}},\quad
+\boldsymbol{\sigma}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= \mathbb{L}(\boldsymbol{\mathsf{y}}) :
+\mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}},
+\end{equation}
+\]</span></p>
+<p>在体积平均之后，宏观应力与宏观应变之间的关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_macro_elastic_stiffness_tensor}
+\boldsymbol{\sigma}^{\mathtt{c}}
+= \langle \mathbb{L}:\mathbb{E} \rangle :
+\boldsymbol{\varepsilon}^{\mathtt{c}}
+\triangleq \mathbb{L}^{\mathtt{c}} :
+\boldsymbol{\varepsilon}^{\mathtt{c}},
+\end{equation}
+\]</span></p>
+<p>式中，四阶张量 <span
+class="math inline">\(\mathbb{L}^{\mathtt{c}}\)</span>
+称为宏观弹性刚度张量，具有主对称性、次对称性和正定性（证明见 Fish
+(2014)），通过弹性应变影响函数和材料相的弹性刚度张量获得：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:elastic_infl_tensor}
+\begin{aligned}
+\mathbb{L}^{\mathtt{c}}
+&amp;= \frac{1}{|\Theta|} \sum_{\alpha=1}^{N_{\mathtt{phs}}}
+\int_{\Theta^{(\alpha)}} \mathbb{L}^{(\alpha)} :
+\mathbb{E}(\boldsymbol{\mathsf{y}})
+\,\mathrm{d}\boldsymbol{\mathsf{y}}\\
+&amp;= \sum_{\alpha=1}^{N_{\mathtt{phs}}} c^{(\alpha)}
+\mathbb{L}^{(\alpha)} : \mathbb{E}^{(\alpha)},\quad
+\mathbb{E}^{(\alpha)} \triangleq \langle \mathbb{E} \rangle^{(\alpha)},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，运算符 <span class="math inline">\(\langle \bullet
+\rangle^{(\alpha)}\)</span> 表示在材料相 <span
+class="math inline">\(\alpha\)</span> 内的体积平均；四阶张量 <span
+class="math inline">\(\mathbb{E}^{(\alpha)}\)</span> 称为材料相 <span
+class="math inline">\(\alpha\)</span> 的弹性应变影响张量，由影响函数
+<span class="math inline">\(\mathbb{E}\)</span> 在材料相 <span
+class="math inline">\(\alpha\)</span> 内体积平均后得到。</p>
+<h2 id="分片常值分布的本征应变场">分片常值分布的本征应变场</h2>
+<p>在单胞内应变场表达式 <span
+class="math inline">\(\eqref{eq:fine_scale_strain_fluc_transop}\)</span>
+中，由本征应变场贡献的部分为 <span
+class="math inline">\(\mathcal{D}*\boldsymbol{\mu}^{\mathtt{f}}\)</span>。然而表征非弹性变形的本征应变场一般在单胞域内并不均匀，无法直接给出类似于式
+<span class="math inline">\(\eqref{eq:def_elastic_infl_func}\)</span>
+“细观影响函数-宏观物理量”的分离变量形式。类似有限元的思路，可以定义一组有限数量的形函数
+<span
+class="math inline">\(\boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}})\)</span>，<span
+class="math inline">\(k=1,2,\ldots,N_{\mathtt{sp}}\)</span>，以及与形函数匹配的“自由度”
+<span
+class="math inline">\(\xi^{(k)}\)</span>，并假设本征应变场可写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ansatz_eigenstrain}
+\boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= \sum_{k=1}^{N_{\mathtt{sp}}} \xi^{(k)}
+\boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}}),
+\end{equation}
+\]</span></p>
+<p>在场变换算子作用下，可得本征应变场贡献的单胞内应变扰动场为</p>
+<p><span class="math display">\[
+\mathcal{D}*\boldsymbol{\mu}^{\mathtt{f}}
+= \sum_{k=1}^{N_{\mathtt{sp}}} \xi^{(k)} \big(
+\mathcal{D}*\boldsymbol{\mu}^{(k)} \big),
+\]</span></p>
+<p>上式应用到场变换算子的线性性质，并在形式上得到了类似于式 <span
+class="math inline">\(\eqref{eq:def_elastic_infl_func}\)</span>
+的宏细观变量分离的形式。然而，紧接而来的问题是：（1）如何选取形函数
+<span
+class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span>？以及（2）如何计算系数
+<span class="math inline">\(\xi^{(k)}\)</span>？Dvorak
+等人提出的均匀场变换分析（TFA），针对上述问题作出如下假设：</p>
+<ol type="1">
+<li>假设本征应变场分片常值分布。若设本征应变场在同一材料相上均匀分布（One
+Phase One Partition，OPOP），那么有</li>
+</ol>
+<p><span class="math display">\[
+\begin{equation}\label{eq:eigenstrain_opop}
+\boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+= \sum_{\alpha=1}^{N_{\mathtt{phs}}}
+\mathbb{I}^{(\alpha)}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\mu}^{(\alpha)},\quad
+\mathbb{I}^{(\alpha)}(\boldsymbol{\mathsf{y}})\triangleq\chi^{(\alpha)}(\boldsymbol{\mathsf{y}})\mathbb{I},
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\mu}^{(\alpha)}\)</span> 是分块 <span
+class="math inline">\(\alpha\)</span> 的本征应变。将假设的本征应变式
+<span class="math inline">\(\eqref{eq:eigenstrain_opop}\)</span>
+代入到单胞内应变场表达式 <span
+class="math inline">\(\eqref{eq:fine_scale_strain_fluc_transop}\)</span>
+中，得到</p>
+<p><span class="math display">\[
+   \begin{equation}\label{eq:def_eigenstrain_infl_func}
+     \boldsymbol{\varepsilon}^{\mathtt{f}}(\boldsymbol{\mathsf{y}})
+     = \mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}}
+     + \sum_{\alpha=1}^{N_{\mathtt{phs}}}
+\mathbb{P}^{(\alpha)}(\boldsymbol{\mathsf{y}})
+     : \boldsymbol{\mu}^{(\alpha)},\quad
+     \mathbb{P}^{(\alpha)}(\boldsymbol{\mathsf{y}})
+     \triangleq
+\mathcal{D}*\mathbb{I}^{(\alpha)}(\boldsymbol{\mathsf{y}}),
+   \end{equation}
+   \]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{P}^{(\alpha)}\)</span>
+是分块 <span class="math inline">\(\alpha\)</span>
+的本征应变影响函数。</p>
+<ol start="2" type="1">
+<li><p>假设分块 <span class="math inline">\(\alpha\)</span>
+的本征应变由同一分块的<strong>平均应变</strong>驱动。对细观应变场 <span
+class="math inline">\(\eqref{eq:def_eigenstrain_infl_func}\)</span>
+在每一个分块 <span class="math inline">\(\alpha\)</span>
+作体积平均，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:reduced_eqs}
+  \begin{aligned}
+    \boldsymbol{\varepsilon}^{(\beta)}
+    &amp;= \mathbb{E}^{(\beta)}:\boldsymbol{\varepsilon}^{\mathtt{c}}
+    + \sum_{\alpha=1}^{N_{\mathtt{phs}}} \mathbb{P}^{(\beta\alpha)} :
+\boldsymbol{\mu}^{(\alpha)}, \quad
+    \beta=1,2,\ldots,N_{\mathtt{phs}},\\
+    \boldsymbol{\varepsilon}^{(\beta)}
+    &amp;\triangleq\langle \boldsymbol{\varepsilon}^{\mathtt{f}}
+\rangle^{(\beta)}, \quad
+    \mathbb{E}^{(\beta)}\triangleq\langle \mathbb{E} \rangle^{(\beta)},
+\quad
+    \mathbb{P}^{(\beta\alpha)} \triangleq \langle \mathbb{P}^{(\alpha)}
+\rangle^{(\beta)},
+  \end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\varepsilon}^{(\beta)}\)</span> 是分块
+<span class="math inline">\(\beta\)</span> 的平均应变；四阶张量 <span
+class="math inline">\(\mathbb{E}^{(\beta)}\)</span> 是分块 <span
+class="math inline">\(\beta\)</span> 的弹性应变影响张量；四阶张量 <span
+class="math inline">\(\mathbb{P}^{(\beta\alpha)}\)</span> 是分块 <span
+class="math inline">\(\alpha\)</span> 对分块 <span
+class="math inline">\(\beta\)</span> 的本征应变影响张量。本征应变 <span
+class="math inline">\(\boldsymbol{\mu}^{(\alpha)}\)</span>
+依赖于分块应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{(\alpha)}\)</span>
+的加载历史，因此式 <span
+class="math inline">\(\eqref{eq:reduced_eqs}\)</span>
+得到的是关于分块应变（增量）的非线性方程组。之后将在 ROH
+线上阶段这一节中详细说明。</p></li>
+</ol>
+<p>TFA 允许进一步将各个材料相区域 <span
+class="math inline">\(\Theta^{(\alpha)}\)</span> 进一步分成若干个分块
+<span class="math inline">\(\Theta^{(\alpha_{k})}\)</span>，<span
+class="math inline">\(k=1,2,\ldots,N_{\mathtt{ptn}}^{(\alpha)}\)</span>，不同分块之间满足</p>
+<p><span class="math display">\[
+\Theta^{(\alpha_{k})} \cap \Theta^{(\alpha_{j})} = \varnothing, \quad
+\forall \alpha_{k} \neq \alpha_{j}
+\quad \text{and} \quad
+\bigcup_{k=1}^{N_{\mathtt{ptn}}^{(\alpha)}} \Theta^{(\alpha_{k})} =
+\Theta^{(\alpha)},
+\]</span></p>
+<p>式中，<span class="math inline">\(\alpha_{k}\)</span> 是材料相 <span
+class="math inline">\(\alpha\)</span> 的分块序号，<span
+class="math inline">\(N_{\mathtt{ptn}}^{(\alpha)}\)</span> 是材料相
+<span class="math inline">\(\alpha\)</span>
+的分块数量。由此，假设在分块上分片常值分布的本征应变场表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:C0124__eigstran_tfa_opmp}
+\boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}) =
+\sum_{\alpha=1}^{N_{\mathtt{phs}}}\sum_{k=1}^{N_{\mathtt{ptn}}^{(\alpha)}}
+\mathbb{I}^{(\alpha_{k})}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\mu}^{(\alpha_{k})},\quad
+\mathbb{I}^{(\alpha_{k})}(\boldsymbol{\mathsf{y}})\triangleq\chi^{(\alpha_{k})}(\boldsymbol{\mathsf{y}})\mathbb{I},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\chi^{(\alpha_{k})}\)</span> 是分块
+<span class="math inline">\(\alpha_{k}\)</span> 的特征函数，<span
+class="math inline">\(\boldsymbol{\mu}^{(\alpha_{k})}\)</span> 是分块
+<span class="math inline">\(\alpha_{k}\)</span>
+的本征应变。若单胞使用有限元网格离散，每个实体单元所占区域用 <span
+class="math inline">\(\Theta^{(e)}\)</span> 表示，其中 <span
+class="math inline">\(e\)</span> 是单元序号，那么 TFA
+最精细的分块划分方案，是将每个实体单元视作独立的分块，此时本征应变场表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:C0124__eigstran_tfa_oeop}
+\boldsymbol{\mu}^{\mathtt{f}}(\boldsymbol{\mathsf{y}}) =
+\sum_{e=1}^{N_{\mathtt{elem}}} \mathbb{I}^{(e)}(\boldsymbol{\mathsf{y}})
+: \boldsymbol{\mu}^{(e)},\quad
+\mathbb{I}^{(e)}(\boldsymbol{\mathsf{y}})\triangleq\chi^{(e)}(\boldsymbol{\mathsf{y}})\mathbb{I},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\chi^{(e)}\)</span> 是单元 <span
+class="math inline">\(e\)</span> 的特征函数，<span
+class="math inline">\(N_{\mathtt{elem}}\)</span>
+是单胞网格离散后的单元总数，<span
+class="math inline">\(\boldsymbol{\mu}^{(e)}\)</span>
+是单元的本征应变。在 <a
+href="./ROH-与常应变有限元方法的等价性证明.md">ROH
+与常应变有限元方法的等价性证明</a> 中证明了，当 ROH 使用 OEOP
+分块方案时，其数值计算结果和使用常应变单元的有限元方法是相同的。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" rel="tag"># 降阶多尺度</a>
+              <a href="/tags/TFA/" rel="tag"># TFA</a>
+              <a href="/tags/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/" rel="tag"># 均匀场变换分析</a>
+              <a href="/tags/Green-%E5%87%BD%E6%95%B0/" rel="tag"># Green 函数</a>
+              <a href="/tags/%E5%9C%BA%E5%8F%98%E6%8D%A2%E7%AE%97%E5%AD%90/" rel="tag"># 场变换算子</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/" rel="prev" title="双尺度渐进展开">
+                  <i class="fa fa-angle-left"></i> 双尺度渐进展开
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/roh/ROH-%E4%B8%8E%E5%B8%B8%E5%BA%94%E5%8F%98%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E6%B3%95%E7%9A%84%E7%AD%89%E4%BB%B7%E6%80%A7%E8%AF%81%E6%98%8E/" rel="next" title="ROH 与常应变有限元方法的等价性证明">
+                  ROH 与常应变有限元方法的等价性证明 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文介绍 Torquato（1997，1998）提出的三点相关函数估计方法，通过将非均质材料的等效模量按 \(N\) 点相关函数展开并截断至三点相关函数，定量描述夹杂空间随机分布对宏观等效模量的影响，并结合 Pham（2011）的整理给出双相各向同性非均质材料的显式估计式。 考虑参考介质的弹性刚度张量为 \(\mathbb{L}_{0}\)，基体的弹性刚度张量为 \(\mathbb{L}^{(1)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="双相非均质材料的三点相关函数估计">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%8F%8C%E7%9B%B8%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%E4%BC%B0%E8%AE%A1/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文介绍 Torquato（1997，1998）提出的三点相关函数估计方法，通过将非均质材料的等效模量按 \(N\) 点相关函数展开并截断至三点相关函数，定量描述夹杂空间随机分布对宏观等效模量的影响，并结合 Pham（2011）的整理给出双相各向同性非均质材料的显式估计式。 考虑参考介质的弹性刚度张量为 \(\mathbb{L}_{0}\)，基体的弹性刚度张量为 \(\mathbb{L}^{(1)">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T12:04:05.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:06:25.759Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Green 算子">
+<meta property="article:tag" content="三点相关函数">
+<meta property="article:tag" content="等效模量">
+<meta property="article:tag" content="细观力学">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%8F%8C%E7%9B%B8%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%E4%BC%B0%E8%AE%A1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%8F%8C%E7%9B%B8%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%E4%BC%B0%E8%AE%A1/","path":"mech/mmech/等效模量的估计方法/双相非均质材料的三点相关函数估计/","title":"双相非均质材料的三点相关函数估计"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>双相非均质材料的三点相关函数估计 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%8F%8C%E7%9B%B8%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%E4%BC%B0%E8%AE%A1/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%8F%8C%E7%9B%B8%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%E4%BC%B0%E8%AE%A1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="双相非均质材料的三点相关函数估计 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          双相非均质材料的三点相关函数估计
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-11 20:04:05 / 修改时间：20:06:25" itemprop="dateCreated datePublished" datetime="2026-12-11T20:04:05+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">等效模量的估计方法</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文介绍
+Torquato（1997，1998）提出的三点相关函数估计方法，通过将非均质材料的等效模量按
+<span class="math inline">\(N\)</span>
+点相关函数展开并截断至三点相关函数，定量描述夹杂空间随机分布对宏观等效模量的影响，并结合
+Pham（2011）的整理给出双相各向同性非均质材料的显式估计式。</p>
+<p>考虑参考介质的弹性刚度张量为 <span
+class="math inline">\(\mathbb{L}_{0}\)</span>，基体的弹性刚度张量为
+<span
+class="math inline">\(\mathbb{L}^{(1)}\)</span>，其它夹杂的弹性刚度张量为
+<span class="math inline">\(\mathbb{L}^{(\alpha)}\)</span>，<span
+class="math inline">\(\alpha = 2, 3, \ldots,
+N_{\mathtt{phs}}\)</span>。样本 <span
+class="math inline">\(\Theta\)</span>
+包含足够多的统计信息，因此在宏观上可以看作是均质的，这一区域嵌入在更大的参考介质区域
+<span class="math inline">\(\Omega\)</span> 内。在远场施加应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span>，区域 <span
+class="math inline">\(\Omega\)</span> 内的应变和应力场等于 <span
+class="math inline">\(\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}})\)</span>
+和 <span
+class="math inline">\(\boldsymbol{\sigma}(\boldsymbol{\mathsf{y}})\)</span>，满足如下关系：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma}(\boldsymbol{\mathsf{y}}) =
+\mathbb{L}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}})
+= \mathbb{L}_{0} : \boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}}) +
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}), \quad
+\boldsymbol{p}(\boldsymbol{\mathsf{y}})
+\triangleq \big( \mathbb{L}(\boldsymbol{\mathsf{y}}) - \mathbb{L}_{0}
+\big) : \boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}}),
+\]</span></p>
+<p>式中关于细观尺度的坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>
+被显式写出，以强调弹性刚度张量 <span
+class="math inline">\(\mathbb{L}\)</span>
+是分布函数，一般是非均质的。<span
+class="math inline">\(\boldsymbol{p}(\boldsymbol{\mathsf{y}})\)</span>
+称为极化应力场。应力场满足无体力的平衡方程：</p>
+<p><span class="math display">\[
+\nabla \cdot \boldsymbol{\sigma} = \boldsymbol{\mathsf{0}}
+\implies
+\nabla \cdot \big( \mathbb{L}_{0} : \boldsymbol{\varepsilon} \big) =
+-\nabla \cdot \boldsymbol{p}.
+\]</span></p>
+<p>借助于均质参考材料 <span
+class="math inline">\(\mathbb{L}_{0}\)</span> 对应的二阶 Green 算子
+<span class="math inline">\(\boldsymbol{G}\)</span>，</p>
+<p><span class="math display">\[
+L_{0,ijkl} G_{k,lj}^{m} + \delta_{im} \delta(\boldsymbol{\mathsf{y}} -
+\boldsymbol{\mathsf{y}}^{\prime}) = 0,
+\]</span></p>
+<p>弹性区域 <span class="math inline">\(\Omega\)</span>
+内的位移场可以表示为</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{u}}(\boldsymbol{\mathsf{y}}) =
+\boldsymbol{\mathsf{u}}_{0}(\boldsymbol{\mathsf{y}})
++ \int_{\Theta} \frac{\partial \boldsymbol{G}}{\partial
+\boldsymbol{\mathsf{y}}}(\boldsymbol{\mathsf{y}},
+\boldsymbol{\mathsf{y}}^{\prime}) :
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{y}}^{\prime}.
+\]</span></p>
+<p>上式中出现的积分由于极化应力在除 <span
+class="math inline">\(\Theta\)</span>
+区域之外恒等于零，因此积分区域限制在有限区域 <span
+class="math inline">\(\Theta\)</span>
+内。如果参考弹性介质是各向同性材料，此时 Green 函数的表达式为</p>
+<p><span class="math display">\[
+\begin{gathered}
+  G_{k}^{m}(\boldsymbol{\mathsf{r}}) = \frac{1}{r}
+  \big( A_{0}\delta_{mk} + B_{0} n_{m} n_{k} \big), \\
+  A_{0} = \frac{1}{8\pi G_{0}} \frac{3K_{0} + 7G_{0}}{3K_{0} + 4G_{0}},
+\quad
+  B_{0} = \frac{1}{8\pi G_{0}} \frac{3K_{0} + G_{0}}{3K_{0} + 4G_{0}},
+\end{gathered}
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{\mathsf{r}} =
+\boldsymbol{\mathsf{y}} -
+\boldsymbol{\mathsf{y}}^{\prime}\)</span>，<span class="math inline">\(r
+= \|\boldsymbol{\mathsf{r}}\|\)</span>，<span
+class="math inline">\(\boldsymbol{\mathsf{n}} =
+\boldsymbol{\mathsf{r}}/r\)</span>，<span
+class="math inline">\(K_{0}\)</span> 和 <span
+class="math inline">\(G_{0}\)</span>
+分别是各向同性参考介质的体积和剪切模量。位移场 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}\)</span>
+求偏导之后得到应变场，然而由于 Green 函数在点 <span
+class="math inline">\(\boldsymbol{\mathsf{y}} =
+\boldsymbol{\mathsf{y}}^{\prime}\)</span>
+处的奇异性，偏导无法直接与积分交换顺序。Torquato
+证明应变场可以表示为</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}}) =
+\boldsymbol{\varepsilon}_{0}
++ \int_{\Theta \setminus \epsilon} \Gamma_{0}(\boldsymbol{\mathsf{y}},
+\boldsymbol{\mathsf{y}}^{\prime}) :
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{y}}^{\prime}
+- \int_{\Theta} \delta(\boldsymbol{\mathsf{y}} -
+\boldsymbol{\mathsf{y}}^{\prime}) \mathbb{P}_{0} :
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{y}}^{\prime},
+\]</span></p>
+<p>式中，<span class="math inline">\(\Gamma_{0}\)</span>
+是同时具有主对称性和次对称性的四阶 Green
+算子（细观力学中该算子取负），</p>
+<p><span class="math display">\[
+(\Gamma_{0})_{mnkl}
+= \frac{1}{4} \big( G_{k,nl}^{m} + G_{l,nk}^{m} + G_{k,ml}^{n} +
+G_{l,mk}^{n} \big),
+\]</span></p>
+<p>而四阶张量 <span class="math inline">\(\mathbb{P}_{0}\)</span>
+是球形夹杂的 Hill 张量：</p>
+<p><span class="math display">\[
+\mathbb{P}_{0}
+= \frac{1}{3K_{0} + 4G_{0}} \mathbb{H}_{\mathtt{v}}
++ \frac{3K_{0} + 6G_{0}}{5G_{0}(3K_{0} + 4G_{0})}
+\mathbb{H}_{\mathtt{d}}.
+\]</span></p>
+<p>四阶 Green 算子 <span class="math inline">\(\Gamma_{0}\)</span>
+的表达式为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  (\Gamma_{0})_{ijkl}
+  &amp;= \frac{1}{8\pi(3K_{0} + 4G_{0})} \frac{1}{r^{3}}
+  \Big[ \alpha_{0} \delta_{ij}\delta_{kl} - 3(\delta_{ik}\delta_{jl} +
+\delta_{il}\delta_{jk}) \\
+  &amp;\quad - 3\alpha_{0}(\delta_{ij}n_{k}n_{l} +
+\delta_{kl}n_{i}n_{j}) + 15\alpha_{0} n_{i}n_{j}n_{k}n_{l} \\
+  &amp;\quad + \frac{3(3 - \alpha_{0})}{2}(\delta_{ik}n_{j}n_{l} +
+\delta_{il}n_{j}n_{k} + \delta_{jk}n_{i}n_{l} + \delta_{jl}n_{i}n_{k})
+\Big],
+\end{aligned}
+\]</span></p>
+<p>式中，<span class="math inline">\(\alpha_{0} = 3K_{0}/G_{0} +
+1\)</span>。注意到式中关于算子 <span
+class="math inline">\(\Gamma_{0}\)</span> 的积分排除了奇点 <span
+class="math inline">\(\|\boldsymbol{\mathsf{y}}^{\prime} -
+\boldsymbol{\mathsf{y}}\| \leq \epsilon\)</span>
+区域。整理后得到空腔应变场：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \boldsymbol{f}(\boldsymbol{\mathsf{y}})
+  = \boldsymbol{\varepsilon}_{0} + \int_{\Theta \setminus \epsilon}
+\Gamma_{0}(\boldsymbol{\mathsf{y}}, \boldsymbol{\mathsf{y}}^{\prime}) :
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{y}}^{\prime}, \\
+  \boldsymbol{f}(\boldsymbol{\mathsf{y}}) \triangleq \big[ \mathbb{I} +
+\mathbb{P}_{0} : \big( \mathbb{L}(\boldsymbol{\mathsf{y}}) -
+\mathbb{L}_{0} \big) \big] :
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}}).
+\end{gathered}
+\]</span></p>
+<p>在给出上述表达式之后，局部空腔应变场和极化应力之间的关系为</p>
+<p><span class="math display">\[
+\boldsymbol{p}(\boldsymbol{\mathsf{y}}) = \mathcal{L}_{0} \circ
+\mathbb{L}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{f}(\boldsymbol{\mathsf{y}}), \quad
+\mathcal{L}_{0} \circ \mathbb{L} \triangleq \big( \mathbb{L} -
+\mathbb{L}_{0} \big) : \big[ \mathbb{I} + \mathbb{P}_{0} : \big(
+\mathbb{L} - \mathbb{L}_{0} \big) \big]^{-1},
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathcal{L}_{0}\)</span>
+是分式线性映射。在各向同性假设下，<span
+class="math inline">\(\mathcal{L}_{0}\)</span> 可以表示为</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \kappa_{\alpha 0} \triangleq \mathbb{H}_{\mathtt{v}} :: \big(
+\mathcal{L}_{0} \circ \mathbb{L}^{(\alpha)} \big)
+  = \frac{K^{(\alpha)} - K_{0}}{K^{(\alpha)} + K_{0}^{*}}, \quad
+  K_{0}^{*} \triangleq \frac{4}{3}G_{0}, \\
+  \mu_{\alpha 0} \triangleq \mathbb{H}_{\mathtt{d}} :: \big(
+\mathcal{L}_{0} \circ \mathbb{L}^{(\alpha)} \big)
+  = \frac{G^{(\alpha)} - G_{0}}{G^{(\alpha)} + G_{0}^{*}}, \quad
+  G_{0}^{*} \triangleq \frac{9K_{0} + 8G_{0}}{6(K_{0} + 2G_{0})} G_{0}.
+\end{gathered}
+\]</span></p>
+<p>如果将区域 <span class="math inline">\(\Theta\)</span>
+视作等效后的均质材料，其等效模量为 <span
+class="math inline">\(\mathbb{L}_{\mathtt{eff}}\)</span>，那么在该区域平均极化应力和空腔应变的关系为</p>
+<p><span class="math display">\[
+\langle \boldsymbol{p}(\boldsymbol{\mathsf{y}}) \rangle =
+\mathcal{L}_{0} \circ \mathbb{L}_{\mathtt{eff}} : \langle
+\boldsymbol{f}(\boldsymbol{\mathsf{y}}) \rangle,
+\]</span></p>
+<p>式中，<span class="math inline">\(\langle \cdot \rangle\)</span>
+表示<strong>系综平均</strong>；不同于单点场变量的平均，<span
+class="math inline">\(\mathcal{L}_{0} \circ
+\mathbb{L}_{\mathtt{eff}}\)</span> 是确定的宏观常值算子。如果能确定
+<span class="math inline">\(\mathcal{L}_{0} \circ
+\mathbb{L}_{\mathtt{eff}}\)</span>，就能确定等效模量 <span
+class="math inline">\(\mathbb{L}_{\mathtt{eff}}\)</span>。观察极化应力和空腔应变的关系式，形式上写成</p>
+<p><span class="math display">\[
+\boldsymbol{f} = \boldsymbol{\varepsilon}_{0} + \Gamma_{0} *
+\boldsymbol{p}, \quad
+\boldsymbol{p} = \mathcal{L}_{0} : \boldsymbol{f}
+= \mathcal{L}_{0} : \boldsymbol{\varepsilon}_{0} + \mathcal{L}_{0} :
+\Gamma_{0} * \boldsymbol{p},
+\]</span></p>
+<p>式中暂时忽略了对坐标变量 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span> 的依赖关系，并以
+<span class="math inline">\(\mathcal{L}_{0}\)</span> 简记 <span
+class="math inline">\(\mathcal{L}_{0} \circ \mathbb{L}\)</span>（新的
+<span class="math inline">\(\mathcal{L}_{0}\)</span> 与 <span
+class="math inline">\(\mathbb{L}\)</span>
+具有相同的空间分布）。将其迭代展开得</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \boldsymbol{p}
+  &amp;= \mathcal{L}_{0} : \boldsymbol{\varepsilon}_{0}
+  + \mathcal{L}_{0} : \Gamma_{0} * \mathcal{L}_{0} :
+\boldsymbol{\varepsilon}_{0}
+  + \mathcal{L}_{0} : \Gamma_{0} * \mathcal{L}_{0} : \Gamma_{0} *
+\mathcal{L}_{0} : \boldsymbol{\varepsilon}_{0}
+  + \cdots \\
+  &amp;= \mathcal{T}_{0} : \boldsymbol{\varepsilon}_{0},
+\end{aligned}
+\]</span></p>
+<p>式中，</p>
+<p><span class="math display">\[
+\mathcal{T}_{0} \triangleq \mathcal{L}_{0}
++ \mathcal{L}_{0} : \Gamma_{0} * \mathcal{L}_{0}
++ \mathcal{L}_{0} : \Gamma_{0} * \mathcal{L}_{0} : \Gamma_{0} *
+\mathcal{L}_{0}
++ \cdots
+= \mathcal{L}_{0} : \big( \mathbb{I} - \mathcal{L}_{0} : \Gamma_{0}
+\big)^{-1}.
+\]</span></p>
+<p>展开之后得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \boldsymbol{p}(1)
+  &amp;= \Big( \mathcal{L}_{0}(1)
+  + \mathcal{L}_{0}(1) : \int \mathrm{d}2 \,\Gamma_{0}(1, 2) :
+\mathcal{L}_{0}(2) \\
+  &amp;\qquad + \int \mathrm{d}2\,\mathrm{d}3\, \mathcal{L}_{0}(1) :
+\Gamma_{0}(1, 2) : \mathcal{L}_{0}(2) : \Gamma_{0}(2, 3) :
+\mathcal{L}_{0}(3)
+  + \cdots \Big) : \boldsymbol{\varepsilon}_{0} \\
+  &amp;= \int \mathrm{d}2 \,\mathcal{T}_{0}(1, 2) :
+\boldsymbol{\varepsilon}_{0}.
+\end{aligned}
+\]</span></p>
+<p>在 <span class="math inline">\(\Theta\)</span> 上取系综平均之后得到
+<span class="math inline">\(\boldsymbol{\varepsilon}_{0} = \langle
+\mathcal{T}_{0} \rangle^{-1} : \langle \boldsymbol{p}
+\rangle\)</span>。在统计均匀性假设下，常值参考算子 <span
+class="math inline">\(\Gamma_{0}\)</span> 可与系综平均交换，对 <span
+class="math inline">\(\langle \mathcal{T}_{0} \rangle^{-1}\)</span>
+与平均空腔应变 <span class="math inline">\(\langle \boldsymbol{f}
+\rangle\)</span> 进行级数展开：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \langle \mathcal{T}_{0} \rangle^{-1}
+  = \langle \mathcal{L}_{0} \rangle^{-1}
+  - \langle \mathcal{L}_{0} \rangle^{-1} : \langle \mathcal{L}_{0} :
+\Gamma_{0} : \mathcal{L}_{0} \rangle : \langle \mathcal{L}_{0}
+\rangle^{-1} + \cdots, \\
+  \langle \boldsymbol{f} \rangle
+  = \boldsymbol{\varepsilon}_{0} + \Gamma_{0} : \langle \boldsymbol{p}
+\rangle
+  = \big( \langle \mathcal{T}_{0} \rangle^{-1} + \Gamma_{0} \big) :
+\langle \boldsymbol{p} \rangle,
+\end{gathered}
+\]</span></p>
+<p>因此有</p>
+<p><span class="math display">\[
+\langle \mathcal{L}_{0} \rangle^{2} : \big( \mathcal{L}_{0} \circ
+\mathbb{L}_{\mathtt{eff}} \big)^{-1}
+- \langle \mathcal{L}_{0} \rangle
+= \langle \mathcal{L}_{0} \rangle^{2} : \Gamma_{0} - \langle
+\mathcal{L}_{0} : \Gamma_{0} : \mathcal{L}_{0} \rangle + \cdots.
+\]</span></p>
+<p>接下来沿用
+Pham（2011）的推导。假设材料在宏观上具有各向同性对称性，将上式通过体积算子和偏量算子
+<span class="math inline">\(\mathbb{H}_{\mathtt{v}}\)</span> 和 <span
+class="math inline">\(\mathbb{H}_{\mathtt{d}}\)</span>
+投影，提取等效体积和剪切模量的结果为：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:pham_kg}
+  \begin{gathered}
+    \frac{K_{\mathtt{eff}} + K_{0}^{*}}{K_{\mathtt{eff}} - K_{0}}
+    \Big( \sum_{\alpha=1}^{N} c^{(\alpha)}\kappa_{\alpha 0} \Big)^{2}
+    - \sum_{\alpha=1}^{N} c^{(\alpha)}\kappa_{\alpha 0}
+    = \mathcal{A}_{K}\big( \{\Delta K^{(\alpha)}, \Delta G^{(\alpha)}\},
+\{S_{i}\} \big), \\
+    \frac{G_{\mathtt{eff}} + G_{0}^{*}}{G_{\mathtt{eff}} - G_{0}}
+    \Big( \sum_{\alpha=1}^{N} c^{(\alpha)}\mu_{\alpha 0} \Big)^{2}
+    - \sum_{\alpha=1}^{N} c^{(\alpha)}\mu_{\alpha 0}
+    = \mathcal{A}_{G}\big( \{\Delta K^{(\alpha)}, \Delta G^{(\alpha)}\},
+\{S_{i}\} \big),
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathcal{A}_{K}\)</span>、<span
+class="math inline">\(\mathcal{A}_{G}\)</span>
+描述了（1）各相材料相对参考介质模量的扰动 <span
+class="math inline">\(\{\Delta K^{(\alpha)}, \Delta
+G^{(\alpha)}\}\)</span> 以及（2）细观结构（由多点相关函数 <span
+class="math inline">\(S_{i}\)</span>
+表示）对左端等效模量估计式的影响。如果 RVE
+的细观结构符合自洽法的实现，并且参考介质取为等效模量，那么式 <span
+class="math inline">\(\eqref{eq:pham_kg}\)</span>
+右端项等于零，而左端项即为自洽法的估计式：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \sum_{\alpha=1}^{N} c^{(\alpha)} \frac{K^{(\alpha)} -
+K_{\mathtt{SC}}}{K^{(\alpha)} + K_{\mathtt{SC}}^{*}} = 0, \quad
+  K_{\mathtt{SC}}^{*} = \frac{4}{3}G_{\mathtt{SC}}, \\
+  \sum_{\alpha=1}^{N} c^{(\alpha)} \frac{G^{(\alpha)} -
+G_{\mathtt{SC}}}{G^{(\alpha)} + G_{\mathtt{SC}}^{*}} = 0, \quad
+  G_{\mathtt{SC}}^{*} = \frac{9K_{\mathtt{SC}} +
+8G_{\mathtt{SC}}}{6(K_{\mathtt{SC}} + 2G_{\mathtt{SC}})}
+G_{\mathtt{SC}}.
+\end{gathered}
+\]</span></p>
+<p>对于实现 Hashin–Shtrikman
+上下界的细观结构，当参考介质选择为最大或最小模量时，式 <span
+class="math inline">\(\eqref{eq:pham_kg}\)</span>
+右端同样等于零，而左端给出准确的等效模量表达式：</p>
+<p><span class="math display">\[
+K_{\mathtt{eff}} = \Big( \sum_{\alpha=1}^{N}
+\frac{c^{(\alpha)}}{K^{(\alpha)} + K_{0}^{*}} \Big)^{-1} - K_{0}^{*},
+\quad
+G_{\mathtt{eff}} = \Big( \sum_{\alpha=1}^{N}
+\frac{c^{(\alpha)}}{G^{(\alpha)} + G_{0}^{*}} \Big)^{-1} - G_{0}^{*}.
+\]</span></p>
+<p>现在考虑 <span class="math inline">\(\mathcal{A}_{K}\)</span>、<span
+class="math inline">\(\mathcal{A}_{G}\)</span> 的三阶截断 <span
+class="math inline">\(\mathcal{A}_{K}^{(3)}\)</span>、<span
+class="math inline">\(\mathcal{A}_{G}^{(3)}\)</span>，仅包含三点相关函数项。求解关于参考介质弹性模量
+<span class="math inline">\(K_{0}\)</span> 和 <span
+class="math inline">\(G_{0}\)</span> 的方程</p>
+<p><span class="math display">\[
+\mathcal{A}_{K}^{(3)}(K_{0}, G_{0}) = 0, \quad
+\mathcal{A}_{G}^{(3)}(K_{0}, G_{0}) = 0,
+\]</span></p>
+<p>并代入式 <span class="math inline">\(\eqref{eq:pham_kg}\)</span>
+左端项中，即可得到三点相关函数估计。上述方程在双相材料下转化为</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \zeta_{1}\kappa_{10} + \zeta_{2}\kappa_{20} = 0, \\
+  \begin{aligned}
+    (\zeta_{1}\mu_{10} + \zeta_{2}\mu_{20})\big[ (\mu_{10} -
+\mu_{20})(3a_{0}^{2}/4 + b_{0}) + (\kappa_{10} - \kappa_{20})c_{0} \big]
+\\
+    + (\eta_{1}\mu_{10} + \eta_{2}\mu_{20})(\mu_{10} - \mu_{20})
+\frac{9a_{0}^{2}}{20} = 0,
+  \end{aligned}
+\end{gathered}
+\]</span></p>
+<p>其中系数定义为</p>
+<p><span class="math display">\[
+a_{0} = \frac{3K_{0}}{G_{0}} + 1, \quad
+b_{0} = 5\Big( \frac{3K_{0}}{2G_{0}} + 2 \Big)^{2} - 12, \quad
+c_{0} = \frac{27(K_{0} + 2G_{0})}{5G_{0}}.
+\]</span></p>
+<p><span class="math inline">\(\zeta_{1}, \zeta_{2}, \eta_{1},
+\eta_{2}\)</span> 是与三点相关函数有关的微结构参数，满足</p>
+<p><span class="math display">\[
+\zeta_{1}, \zeta_{2}, \eta_{1}, \eta_{2} &gt; 0, \quad
+\zeta_{1} + \zeta_{2} = 1, \quad
+\eta_{1} + \eta_{2} = 1.
+\]</span></p>
+<p>特别地，在自洽法对应的微结构情形下，退化为</p>
+<p><span class="math display">\[
+\zeta_{1} = \eta_{1} = c^{(1)}, \quad
+\zeta_{2} = \eta_{2} = c^{(2)}.
+\]</span></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F/" rel="tag"># 等效模量</a>
+              <a href="/tags/%E4%B8%89%E7%82%B9%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0/" rel="tag"># 三点相关函数</a>
+              <a href="/tags/Green-%E7%AE%97%E5%AD%90/" rel="tag"># Green 算子</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E5%85%B6%E5%AE%83/%E5%91%A8%E6%9C%9F%E6%80%A7%E7%A1%AC%E7%90%83%E5%A1%AB%E5%85%85%E7%9A%84%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F/" rel="prev" title="周期性硬球填充的等效模量">
+                  <i class="fa fa-angle-left"></i> 周期性硬球填充的等效模量
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/math/functional/%E8%AE%A1%E7%AE%97%E5%9B%BA%E4%BD%93%E5%8A%9B%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E7%9A%84%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E8%A1%A5%E4%B8%81/" rel="next" title="计算固体力学研究生的泛函分析补丁">
+                  计算固体力学研究生的泛函分析补丁 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

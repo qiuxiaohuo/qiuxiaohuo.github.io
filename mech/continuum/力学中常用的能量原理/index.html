@@ -22,15 +22,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念（2）虚功（虚位移&#x2F;虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理（4）Clapeyron 定理，和（5）Betti 互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。以下给出写这篇文档时主">
+    <meta name="description" content="这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念，（2）虚功（虚位移&#x2F;虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理，（4）Clapeyron 定理，和（5）Betti 互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。本文内容主要参考了">
 <meta property="og:type" content="article">
 <meta property="og:title" content="力学中常用的能量原理">
-<meta property="og:url" content="http://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/index.html">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/index.html">
 <meta property="og:site_name" content="邱小伙的博客">
-<meta property="og:description" content="这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念（2）虚功（虚位移&#x2F;虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理（4）Clapeyron 定理，和（5）Betti 互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。以下给出写这篇文档时主">
+<meta property="og:description" content="这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念，（2）虚功（虚位移&#x2F;虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理，（4）Clapeyron 定理，和（5）Betti 互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。本文内容主要参考了">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-10-30T09:01:58.000Z">
-<meta property="article:modified_time" content="2026-06-25T11:17:59.489Z">
+<meta property="article:modified_time" content="2026-12-12T04:15:13.052Z">
 <meta property="article:author" content="Qiu Xiaohuo">
 <meta property="article:tag" content="Clapeyron 定理">
 <meta property="article:tag" content="互易定理">
@@ -41,10 +41,10 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/">
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/","path":"mech/continuum/力学中常用的能量原理/","title":"力学中常用的能量原理"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/","path":"mech/continuum/力学中常用的能量原理/","title":"力学中常用的能量原理"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>力学中常用的能量原理 | 邱小伙的博客</title>
@@ -91,7 +91,7 @@
 
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"http://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/"}</script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/"}</script>
   <script src="/js/third-party/quicklink.js" defer></script>
 
   <noscript>
@@ -132,7 +132,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -192,24 +192,24 @@
     <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
       src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
   <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">30</span>
+          <span class="site-state-item-count">91</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">25</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">211</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -223,7 +223,7 @@
       </span>
   </div>
   <div class="cc-license animated" itemprop="license">
-    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_sa.svg" alt="Creative Commons"></span>
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
   </div>
 
         </div>
@@ -251,7 +251,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
@@ -260,7 +260,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="邱小伙的博客">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -287,7 +287,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-25 19:17:59" itemprop="dateModified" datetime="2026-06-25T19:17:59+08:00">2026-06-25</time>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -296,6 +296,10 @@
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
           <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
         </span>
     </span>
 
@@ -315,255 +319,283 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念（2）虚功（虚位移/虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理（4）Clapeyron
+    <div class="post-body" itemprop="articleBody"><p>这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念，（2）虚功（虚位移/虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理，（4）Clapeyron
 定理，和（5）Betti
-互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。以下给出写这篇文档时主要参考文献：</p>
-<ul>
-<li>Reddy, J N. <em>Energy Principles and Variational Methods in Applied
-Mechanics</em>.</li>
-<li>Dvorak, George. <em>Micromechanics of Composite Materials</em>.</li>
-</ul>
+互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。本文内容主要参考了
+Reddy 的 <em>Energy Principles and Variational Methods in Applied
+Mechanics</em> 与 Dvorak 的 <em>Micromechanics of Composite
+Materials</em>。</p>
 <h2 id="容许空间">容许空间</h2>
 <p>首先，这些原理的问题背景是区域 <span
 class="math inline">\(\Omega\)</span> 上的边值问题（boundary value
 problem, BVP）。其边界条件为力边界和位移边界的组合，<span
-class="math inline">\(\partial \Omega = \partial\Omega_{t} \cup
-\partial\Omega_{u}\)</span>，位移边界条件为 <span
-class="math inline">\(\boldsymbol{u}=\boldsymbol{u}_0\)</span>，力边界条件为
-<span
-class="math inline">\(\boldsymbol{t}=\boldsymbol{\sigma}\cdot\boldsymbol{n}\)</span>。区域内满足平衡方程和边界条件：
-<span class="math display">\[
-\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{f} = \boldsymbol{0},\quad
-\boldsymbol{\sigma}\cdot\boldsymbol{n}=\boldsymbol{t}_{0} \text{ at }
-\partial_{t}\Omega, \quad
-\boldsymbol{u}=\boldsymbol{u}_{0} \text{ at } \partial_{u}\Omega.
-\]</span> 应变场满足协调方程： <span class="math display">\[
-\boldsymbol{\varepsilon} = \frac{1}{2} ( \boldsymbol{u}\nabla +
-\nabla\boldsymbol{u} )\triangleq\nabla_{s}\boldsymbol{u}.
-\]</span>
-应力和应变之间由本构方程关联。在上述问题背景下，一些常见于原理的概念列举如下：</p>
+class="math inline">\(\partial \Omega = \partial \Omega_{t} \cup
+\partial \Omega_{u}\)</span>，位移边界条件为 <span
+class="math inline">\(\boldsymbol{\mathsf{u} } = \boldsymbol{\mathsf{u}
+}_{0}\)</span>，力边界条件为 <span
+class="math inline">\(\boldsymbol{\mathsf{t} } = \boldsymbol{\sigma}
+\cdot \boldsymbol{\mathsf{n}
+}\)</span>。区域内满足平衡方程和边界条件：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{\mathsf{f} } =
+\boldsymbol{\mathsf{0} }, \quad
+\boldsymbol{\sigma} \cdot \boldsymbol{\mathsf{n} } =
+\boldsymbol{\mathsf{t} }_{0} \ \text{at} \ \partial \Omega_{t}, \quad
+\boldsymbol{\mathsf{u} } = \boldsymbol{\mathsf{u} }_{0} \ \text{at} \
+\partial \Omega_{u}.
+\]</span></p>
+<p>应变场满足协调方程：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon} = \frac{1}{2} ( \boldsymbol{\mathsf{u} } \nabla
++ \nabla \boldsymbol{\mathsf{u} } ) \triangleq \nabla_{\mathtt{s} }
+\boldsymbol{\mathsf{u} }.
+\]</span></p>
+<p>应力和应变之间由本构方程关联。在上述问题背景下，一些常见于原理的概念列举如下：</p>
 <ul>
-<li><p>运动学允许的位移（kinematically admissible strain）：应变场 <span
-class="math inline">\(\boldsymbol{u}\)</span> 满足
-<strong>协调方程</strong> 和
-<strong>位移边界条件</strong>。所有满足这些条件的应变场构成的集合为
+<li><p><strong>运动学允许的应变场</strong>（kinematically admissible
+strain）：应变场 <span
+class="math inline">\(\boldsymbol{\varepsilon}\)</span>
+满足<strong>协调方程</strong>和<strong>位移边界条件</strong>。所有满足这些条件的应变场构成的集合为
 <span
-class="math inline">\(\mathcal{E}_{a}\)</span>。一个合法的应变场扰动由位移场的扰动给出，<span
-class="math inline">\(\delta\boldsymbol{\varepsilon}=\nabla_{s}\delta\boldsymbol{u}\)</span>。位移场扰动<span
-class="math inline">\(\delta\boldsymbol{u}\)</span> 所在的空间为 <span
-class="math display">\[
-\mathcal{U}_{0}^{a} = \{ \delta\boldsymbol{u} \mid
-\delta\boldsymbol{u}=\boldsymbol{0} \text{ at } \partial_{u}\Omega  \}.
+class="math inline">\(\mathscr{E}^{a}\)</span>。一个合法的应变场扰动由位移场的扰动给出，<span
+class="math inline">\(\delta \boldsymbol{\varepsilon} =
+\nabla_{\mathtt{s} } \delta \boldsymbol{\mathsf{u}
+}\)</span>。位移场扰动 <span class="math inline">\(\delta
+\boldsymbol{\mathsf{u} }\)</span> 所在的空间为</p>
+<p><span class="math display">\[
+\mathscr{U}_{0}^{a} = \{ \delta \boldsymbol{\mathsf{u} } \mid \delta
+\boldsymbol{\mathsf{u} } = \boldsymbol{\mathsf{0} } \ \text{at} \
+\partial \Omega_{u} \}.
 \]</span></p></li>
-<li><p>静力学允许的应力（statically admissible stress）：应力场 <span
-class="math inline">\(\boldsymbol{\sigma}\)</span> 满足
-<strong>平衡方程</strong> 和
-<strong>力边界条件</strong>。所有满足这些条件的应力场构成的集合为 <span
-class="math inline">\(\mathcal{S}^{a}\)</span>。对应的，一个合法的应力场扰动
+<li><p><strong>静力学允许的应力场</strong>（statically admissible
+stress）：应力场 <span
+class="math inline">\(\boldsymbol{\sigma}\)</span>
+满足<strong>平衡方程</strong>和<strong>力边界条件</strong>。所有满足这些条件的应力场构成的集合为
+<span
+class="math inline">\(\mathscr{S}^{a}\)</span>。对应的，一个合法的应力场扰动
 <span class="math inline">\(\delta \boldsymbol{\sigma}\)</span>
-所在的空间为 <span class="math display">\[
-\mathcal{S}_{0}^{a} = \{ \delta\boldsymbol{\sigma} \mid
-\delta\boldsymbol{\sigma} \cdot \nabla=\boldsymbol{0}; \quad
-\delta\boldsymbol{\sigma}\cdot\boldsymbol{n}=\boldsymbol{0} \text{ at }
-\partial_{t}\Omega \}.
+所在的空间为</p>
+<p><span class="math display">\[
+\mathscr{S}_{0}^{a} = \{ \delta \boldsymbol{\sigma} \mid \delta
+\boldsymbol{\sigma} \cdot \nabla = \boldsymbol{\mathsf{0} }, \ \delta
+\boldsymbol{\sigma} \cdot \boldsymbol{\mathsf{n} } =
+\boldsymbol{\mathsf{0} } \ \text{at} \ \partial \Omega_{t} \}.
 \]</span></p></li>
 <li><p>位移场和应力场一般还要满足连续性要求，<span
-class="math inline">\(\boldsymbol{u} \in H^{1}\)</span> 和 <span
-class="math inline">\(\boldsymbol{\sigma}\)</span>，<span
-class="math inline">\(\boldsymbol{\varepsilon}\in
-L^2\)</span>。</p></li>
+class="math inline">\(\boldsymbol{\mathsf{u} } \in H^{1}\)</span> 和
+<span class="math inline">\(\boldsymbol{\sigma},
+\boldsymbol{\varepsilon} \in L^{2}\)</span>。</p></li>
 </ul>
 <h2 id="虚功原理">虚功原理</h2>
-<p>虚功原理形式上是<strong>外力虚功等于内力虚功</strong>： <span
-class="math display">\[
+<p>虚功原理形式上是<strong>外力虚功与内力虚功之和等于零</strong>：</p>
+<p><span class="math display">\[
 \begin{equation}
 \delta W = \delta W_{I} + \delta W_{E} = 0,
 \label{eq:vw}
 \end{equation}
-\]</span> 然而，外力虚功或内力虚功可以有两种表达形式：一种以虚位移表示：
-<span class="math display">\[
-\delta W_{I} = \int_{\Omega}
-\delta\boldsymbol{\varepsilon}:\boldsymbol{\sigma} \,\mathrm{d}V, \quad
+\]</span></p>
+<p>然而，外力虚功或内力虚功可以有两种表达形式：一种以虚位移表示：</p>
+<p><span class="math display">\[
+\delta W_{I} = \int_{\Omega} \delta \boldsymbol{\varepsilon} :
+\boldsymbol{\sigma} \,\mathrm{d}V, \quad
 \delta W_{E} =
-- \int_{\Omega} \delta\boldsymbol{u} \cdot \boldsymbol{f} \,\mathrm{d}V
-- \int_{\partial \Omega_{t}} \delta\boldsymbol{u} \cdot
-\boldsymbol{t}_{0} \,\mathrm{d}\Gamma.
-\]</span> 另一种使用与虚位移对偶的虚力（virtual force）表示： <span
-class="math display">\[
-\delta W_{I}^{c} = \int_{\Omega}
-\boldsymbol{\varepsilon}:\delta\boldsymbol{\sigma} \,\mathrm{d}V, \quad
+-\int_{\Omega} \delta \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{f} } \,\mathrm{d}V
+- \int_{\partial \Omega_{t} } \delta \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{t} }_{0} \,\mathrm{d}\Gamma.
+\]</span></p>
+<p>另一种使用与虚位移对偶的虚力（virtual force）表示：</p>
+<p><span class="math display">\[
+\delta W_{I}^{c} = \int_{\Omega} \boldsymbol{\varepsilon} : \delta
+\boldsymbol{\sigma} \,\mathrm{d}V, \quad
 \delta W_{E}^{c} =
-- \int_{\partial \Omega_{u}} \boldsymbol{u}_{0} \cdot
-\delta\boldsymbol{t} \,\mathrm{d}\Gamma.
-\]</span> 在第一种表示下，应用分部积分，就得到 <span
-class="math display">\[
+-\int_{\partial \Omega_{u} } \boldsymbol{\mathsf{u} }_{0} \cdot \delta
+\boldsymbol{\mathsf{t} } \,\mathrm{d}\Gamma.
+\]</span></p>
+<p>在第一种表示下，应用分部积分，就得到</p>
+<p><span class="math display">\[
 \begin{aligned}
-0 &amp;= \int_{\Omega}
-\delta\boldsymbol{\varepsilon}:\boldsymbol{\sigma} \,\mathrm{d}V -
-\int_{\Omega} \delta\boldsymbol{u} \cdot \boldsymbol{f} \,\mathrm{d}V
-- \int_{\partial \Omega_{t}} \delta\boldsymbol{u} \cdot
-\boldsymbol{t}_{0} \,\mathrm{d}\Gamma \\
-&amp;= -\int_{\Omega} \delta\boldsymbol{u}\cdot\left(
-\boldsymbol{\sigma}\cdot\nabla+\boldsymbol{f} \right)\,\mathrm{d}V
-+ \int_{\partial_{t}\Omega} \delta\boldsymbol{u} \cdot (
-\boldsymbol{\sigma}\cdot\boldsymbol{n}-\boldsymbol{t}_{0} )
-\,\mathrm{d}\Gamma.
+0 &amp;= \int_{\Omega} \delta \boldsymbol{\varepsilon} :
+\boldsymbol{\sigma} \,\mathrm{d}V
+- \int_{\Omega} \delta \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{f} } \,\mathrm{d}V
+- \int_{\partial \Omega_{t} } \delta \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{t} }_{0} \,\mathrm{d}\Gamma \\
+&amp;= -\int_{\Omega} \delta \boldsymbol{\mathsf{u} } \cdot \left(
+\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{\mathsf{f} } \right)
+\,\mathrm{d}V
++ \int_{\partial \Omega_{t} } \delta \boldsymbol{\mathsf{u} } \cdot (
+\boldsymbol{\sigma} \cdot \boldsymbol{\mathsf{n} } -
+\boldsymbol{\mathsf{t} }_{0} ) \,\mathrm{d}\Gamma.
 \end{aligned}
-\]</span> 上式对任意虚位移 <span
-class="math inline">\(\delta\boldsymbol{u}\in\mathcal{U}_{0}^{a}\)</span>
-成立的充分必要条件是应力场满足平衡方程和力边界条件： <span
-class="math display">\[
+\]</span></p>
+<p>上式对任意虚位移 <span class="math inline">\(\delta
+\boldsymbol{\mathsf{u} } \in \mathscr{U}_{0}^{a}\)</span>
+成立的充分必要条件是应力场满足平衡方程和力边界条件：</p>
+<p><span class="math display">\[
 \begin{equation}
-\delta W=0, \quad \forall \delta\boldsymbol{u}\in \mathcal{S}_{0}^{a}
+\delta W = 0, \quad \forall \delta \boldsymbol{\mathsf{u} } \in
+\mathscr{U}_{0}^{a}
 \iff
-\boldsymbol{\sigma} \in \mathcal{S}^{a}.
+\boldsymbol{\sigma} \in \mathscr{S}^{a}.
 \label{eq:virtual_disp}
 \end{equation}
-\]</span> 类似的，对第二种表述使用分部积分得到 <span
-class="math display">\[
+\]</span></p>
+<p>类似地，对第二种表述使用分部积分得到</p>
+<p><span class="math display">\[
 \begin{aligned}
-0 &amp;= \int_{\Omega}
-\boldsymbol{\varepsilon}:\delta\boldsymbol{\sigma} \,\mathrm{d}V
-- \int_{\partial \Omega_{u}} \boldsymbol{u}_{0}\cdot
-\delta\boldsymbol{t} \,\mathrm{d}\Gamma
-= \int_{\Omega} \boldsymbol{\varepsilon}:\delta\boldsymbol{\sigma}
+0 &amp;= \int_{\Omega} \boldsymbol{\varepsilon} : \delta
+\boldsymbol{\sigma} \,\mathrm{d}V
+- \int_{\partial \Omega_{u} } \boldsymbol{\mathsf{u} }_{0} \cdot \delta
+\boldsymbol{\mathsf{t} } \,\mathrm{d}\Gamma
+= \int_{\Omega} \boldsymbol{\varepsilon} : \delta \boldsymbol{\sigma}
 \,\mathrm{d}V
-+ \int_{\Omega} \boldsymbol{u}\cdot
-\underbrace{(\delta\boldsymbol{\sigma}\cdot\nabla)}_{=\boldsymbol{0}}
++ \int_{\Omega} \boldsymbol{\mathsf{u} } \cdot \underbrace{(\delta
+\boldsymbol{\sigma} \cdot \nabla)}_{= \boldsymbol{\mathsf{0} } }
 \,\mathrm{d}V
-- \int_{\partial \Omega_{u}} \boldsymbol{u}_{0} \cdot
-\delta\boldsymbol{t} \,\mathrm{d}\Gamma \\
-&amp;= \int_{\Omega}
-(\boldsymbol{\varepsilon}-\nabla_{s}\boldsymbol{u}):\delta\boldsymbol{\sigma}
-\,\mathrm{d}V
-+ \int_{\partial \Omega_{u}} ( \boldsymbol{u}-\boldsymbol{u}_{0}) \cdot
-\delta\boldsymbol{t} \,\mathrm{d}\Gamma
+- \int_{\partial \Omega_{u} } \boldsymbol{\mathsf{u} }_{0} \cdot \delta
+\boldsymbol{\mathsf{t} } \,\mathrm{d}\Gamma \\
+&amp;= \int_{\Omega} (\boldsymbol{\varepsilon} - \nabla_{\mathtt{s} }
+\boldsymbol{\mathsf{u} }) : \delta \boldsymbol{\sigma} \,\mathrm{d}V
++ \int_{\partial \Omega_{u} } ( \boldsymbol{\mathsf{u} } -
+\boldsymbol{\mathsf{u} }_{0}) \cdot \delta \boldsymbol{\mathsf{t} }
+\,\mathrm{d}\Gamma.
 \end{aligned}
-\]</span> 因此，上式对任意虚应力 <span
-class="math inline">\(\delta\boldsymbol{\sigma}\in
-\mathcal{S}_{0}^{a}\)</span>
-成立的充分必要条件是应变场满足协调方程和边界条件： <span
-class="math display">\[
+\]</span></p>
+<p>因此，上式对任意虚应力 <span class="math inline">\(\delta
+\boldsymbol{\sigma} \in \mathscr{S}_{0}^{a}\)</span>
+成立的充分必要条件是应变场满足协调方程和边界条件：</p>
+<p><span class="math display">\[
 \begin{equation}
-\delta W^{c} = 0, \quad \forall \delta\boldsymbol{\sigma}\in
-\mathcal{S}_{0}^{a}
+\delta W^{c} = 0, \quad \forall \delta \boldsymbol{\sigma} \in
+\mathscr{S}_{0}^{a}
 \iff
-\boldsymbol{\varepsilon} \in \mathcal{E}^{a}.
+\boldsymbol{\varepsilon} \in \mathscr{E}^{a}.
 \label{eq:virtual_force}
 \end{equation}
 \]</span></p>
-<blockquote>
-<p><strong>Remark</strong></p>
+<div class="note info"><p><strong>评注</strong>：</p>
 <ol type="1">
 <li>虚功原理只要求应变或应力场在容许空间中，不要求通过某一具体的本构与虚应力或虚应变关联。因此，虚功原理也适用于非弹性问题。</li>
-<li>外力功是外力对系统做的功，在做功中一般会随位移发生变化（例如外力拉动弹簧，<span
+<li>外力功是外力对系统做的功，在加载过程中一般会随位移发生变化（例如外力拉动弹簧，<span
 class="math inline">\(F(u) = ku\)</span>）。外力势能总假设外力不变（dead
-load），所以可以写成势能的形式。对于初始无应力的弹性问题，外力势能等于两倍的外力功（
-Clapeyron 原理）。</li>
+load），所以可以写成势能的形式。对于初始无应力的线弹性问题，不变外力在真实位移上所做的功等于两倍的应变能（Clapeyron
+定理）。</li>
 </ol>
-</blockquote>
+</div>
 <h2 id="最小势能原理与最小余能原理">最小势能原理与最小余能原理</h2>
 <p>无论是最小势能原理，或是最小余能原理，都可以看作是虚功原理的特例：应力应变之间通过势能函数关联。因此，最小势能或余能原理将材料限定在超弹类型上。在引入势能函数之后，可以定义关于位移场或应力场的泛函，使得该泛函的一阶变分恰好等于总虚功表达式
 <span
-class="math inline">\(\eqref{eq:vw}\)</span>。与虚功原理的表述类似，弹性体内的势能一方面可表示为关于应变的应变能：
-<span class="math display">\[
+class="math inline">\(\eqref{eq:vw}\)</span>。与虚功原理的表述类似，弹性体内的势能一方面可表示为关于应变的应变能：</p>
+<p><span class="math display">\[
 \mathcal{U}(\boldsymbol{\varepsilon}) = \int_{\Omega}
-\psi(\boldsymbol{\varepsilon}) \,\mathrm{d}V,\quad
+\psi(\boldsymbol{\varepsilon}) \,\mathrm{d}V, \quad
 \psi(\boldsymbol{\varepsilon}) \triangleq
-\int_{0}^{\boldsymbol{\varepsilon}}
-\boldsymbol{\sigma}:\mathrm{d}\boldsymbol{\varepsilon}
-= \frac{1}{2}
-\boldsymbol{\varepsilon}:\mathbb{L}:\boldsymbol{\varepsilon},
-\]</span> 或者表示为关于应力的余能： <span class="math display">\[
-\mathcal{U}^{c}(\boldsymbol{\varepsilon}) = \int_{\Omega}
-\psi^{c}(\boldsymbol{\varepsilon}) \,\mathrm{d}V,\quad
-\psi^{c}(\boldsymbol{\varepsilon}) \triangleq
-\int_{0}^{\boldsymbol{\sigma}}
-\boldsymbol{\varepsilon}:\mathrm{d}\boldsymbol{\sigma}
-= \frac{1}{2} \boldsymbol{\sigma}:\mathbb{M}:\boldsymbol{\sigma}.
-\]</span> 两种类型的势能通过 Legendre 变换关联： <span
-class="math display">\[
+\int_{0}^{\boldsymbol{\varepsilon} } \boldsymbol{\sigma} :
+\mathrm{d}\boldsymbol{\varepsilon}
+= \frac{1}{2} \boldsymbol{\varepsilon} : \mathbb{L} :
+\boldsymbol{\varepsilon},
+\]</span></p>
+<p>或者表示为关于应力的余能：</p>
+<p><span class="math display">\[
+\mathcal{U}^{c}(\boldsymbol{\sigma}) = \int_{\Omega}
+\psi^{c}(\boldsymbol{\sigma}) \,\mathrm{d}V, \quad
+\psi^{c}(\boldsymbol{\sigma}) \triangleq \int_{0}^{\boldsymbol{\sigma} }
+\boldsymbol{\varepsilon} : \mathrm{d}\boldsymbol{\sigma}
+= \frac{1}{2} \boldsymbol{\sigma} : \mathbb{M} : \boldsymbol{\sigma}.
+\]</span></p>
+<p>两种类型的势能通过 Legendre 变换关联：</p>
+<p><span class="math display">\[
 \psi(\boldsymbol{\varepsilon}) + \psi^{c}(\boldsymbol{\sigma}) =
-\boldsymbol{\sigma}:\boldsymbol{\varepsilon}.
-\]</span> 弹性体的<strong>总势能</strong>定义为应变能和外力势能之和：
-<span class="math display">\[
+\boldsymbol{\sigma} : \boldsymbol{\varepsilon}.
+\]</span></p>
+<p>弹性体的<strong>总势能</strong>定义为应变能和外力势能之和：</p>
+<p><span class="math display">\[
 \begin{equation}
-\Pi(\boldsymbol{u}) \triangleq \underbrace{\frac{1}{2}\int_{\Omega}
-\boldsymbol{\varepsilon}:\mathbb{L}:\boldsymbol{\varepsilon}
-\,\mathrm{d}V}_{\mathcal{U}}
-\quad \underbrace{- \int_{\Omega} \boldsymbol{f}\cdot\boldsymbol{u}
-\,\mathrm{d}V
-- \int_{\partial\Omega}
-\boldsymbol{t}\cdot\boldsymbol{u}\,\mathrm{d}\Gamma}_{\mathcal{V}},
+\Pi(\boldsymbol{\mathsf{u} }) \triangleq \underbrace{\frac{1}{2}
+\int_{\Omega} \boldsymbol{\varepsilon} : \mathbb{L} :
+\boldsymbol{\varepsilon} \,\mathrm{d}V}_{\mathcal{U} }
+\quad \underbrace{-\int_{\Omega} \boldsymbol{\mathsf{f} } \cdot
+\boldsymbol{\mathsf{u} } \,\mathrm{d}V
+- \int_{\partial \Omega} \boldsymbol{\mathsf{t} } \cdot
+\boldsymbol{\mathsf{u} } \,\mathrm{d}\Gamma}_{\mathcal{V} },
 \label{eq:total_potential}
 \end{equation}
 \]</span></p>
 <p>并定义在运动学允许的位移所组成的空间 <span
-class="math inline">\(\mathcal{U}^{a}\)</span>
+class="math inline">\(\mathscr{U}^{a}\)</span>
 当中。可以验证，总势能泛函的一阶变分等于虚功表达式 <span
-class="math inline">\(\eqref{eq:vw}\)</span>： <span
-class="math display">\[
-\delta\Pi=\delta W.
-\]</span>
-对应的，弹性体的<strong>总余能</strong>定义为余能与外力势能之和： <span
-class="math display">\[
+class="math inline">\(\eqref{eq:vw}\)</span>：</p>
+<p><span class="math display">\[
+\delta \Pi = \delta W.
+\]</span></p>
+<p>对应的，弹性体的<strong>总余能</strong>定义为余能与外力势能之和：</p>
+<p><span class="math display">\[
 \begin{equation}
-\Pi^{c}(\boldsymbol{\sigma}) \triangleq
-\underbrace{\frac{1}{2}\int_{\Omega}
-\boldsymbol{\sigma}:\mathbb{M}:\boldsymbol{\sigma}
-\,\mathrm{d}V}_{\mathcal{U}^c}
-\quad \underbrace{- \int_{\Omega} \boldsymbol{f}\cdot\boldsymbol{u}
-\,\mathrm{d}V
-- \int_{\partial\Omega}
-\boldsymbol{t}\cdot\boldsymbol{u}\,\mathrm{d}\Gamma}_{\mathcal{V}},
+\Pi^{c}(\boldsymbol{\sigma}) \triangleq \underbrace{\frac{1}{2}
+\int_{\Omega} \boldsymbol{\sigma} : \mathbb{M} : \boldsymbol{\sigma}
+\,\mathrm{d}V}_{\mathcal{U}^{c} }
+\quad \underbrace{-\int_{\Omega} \boldsymbol{\mathsf{f} } \cdot
+\boldsymbol{\mathsf{u} } \,\mathrm{d}V
+- \int_{\partial \Omega} \boldsymbol{\mathsf{t} } \cdot
+\boldsymbol{\mathsf{u} } \,\mathrm{d}\Gamma}_{\mathcal{V} },
 \label{eq:total_c_potential}
 \end{equation}
-\]</span> 对该势能的一阶变分同样与虚功表达式相同： <span
-class="math display">\[
-\delta\Pi^{c} = \delta W^{c}.
-\]</span> 因此，虚功原理的陈述就等价于： <span class="math display">\[
+\]</span></p>
+<p>对该势能的一阶变分同样与虚功表达式相同：</p>
+<p><span class="math display">\[
+\delta \Pi^{c} = \delta W^{c}.
+\]</span></p>
+<p>因此，虚功原理的陈述就等价于：</p>
+<p><span class="math display">\[
 \begin{equation}
-\delta\Pi(\boldsymbol{u}^{*}) = 0 \iff
-\boldsymbol{\sigma}^{*}=\mathbb{L}:\boldsymbol{\varepsilon}^{*} \in
-\mathcal{S}^{a}
-\label{eq:min_potential},
+\delta \Pi(\boldsymbol{\mathsf{u} }^{*}) = 0 \iff
+\boldsymbol{\sigma}^{*} = \mathbb{L} : \boldsymbol{\varepsilon}^{*} \in
+\mathscr{S}^{a},
+\label{eq:min_potential}
 \end{equation}
-\]</span> 和 <span class="math display">\[
+\]</span></p>
+<p>和</p>
+<p><span class="math display">\[
 \begin{equation}
-\delta\Pi^{c}(\boldsymbol{\sigma}^{*}) = 0 \iff
-\boldsymbol{\varepsilon}^{*}=\mathbb{M}:\boldsymbol{\sigma}^{*} \in
-\mathcal{E}^{a}.
+\delta \Pi^{c}(\boldsymbol{\sigma}^{*}) = 0 \iff
+\boldsymbol{\varepsilon}^{*} = \mathbb{M} : \boldsymbol{\sigma}^{*} \in
+\mathscr{E}^{a}.
 \label{eq:min_c_potential}
 \end{equation}
-\]</span> 在一阶变分等于零的泛函取值之所以是最小的，是因为势能泛函是
-quadratic form，并且弹性模量 <span
-class="math inline">\(\mathbb{L}\)</span> 和柔度 <span
-class="math inline">\(\mathbb{M}\)</span> 是正定的，所以二阶变分 <span
-class="math display">\[
-\delta^2\Pi(\boldsymbol{u}) = \frac{1}{2} \int_{\Omega}
-\delta\boldsymbol{\varepsilon}:\mathbb{L}:\delta\boldsymbol{\varepsilon}
-\,\mathrm{d}V &gt;0, \quad
-\delta^2\Pi^{c}(\boldsymbol{\sigma}) = \frac{1}{2} \int_{\Omega}
-\delta\boldsymbol{\sigma}:\mathbb{M}:\delta\boldsymbol{\sigma}
-\,\mathrm{d}V &gt;0.
+\]</span></p>
+<p>在一阶变分等于零的泛函取值之所以是最小的，是因为势能泛函是二次型（quadratic
+form），并且弹性模量 <span class="math inline">\(\mathbb{L}\)</span>
+和柔度 <span class="math inline">\(\mathbb{M}\)</span>
+是正定的，所以二阶变分满足</p>
+<p><span class="math display">\[
+\delta^{2} \Pi(\boldsymbol{\mathsf{u} }) = \frac{1}{2} \int_{\Omega}
+\delta \boldsymbol{\varepsilon} : \mathbb{L} : \delta
+\boldsymbol{\varepsilon} \,\mathrm{d}V &gt; 0, \quad
+\delta^{2} \Pi^{c}(\boldsymbol{\sigma}) = \frac{1}{2} \int_{\Omega}
+\delta \boldsymbol{\sigma} : \mathbb{M} : \delta \boldsymbol{\sigma}
+\,\mathrm{d}V &gt; 0.
 \]</span></p>
 <h2 id="clapeyron-定理">Clapeyron 定理</h2>
-<p>当变形体处于平衡状态，并在变形过程中外力项（体力与边界上的外力）保持不变，那么作用在运动学允许的位移场上的外力势能等于两倍的应变能（或余能）。其数学表达式如下：
-<span class="math display">\[
-\int_{\Omega} \boldsymbol{u} \cdot \boldsymbol{f}\,\mathrm{d}V +
-\int_{\partial \Omega} \boldsymbol{u}\cdot\boldsymbol{t}
-\,\mathrm{d}\Gamma
+<p>当变形体处于平衡状态，并在变形过程中外力项（体力与边界上的外力）保持不变，那么作用在运动学允许的位移场上的外力功（即
+<span
+class="math inline">\(-\mathcal{V}\)</span>）等于两倍的应变能（或余能）。其数学表达式如下：</p>
+<p><span class="math display">\[
+\int_{\Omega} \boldsymbol{\mathsf{u} } \cdot \boldsymbol{\mathsf{f} }
+\,\mathrm{d}V + \int_{\partial \Omega} \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{t} } \,\mathrm{d}\Gamma
 \left\{\begin{aligned}
-&amp;= \int_{\Omega} \boldsymbol{u} \cdot \boldsymbol{f}\,\mathrm{d}V +
-\int_{\partial \Omega}
-\boldsymbol{u}\cdot\boldsymbol{\sigma}\cdot\boldsymbol{n}
-\,\mathrm{d}\Gamma \\
-&amp;= \int_{\Omega} \boldsymbol{u} \cdot \boldsymbol{f}\,\mathrm{d}V +
-\int_{\Omega} (\boldsymbol{u}\cdot\boldsymbol{\sigma})\cdot\nabla
+&amp;= \int_{\Omega} \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{f} } \,\mathrm{d}V + \int_{\partial \Omega}
+\boldsymbol{\mathsf{u} } \cdot \boldsymbol{\sigma} \cdot
+\boldsymbol{\mathsf{n} } \,\mathrm{d}\Gamma \\
+&amp;= \int_{\Omega} \boldsymbol{\mathsf{u} } \cdot
+\boldsymbol{\mathsf{f} } \,\mathrm{d}V + \int_{\Omega}
+(\boldsymbol{\mathsf{u} } \cdot \boldsymbol{\sigma}) \cdot \nabla
 \,\mathrm{d}V \\
-&amp;= \int_{\Omega} \boldsymbol{u} \cdot (
-\underbrace{\boldsymbol{\sigma}\cdot\nabla +
-\boldsymbol{f}}_{=\boldsymbol{0}} ) \,\mathrm{d}V
+&amp;= \int_{\Omega} \boldsymbol{\mathsf{u} } \cdot (
+\underbrace{\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{\mathsf{f} }
+}_{= \boldsymbol{\mathsf{0} } } ) \,\mathrm{d}V
 + \int_{\Omega} \boldsymbol{\varepsilon} : \boldsymbol{\sigma}
 \,\mathrm{d}V
 \end{aligned}\right.
@@ -571,48 +603,52 @@ class="math display">\[
 \,\mathrm{d}V.
 \]</span></p>
 <h2 id="betti-互易定理">Betti 互易定理</h2>
-<p>考虑两组位移，外力对 <span
-class="math inline">\((\boldsymbol{f}^{(1)},
-\boldsymbol{u}^{(1)})\)</span> 和 <span
-class="math inline">\((\boldsymbol{f}^{(2)},\boldsymbol{u}^{(2)})\)</span>。位移与外力通过线弹性
-BVP 关联。Betti 互易定理表述为：第一组中的外力作用在第二组位移场的外力功
+<p>考虑两组位移与外力对 <span
+class="math inline">\((\boldsymbol{\mathsf{f} }^{(1)},
+\boldsymbol{\mathsf{u} }^{(1)})\)</span> 和 <span
+class="math inline">\((\boldsymbol{\mathsf{f} }^{(2)},
+\boldsymbol{\mathsf{u} }^{(2)})\)</span>，位移与外力通过线弹性 BVP
+关联。Betti 互易定理表述为：第一组中的外力作用在第二组位移场的外力功
 <span
 class="math inline">\(W_{12}\)</span>，等于第二组外力作用在第一组位移场的外力功
-<span class="math inline">\(W_{21}\)</span>，数学表达式为： <span
-class="math display">\[
+<span class="math inline">\(W_{21}\)</span>，数学表达式为：</p>
+<p><span class="math display">\[
 \begin{aligned}
-W_{12} &amp;= \int_{\Omega} \boldsymbol{f}^{(1)} \cdot
-\boldsymbol{u}^{(2)} \,\mathrm{d}V
-+ \int_{\partial\Omega} \boldsymbol{t}^{(1)} \cdot \boldsymbol{u}^{(2)}
-\,\mathrm{d}\Gamma \\
-&amp;= \int_{\Omega} \boldsymbol{f}^{(2)} \cdot \boldsymbol{u}^{(1)}
-\,\mathrm{d}V
-+ \int_{\partial\Omega} \boldsymbol{t}^{(2)} \cdot \boldsymbol{u}^{(1)}
-\,\mathrm{d}\Gamma = W_{21}.
+W_{12} &amp;= \int_{\Omega} \boldsymbol{\mathsf{f} }^{(1)} \cdot
+\boldsymbol{\mathsf{u} }^{(2)} \,\mathrm{d}V
++ \int_{\partial \Omega} \boldsymbol{\mathsf{t} }^{(1)} \cdot
+\boldsymbol{\mathsf{u} }^{(2)} \,\mathrm{d}\Gamma \\
+&amp;= \int_{\Omega} \boldsymbol{\mathsf{f} }^{(2)} \cdot
+\boldsymbol{\mathsf{u} }^{(1)} \,\mathrm{d}V
++ \int_{\partial \Omega} \boldsymbol{\mathsf{t} }^{(2)} \cdot
+\boldsymbol{\mathsf{u} }^{(1)} \,\mathrm{d}\Gamma = W_{21}.
 \end{aligned}
-\]</span> 证明的主要思路是通过分部积分和平衡方程将外力功转化为内力功：
-<span class="math display">\[
+\]</span></p>
+<p>证明的主要思路是通过分部积分和平衡方程将外力功转化为内力功：</p>
+<p><span class="math display">\[
 \begin{aligned}
 W_{12}
-&amp;= \int_{\Omega} \boldsymbol{f}^{(1)} \cdot \boldsymbol{u}^{(2)}
-\,\mathrm{d}V
-+ \int_{\partial\Omega} \boldsymbol{n} \cdot \boldsymbol{\sigma}^{(1)}
-\cdot \boldsymbol{u}^{(2)} \,\mathrm{d}\Gamma
-= \int_{\Omega} \boldsymbol{f}^{(1)} \cdot \boldsymbol{u}^{(2)}
-\,\mathrm{d}V
+&amp;= \int_{\Omega} \boldsymbol{\mathsf{f} }^{(1)} \cdot
+\boldsymbol{\mathsf{u} }^{(2)} \,\mathrm{d}V
++ \int_{\partial \Omega} \boldsymbol{\mathsf{n} } \cdot
+\boldsymbol{\sigma}^{(1)} \cdot \boldsymbol{\mathsf{u} }^{(2)}
+\,\mathrm{d}\Gamma
+= \int_{\Omega} \boldsymbol{\mathsf{f} }^{(1)} \cdot
+\boldsymbol{\mathsf{u} }^{(2)} \,\mathrm{d}V
 + \int_{\Omega} \nabla \cdot \left( \boldsymbol{\sigma}^{(1)} \cdot
-\boldsymbol{u}^{(2)} \right) \,\mathrm{d}V \\
-&amp;= \int_{\Omega} \underbrace{\left(\boldsymbol{f}^{(1)} +
-\boldsymbol{\sigma}^{(1)} \cdot\nabla \right)}_{\equiv0}  \cdot
-\boldsymbol{u}^{(2)} \,\mathrm{d}V
+\boldsymbol{\mathsf{u} }^{(2)} \right) \,\mathrm{d}V \\
+&amp;= \int_{\Omega} \underbrace{\left(\boldsymbol{\mathsf{f} }^{(1)} +
+\boldsymbol{\sigma}^{(1)} \cdot \nabla \right)}_{\equiv
+\boldsymbol{\mathsf{0} } } \cdot \boldsymbol{\mathsf{u} }^{(2)}
+\,\mathrm{d}V
 + \int_{\Omega} \boldsymbol{\sigma}^{(1)} :
 \boldsymbol{\varepsilon}^{(2)} \,\mathrm{d}V.
 \end{aligned}
 \]</span></p>
-<p>这两组位移和外力虽然各不相同，但是都在同一个弹性系统上得到的，也即模量相同，因此有
-<span class="math display">\[
-W_{12}= \int_{\Omega} \left( \boldsymbol{\varepsilon}^{(1)} : \mathbb{L}
-\right) : \boldsymbol{\varepsilon}^{(2)} \,\mathrm{d}V
+<p>这两组位移和外力虽然各不相同，但是都在同一个弹性系统上得到的，也即模量相同，因此有</p>
+<p><span class="math display">\[
+W_{12} = \int_{\Omega} \left( \boldsymbol{\varepsilon}^{(1)} :
+\mathbb{L} \right) : \boldsymbol{\varepsilon}^{(2)} \,\mathrm{d}V
 = \int_{\Omega} \boldsymbol{\varepsilon}^{(1)} : \left( \mathbb{L} :
 \boldsymbol{\varepsilon}^{(2)} \right) \,\mathrm{d}V
 = \int_{\Omega} \boldsymbol{\varepsilon}^{(1)} :
@@ -640,12 +676,12 @@ W_{12}= \int_{\Omega} \left( \boldsymbol{\varepsilon}^{(1)} : \mathbb{L}
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/math/%E5%8F%98%E5%88%86%E4%B8%8E%E5%BE%AE%E5%88%86%E6%B3%95%E5%88%99%E5%BD%A2%E5%BC%8F%E4%B8%80%E8%87%B4%E6%80%A7%E7%9A%84%E8%AF%B4%E6%98%8E/" rel="prev" title="变分与微分法则形式一致性的说明">
+                <a href="/math/functional/%E5%8F%98%E5%88%86%E4%B8%8E%E5%BE%AE%E5%88%86%E6%B3%95%E5%88%99%E5%BD%A2%E5%BC%8F%E4%B8%80%E8%87%B4%E6%80%A7%E7%9A%84%E8%AF%B4%E6%98%8E/" rel="prev" title="变分与微分法则形式一致性的说明">
                   <i class="fa fa-angle-left"></i> 变分与微分法则形式一致性的说明
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/math/%E5%8F%98%E5%88%86-Gateaux-%E5%AF%BC%E6%95%B0%E4%B8%8E-Frechet-%E5%AF%BC%E6%95%B0/" rel="next" title="Gâteaux 导数与 Fréchet 导数的简介">
+                <a href="/math/functional/G%C3%A2teaux-%E5%AF%BC%E6%95%B0%E4%B8%8E-Fr%C3%A9chet-%E5%AF%BC%E6%95%B0%E7%9A%84%E7%AE%80%E4%BB%8B/" rel="next" title="Gâteaux 导数与 Fréchet 导数的简介">
                   Gâteaux 导数与 Fréchet 导数的简介 <i class="fa fa-angle-right"></i>
                 </a>
             </div>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="考虑如图所示的复合胞元，并整体嵌入到弹性介质中。如下平面的几何构型代表了两种胞元：  同心球胞（Composite Sphere Assemblage, CSA）； 同心圆柱（Composite Cylinder Assemblage, CCA）。    嵌入等效介质中的单颗复合球&#x2F;圆柱胞元示意图  如果将复合胞元嵌入到模量相同的弹性介质中，此时对复合胞元之外的位移和应变场没有任何的扰动。继续用形">
+<meta property="og:type" content="article">
+<meta property="og:title" content="复合胞元">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%A4%8D%E5%90%88%E8%83%9E%E5%85%83/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="考虑如图所示的复合胞元，并整体嵌入到弹性介质中。如下平面的几何构型代表了两种胞元：  同心球胞（Composite Sphere Assemblage, CSA）； 同心圆柱（Composite Cylinder Assemblage, CCA）。    嵌入等效介质中的单颗复合球&#x2F;圆柱胞元示意图  如果将复合胞元嵌入到模量相同的弹性介质中，此时对复合胞元之外的位移和应变场没有任何的扰动。继续用形">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260221154136363.png">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260221154752224.png">
+<meta property="article:published_time" content="2026-07-24T11:45:03.000Z">
+<meta property="article:modified_time" content="2026-12-12T02:55:47.837Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Hashin--Shtrikman 上下界">
+<meta property="article:tag" content="复合圆柱">
+<meta property="article:tag" content="复合球胞">
+<meta property="article:tag" content="广义自洽方法">
+<meta property="article:tag" content="细观力学">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qiuxiaohuo.github.io/assets/image-20260221154136363.png">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%A4%8D%E5%90%88%E8%83%9E%E5%85%83/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%A4%8D%E5%90%88%E8%83%9E%E5%85%83/","path":"mech/mmech/特殊几何域的解析解/复合胞元/","title":"复合胞元"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>复合胞元 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%A4%8D%E5%90%88%E8%83%9E%E5%85%83/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E5%BF%83%E7%90%83%E8%83%9Ecsa"><span class="nav-number">1.</span> <span class="nav-text">同心球胞（CSA）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E5%BF%83%E5%9C%86%E6%9F%B1cca"><span class="nav-number">2.</span> <span class="nav-text">同心圆柱（CCA）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%BA%A6%E6%9D%9F%E7%AD%89%E5%BC%8F"><span class="nav-number">2.1.</span> <span class="nav-text">等效模量约束等式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="nav-number">2.2.</span> <span class="nav-text">等效模量表达式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%AA%E5%88%87%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1"><span class="nav-number">3.</span> <span class="nav-text">剪切模量的估计</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#csa-%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.1.</span> <span class="nav-text">CSA 模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#cca-%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.2.</span> <span class="nav-text">CCA 模型</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%A4%8D%E5%90%88%E8%83%9E%E5%85%83/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="复合胞元 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          复合胞元
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 19:45:03" itemprop="dateCreated datePublished" datetime="2026-07-24T19:45:03+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 10:55:47" itemprop="dateModified" datetime="2026-12-12T10:55:47+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/" itemprop="url" rel="index"><span itemprop="name">特殊几何域的解析解</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>考虑如图所示的复合胞元，并整体嵌入到弹性介质中。如下平面的几何构型代表了两种胞元：</p>
+<ol type="1">
+<li>同心球胞（Composite Sphere Assemblage, CSA）；</li>
+<li>同心圆柱（Composite Cylinder Assemblage, CCA）。</li>
+</ol>
+<figure>
+<img data-src="/assets/image-20260221154136363.png"
+alt="嵌入等效介质中的单颗复合球/圆柱胞元示意图" />
+<figcaption
+aria-hidden="true">嵌入等效介质中的单颗复合球/圆柱胞元示意图</figcaption>
+</figure>
+<p>如果将复合胞元嵌入到<strong>模量相同的弹性介质中</strong>，此时对复合胞元之外的位移和应变场没有任何的扰动。继续用形状相似，但是大小可能不同的复合胞元替换其它区域的弹性介质，不断重复之后，就得到图中所示具有类似于分形结构的
+RVE：</p>
+<figure>
+<img data-src="/assets/image-20260221154752224.png"
+alt="自相似分形填充的复合胞元 RVE 示意图" />
+<figcaption aria-hidden="true">自相似分形填充的复合胞元 RVE
+示意图</figcaption>
+</figure>
+<p>于是求解图中所示 RVE
+的等效模量，等价于求解如下嵌入到等效弹性介质中单个胞元的等效模量问题：</p>
+<p><span class="math display">\[
+\begin{cases}
+  (\lambda^{(\mathtt{f})} + G^{(\mathtt{f})})\nabla(\nabla \cdot
+\boldsymbol{\mathsf{u}}) +
+G^{(\mathtt{f})}\nabla^{2}\boldsymbol{\mathsf{u}} =
+\boldsymbol{\mathsf{0}}, &amp; r \leq r^{(\mathtt{f})}, \\
+  (\lambda^{(\mathtt{m})} + G^{(\mathtt{m})})\nabla(\nabla \cdot
+\boldsymbol{\mathsf{u}}) +
+G^{(\mathtt{m})}\nabla^{2}\boldsymbol{\mathsf{u}} =
+\boldsymbol{\mathsf{0}}, &amp; r^{(\mathtt{f})} &lt; r \leq
+r^{(\mathtt{m})}, \\
+  (\lambda^{\mathtt{c}} + G^{\mathtt{c}})\nabla(\nabla \cdot
+\boldsymbol{\mathsf{u}}) +
+G^{\mathtt{c}}\nabla^{2}\boldsymbol{\mathsf{u}} =
+\boldsymbol{\mathsf{0}}, &amp; r &gt; r^{(\mathtt{m})}.
+\end{cases}
+\]</span></p>
+<p>以下将分别求解同心球胞和同心圆柱集合体的等效模量。对于这两种几何模型，<strong>使用上标
+<span class="math inline">\(\square^{(\mathtt{m})}\)</span>
+表示外层基体材料，上标 <span
+class="math inline">\(\square^{(\mathtt{f})}\)</span>
+表示内层材料。</strong></p>
+<h2 id="同心球胞csa">同心球胞（CSA）</h2>
+<p>当施加在远场的应变是静水压力 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0} =
+\frac{1}{3}\varepsilon_{0}\boldsymbol{I}\)</span>，此时方程的解具有球对称性，因此可以仿效于求解圆球异质问题的思路，假设位移解具有如下形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:A}
+  \boldsymbol{\mathsf{u}} = \begin{cases}
+    C\boldsymbol{\varepsilon}_{0} \cdot \boldsymbol{\mathsf{r}}, &amp; r
+\leq r^{(\mathtt{f})}, \\
+    A\boldsymbol{\varepsilon}_{0} \cdot \boldsymbol{\mathsf{r}} -
+B\dfrac{\boldsymbol{\varepsilon}_{0} \cdot
+\boldsymbol{\mathsf{r}}}{(r/r^{(\mathtt{m})})^{3}}, &amp;
+r^{(\mathtt{f})} &lt; r \leq r^{(\mathtt{m})}, \\
+    \boldsymbol{\varepsilon}_{0} \cdot \boldsymbol{\mathsf{r}}, &amp; r
+&gt; r^{(\mathtt{m})}.
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>对应的应变场等于</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:B}
+  \boldsymbol{\varepsilon} = \begin{cases}
+    C\boldsymbol{\varepsilon}_{0}, &amp; r \leq r^{(\mathtt{f})}, \\
+    A\boldsymbol{\varepsilon}_{0} - B\Big(
+\dfrac{3\boldsymbol{\mathsf{n}} \otimes \boldsymbol{\mathsf{n}} -
+\boldsymbol{I}}{(r/r^{(\mathtt{m})})^{3}} \Big) \cdot
+\boldsymbol{\varepsilon}_{0}, &amp; r^{(\mathtt{f})} &lt; r \leq
+r^{(\mathtt{m})}, \\
+    \boldsymbol{\varepsilon}_{0}, &amp; r &gt; r^{(\mathtt{m})}.
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>以及各向同性材料的应力应变本构方程等于</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} =
+K(\operatorname{tr}\boldsymbol{\varepsilon})\boldsymbol{I} +
+2G\boldsymbol{\varepsilon}^{\mathtt{dev}}, \quad
+\boldsymbol{\varepsilon}^{\mathtt{dev}} = \boldsymbol{\varepsilon} -
+\frac{1}{3}(\operatorname{tr}\boldsymbol{\varepsilon})\boldsymbol{I}.
+\]</span></p>
+<p>在界面 <span class="math inline">\(r = r^{(\mathtt{m})}\)</span> 和
+<span class="math inline">\(r = r^{(\mathtt{f})}\)</span>
+分别根据位移和应力连续方程，得到待定系数 <span class="math inline">\(A,
+B, C\)</span> 分别为</p>
+<p><span class="math display">\[
+A = \frac{1}{1 - c^{(\mathtt{f})}\kappa^{(\mathtt{fm})}}, \quad
+B = \frac{-\kappa^{(\mathtt{fm})}}{1 -
+c^{(\mathtt{f})}\kappa^{(\mathtt{fm})}}, \quad
+C = \frac{K^{(\mathtt{m})} + 4G^{(\mathtt{m})}/3}{K^{(\mathtt{f})} +
+4G^{(\mathtt{m})}/3} A,
+\]</span></p>
+<p>其中使用到系数 <span
+class="math inline">\(\kappa^{(\mathtt{fm})}\)</span> 和体积分数 <span
+class="math inline">\(c^{(\mathtt{f})}\)</span>：</p>
+<p><span class="math display">\[
+\kappa^{(\mathtt{fm})} \triangleq \frac{K^{(\mathtt{f})} -
+K^{(\mathtt{m})}}{K^{(\mathtt{f})} + 4G^{(\mathtt{m})}/3}, \quad
+c^{(\mathtt{f})} = \big(r^{(\mathtt{f})}\big)^{3} /
+\big(r^{(\mathtt{m})}\big)^{3}.
+\]</span></p>
+<p>代入在界面 <span class="math inline">\(r = r^{(\mathtt{m})}\)</span>
+的应力连续方程得到</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \left\{
+    \begin{aligned}
+      &amp;\boldsymbol{\mathsf{n}} \cdot \boldsymbol{\sigma}^{-}|_{r =
+r^{(\mathtt{m})}}
+      = \Big( K^{(\mathtt{m})} A - \frac{4}{3}G^{(\mathtt{m})} B
+\Big)\varepsilon_{0}\boldsymbol{\mathsf{n}}, \quad
+      \boldsymbol{\mathsf{n}} \cdot \boldsymbol{\sigma}^{+}|_{r =
+r^{(\mathtt{m})}} =
+K^{\mathtt{c}}\varepsilon_{0}\boldsymbol{\mathsf{n}}, \\
+      &amp;\boldsymbol{\varepsilon}^{-}|_{r = r^{(\mathtt{m})}}
+      = \frac{1}{3}\varepsilon_{0}(A + B)\boldsymbol{I} -
+\varepsilon_{0} B\,\boldsymbol{\mathsf{n}} \otimes
+\boldsymbol{\mathsf{n}}, \quad
+      \operatorname{tr}\boldsymbol{\varepsilon} = \varepsilon_{0} A, \\
+      &amp;\boldsymbol{\sigma}^{-}|_{r = r^{(\mathtt{m})}}
+      = \Big( K^{(\mathtt{m})} A + \frac{2}{3}G^{(\mathtt{m})} B
+\Big)\varepsilon_{0}\boldsymbol{I} - 2G^{(\mathtt{m})}
+B\varepsilon_{0}\,\boldsymbol{\mathsf{n}} \otimes
+\boldsymbol{\mathsf{n}},
+    \end{aligned}
+  \right. \\
+  \implies K^{\mathtt{c}} = \frac{K^{(\mathtt{m})} +
+4\kappa^{(\mathtt{fm})}G^{(\mathtt{m})}/3}{1 -
+c^{(\mathtt{f})}\kappa^{(\mathtt{fm})}}.
+\end{gathered}
+\]</span></p>
+<p>如果将 <span class="math inline">\(K^{\mathtt{c}}\)</span>
+写成更加对称的形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:csa_k_eff}
+  \boxed{
+    K^{\mathtt{c}} = \langle K \rangle - \frac{\langle K \rangle \langle
+\tilde{K} \rangle - K^{(\mathtt{m})}K^{(\mathtt{f})}}{\langle \tilde{K}
+\rangle + 4G^{(\mathtt{m})}/3},
+  }
+\end{equation}
+\]</span></p>
+<p>式中，运算符 <span class="math inline">\(\langle \square
+\rangle\)</span> 和 <span class="math inline">\(\langle \tilde{\square}
+\rangle\)</span> 定义为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:op_avg}
+  \langle \square \rangle = c^{(\mathtt{m})}\square^{(\mathtt{m})} +
+c^{(\mathtt{f})}\square^{(\mathtt{f})}, \quad
+  \langle \tilde{\square} \rangle =
+c^{(\mathtt{m})}\square^{(\mathtt{f})} +
+c^{(\mathtt{f})}\square^{(\mathtt{m})}.
+\end{equation}
+\]</span></p>
+<p>可以看到，表达式中 <span class="math inline">\(\langle K
+\rangle\)</span>、<span class="math inline">\(\langle \tilde{K}
+\rangle\)</span> 和 <span
+class="math inline">\(K^{(\mathtt{m})}K^{(\mathtt{f})}\)</span>
+交换指标之后结果相同，不同的是分母中出现的项 <span
+class="math inline">\(4G^{(\mathtt{m})}/3\)</span>，这意味着 CSA
+模型得到的等效模量没有 phase-interchange
+属性。当较软的材料放在外层，也即 <span
+class="math inline">\(G^{(\mathtt{m})} &lt;
+G^{(\mathtt{f})}\)</span>，此时得到的 <span
+class="math inline">\(K^{\mathtt{c}}\)</span> 对应为 Hashin–Shtrikman
+下界，反之则为上界。当弹性介质为液体时，<span
+class="math inline">\(G^{(\mathtt{m})}\)</span>
+等于零，等效体积模量为各相体积模量的调和平均 <span
+class="math inline">\(K^{\mathtt{c}} = \langle K^{-1}
+\rangle^{-1}\)</span>。</p>
+<h2 id="同心圆柱cca">同心圆柱（CCA）</h2>
+<p>同心圆柱均质化之后的弹性刚度张量具有横观各向同性对称性，因此可以用
+Hill 模量 <span class="math inline">\((k^{\mathtt{c}}, l^{\mathtt{c}},
+n^{\mathtt{c}}, m^{\mathtt{c}}, p^{\mathtt{c}})\)</span>
+表示。由于在横观各向同性面内是一个广义平面应变问题，因此 <span
+class="math inline">\(5\)</span> 个等效模量中只有 <span
+class="math inline">\(3\)</span>
+个是完全独立的变量。这里首先给出等效模量之间满足的约束等式，然后再给出等效模量的计算式。</p>
+<h3 id="等效模量约束等式">等效模量约束等式</h3>
+<p>考虑由基体和纤维组成的复合材料，纤维在空间中的朝向为 <span
+class="math inline">\(1\)</span>
+方向，同时基体和纤维的材料对称性均为横观各向同性，各向同性对称面为 <span
+class="math inline">\(2\)</span>-<span class="math inline">\(3\)</span>
+平面，因此复合后材料的宏观材料对称性仍为横观各向同性。对横观各向同性材料，纤维方向为
+<span class="math inline">\(1\)</span> 方向，弹性刚度张量的 Voigt
+形式可以用 Hill 模量 <span class="math inline">\((k, l, n, m,
+p)\)</span> 表示为</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+  \sigma_{11} \\
+  \sigma_{22} \\
+  \sigma_{33} \\
+  \sigma_{23} \\
+  \sigma_{31} \\
+  \sigma_{12}
+\end{pmatrix}
+= \begin{pmatrix}
+  n &amp; l     &amp; l     &amp; 0 &amp; 0 &amp; 0 \\
+  l &amp; k + m &amp; k - m &amp; 0 &amp; 0 &amp; 0 \\
+  l &amp; k - m &amp; k + m &amp; 0 &amp; 0 &amp; 0 \\
+  0 &amp; 0     &amp; 0     &amp; m &amp; 0 &amp; 0 \\
+  0 &amp; 0     &amp; 0     &amp; 0 &amp; p &amp; 0 \\
+  0 &amp; 0     &amp; 0     &amp; 0 &amp; 0 &amp; p
+\end{pmatrix}
+\begin{pmatrix}
+  \varepsilon_{11} \\
+  \varepsilon_{22} \\
+  \varepsilon_{33} \\
+  2\varepsilon_{23} \\
+  2\varepsilon_{31} \\
+  2\varepsilon_{12}
+\end{pmatrix}.
+\]</span></p>
+<p>可以分离轴对称和剪切应变、应力分量：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \begin{pmatrix}
+    \sigma_{11} \\
+    (\sigma_{22} + \sigma_{33})/2
+  \end{pmatrix}
+  = \begin{pmatrix}
+    n &amp; l \\ l &amp; k
+  \end{pmatrix}
+  \begin{pmatrix}
+    \varepsilon_{11} \\
+    \varepsilon_{22} + \varepsilon_{33}
+  \end{pmatrix}, \quad
+  \sigma_{22} - \sigma_{33} = 2m(\varepsilon_{22} - \varepsilon_{33}),
+\\
+  \sigma_{23} = 2m\varepsilon_{23}, \quad
+  \sigma_{31} = 2p\varepsilon_{31}, \quad
+  \sigma_{12} = 2p\varepsilon_{12}.
+\end{gathered}
+\]</span></p>
+<p>如果将轴对称的应变和应力分量进一步分成沿纤维方向的分量 <span
+class="math inline">\(\sigma_{\mathtt{A}},
+\varepsilon_{\mathtt{A}}\)</span> 和在各向同性对称面内的分量 <span
+class="math inline">\(\sigma_{\mathtt{T}},
+\varepsilon_{\mathtt{T}}\)</span>：</p>
+<p><span class="math display">\[
+\sigma_{\mathtt{A}} \triangleq \sigma_{11}, \quad
+\varepsilon_{\mathtt{A}} \triangleq \varepsilon_{11}, \quad
+\sigma_{\mathtt{T}} \triangleq \frac{1}{2}(\sigma_{22} + \sigma_{33}),
+\quad
+\varepsilon_{\mathtt{T}} \triangleq \varepsilon_{22} + \varepsilon_{33},
+\]</span></p>
+<p>那么本构关系有</p>
+<p><span class="math display">\[
+\begin{cases}
+  \sigma_{\mathtt{A}} = n\varepsilon_{\mathtt{A}} +
+l\varepsilon_{\mathtt{T}}, \\
+  \sigma_{\mathtt{T}} = l\varepsilon_{\mathtt{A}} +
+k\varepsilon_{\mathtt{T}}.
+\end{cases}
+\]</span></p>
+<p>现在考虑纤维增强型复合材料的均质化问题。宏观的应力应变分量等于各组分的体积平均：</p>
+<p><span class="math display">\[
+\begin{cases}
+  \sigma_{\mathtt{A}}^{\mathtt{c}} =
+c^{(\mathtt{f})}\sigma_{\mathtt{A}}^{(\mathtt{f})} +
+c^{(\mathtt{m})}\sigma_{\mathtt{A}}^{(\mathtt{m})}, \\
+  \sigma_{\mathtt{T}}^{\mathtt{c}} =
+c^{(\mathtt{f})}\sigma_{\mathtt{T}}^{(\mathtt{f})} +
+c^{(\mathtt{m})}\sigma_{\mathtt{T}}^{(\mathtt{m})},
+\end{cases}
+\quad \text{and} \quad
+\begin{cases}
+  \varepsilon_{\mathtt{A}}^{\mathtt{c}} =
+c^{(\mathtt{f})}\varepsilon_{\mathtt{A}}^{(\mathtt{f})} +
+c^{(\mathtt{m})}\varepsilon_{\mathtt{A}}^{(\mathtt{m})}, \\
+  \varepsilon_{\mathtt{T}}^{\mathtt{c}} =
+c^{(\mathtt{f})}\varepsilon_{\mathtt{T}}^{(\mathtt{f})} +
+c^{(\mathtt{m})}\varepsilon_{\mathtt{T}}^{(\mathtt{m})}.
+\end{cases}
+\]</span></p>
+<p>由于纤维和基体相的界面是理想粘接状态，因此沿纤维方向的应变分量 <span
+class="math inline">\(\varepsilon_{\mathtt{A}}\)</span> 相同：</p>
+<p><span class="math display">\[
+\varepsilon_{\mathtt{A}}^{(\mathtt{f})} =
+\varepsilon_{\mathtt{A}}^{(\mathtt{m})} =
+\varepsilon_{\mathtt{A}}^{\mathtt{c}}.
+\]</span></p>
+<p>一方面，将各相的本构关系代入宏观应力分量表达式中得到</p>
+<p><span class="math display">\[
+\begin{cases}
+  \sigma_{\mathtt{A}}^{\mathtt{c}} = \big( c^{(\mathtt{f})}
+n^{(\mathtt{f})} + c^{(\mathtt{m})} n^{(\mathtt{m})}
+\big)\varepsilon_{\mathtt{A}}^{\mathtt{c}}
+  + c^{(\mathtt{f})}
+l^{(\mathtt{f})}\varepsilon_{\mathtt{T}}^{(\mathtt{f})}
+  + c^{(\mathtt{m})}
+l^{(\mathtt{m})}\varepsilon_{\mathtt{T}}^{(\mathtt{m})}, \\
+  \sigma_{\mathtt{T}}^{\mathtt{c}} = \big( c^{(\mathtt{f})}
+l^{(\mathtt{f})} + c^{(\mathtt{m})} l^{(\mathtt{m})}
+\big)\varepsilon_{\mathtt{A}}^{\mathtt{c}}
+  + c^{(\mathtt{f})}
+k^{(\mathtt{f})}\varepsilon_{\mathtt{T}}^{(\mathtt{f})}
+  + c^{(\mathtt{m})}
+k^{(\mathtt{m})}\varepsilon_{\mathtt{T}}^{(\mathtt{m})}.
+\end{cases}
+\]</span></p>
+<p>另一方面，将宏观本构关系</p>
+<p><span class="math display">\[
+\begin{cases}
+  \sigma_{\mathtt{A}}^{\mathtt{c}} =
+n^{\mathtt{c}}\varepsilon_{\mathtt{A}}^{\mathtt{c}} +
+l^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{\mathtt{c}}, \\
+  \sigma_{\mathtt{T}}^{\mathtt{c}} =
+l^{\mathtt{c}}\varepsilon_{\mathtt{A}}^{\mathtt{c}} +
+k^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{\mathtt{c}},
+\end{cases}
+\]</span></p>
+<p>中代入应变分量得到</p>
+<p><span class="math display">\[
+\begin{cases}
+  \sigma_{\mathtt{A}}^{\mathtt{c}} =
+n^{\mathtt{c}}\varepsilon_{\mathtt{A}}^{\mathtt{c}} + c^{(\mathtt{f})}
+l^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{(\mathtt{f})} + c^{(\mathtt{m})}
+l^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{(\mathtt{m})}, \\
+  \sigma_{\mathtt{T}}^{\mathtt{c}} =
+l^{\mathtt{c}}\varepsilon_{\mathtt{A}}^{\mathtt{c}} + c^{(\mathtt{f})}
+k^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{(\mathtt{f})} + c^{(\mathtt{m})}
+k^{\mathtt{c}}\varepsilon_{\mathtt{T}}^{(\mathtt{m})}.
+\end{cases}
+\]</span></p>
+<p>相减得到</p>
+<p><span class="math display">\[
+\begin{cases}
+  0 = \big( c^{(\mathtt{f})} n^{(\mathtt{f})} + c^{(\mathtt{m})}
+n^{(\mathtt{m})} - n^{\mathtt{c}}
+\big)\varepsilon_{\mathtt{A}}^{\mathtt{c}}
+  + c^{(\mathtt{f})}(l^{(\mathtt{f})} -
+l^{\mathtt{c}})\varepsilon_{\mathtt{T}}^{(\mathtt{f})}
+  + c^{(\mathtt{m})}(l^{(\mathtt{m})} -
+l^{\mathtt{c}})\varepsilon_{\mathtt{T}}^{(\mathtt{m})}, \\
+  0 = \big( c^{(\mathtt{f})} l^{(\mathtt{f})} + c^{(\mathtt{m})}
+l^{(\mathtt{m})} - l^{\mathtt{c}}
+\big)\varepsilon_{\mathtt{A}}^{\mathtt{c}}
+  + c^{(\mathtt{f})}(k^{(\mathtt{f})} -
+k^{\mathtt{c}})\varepsilon_{\mathtt{T}}^{(\mathtt{f})}
+  + c^{(\mathtt{m})}(k^{(\mathtt{m})} -
+k^{\mathtt{c}})\varepsilon_{\mathtt{T}}^{(\mathtt{m})}.
+\end{cases}
+\]</span></p>
+<p>对给定的向量 <span
+class="math inline">\((\varepsilon_{\mathtt{A}}^{\mathtt{c}},
+\varepsilon_{\mathtt{T}}^{(\mathtt{f})},
+\varepsilon_{\mathtt{T}}^{(\mathtt{m})})\)</span>，上述两式的系数向量
+<span class="math inline">\(\boldsymbol{\mathsf{v}}_{1}\)</span> 和
+<span class="math inline">\(\boldsymbol{\mathsf{v}}_{2}\)</span>
+分别与之正交，那么 <span
+class="math inline">\(\boldsymbol{\mathsf{v}}_{1}\)</span> 和 <span
+class="math inline">\(\boldsymbol{\mathsf{v}}_{2}\)</span>
+必然是共线的，由此得到关于 <span class="math inline">\((k^{\mathtt{c}},
+l^{\mathtt{c}}, n^{\mathtt{c}})\)</span>
+的<strong>两个独立方程</strong>：</p>
+<p><span class="math display">\[
+\frac{c^{(\mathtt{f})} n^{(\mathtt{f})} + c^{(\mathtt{m})}
+n^{(\mathtt{m})} - n^{\mathtt{c}}}
+{c^{(\mathtt{f})} l^{(\mathtt{f})} + c^{(\mathtt{m})} l^{(\mathtt{m})} -
+l^{\mathtt{c}}}
+= \frac{l^{(\mathtt{f})} - l^{\mathtt{c}}}{k^{(\mathtt{f})} -
+k^{\mathtt{c}}}
+= \frac{l^{(\mathtt{m})} - l^{\mathtt{c}}}{k^{(\mathtt{m})} -
+k^{\mathtt{c}}}.
+\]</span></p>
+<p>因此，在宏观尺度下具有横观各向同性对称性的双相纤维增强型单胞，宏观
+Hill 模量 <span class="math inline">\((k^{\mathtt{c}}, l^{\mathtt{c}},
+n^{\mathtt{c}}, m^{\mathtt{c}}, p^{\mathtt{c}})\)</span>
+一共有<strong>三个独立参数</strong>。使用 <span
+class="math inline">\(k^{\mathtt{c}}\)</span> 表示 <span
+class="math inline">\(l^{\mathtt{c}}\)</span> 和 <span
+class="math inline">\(n^{\mathtt{c}}\)</span> 得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cca_hill}
+  \boxed{
+    \begin{aligned}
+      l^{\mathtt{c}} &amp;= \frac{l^{(\mathtt{f})}(k^{(\mathtt{m})} -
+k^{\mathtt{c}}) - l^{(\mathtt{m})}(k^{(\mathtt{f})} -
+k^{\mathtt{c}})}{k^{(\mathtt{m})} - k^{(\mathtt{f})}}, \\
+      n^{\mathtt{c}} &amp;= c^{(\mathtt{f})} n^{(\mathtt{f})} +
+c^{(\mathtt{m})} n^{(\mathtt{m})} - \frac{l^{(\mathtt{f})} -
+l^{\mathtt{c}}}{k^{(\mathtt{f})} - k^{\mathtt{c}}}\big( c^{(\mathtt{f})}
+l^{(\mathtt{f})} + c^{(\mathtt{m})} l^{(\mathtt{m})} - l^{\mathtt{c}}
+\big).
+    \end{aligned}
+  }
+\end{equation}
+\]</span></p>
+<h3 id="等效模量表达式">等效模量表达式</h3>
+<p>此处不加证明地给出以 Hill 参数表示的等效模量：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cca_k_eff}
+  \boxed{
+    k^{\mathtt{c}} = \frac{k^{(\mathtt{m})}k^{(\mathtt{f})} + \langle k
+\rangle m^{(\mathtt{m})}}{\langle \tilde{k} \rangle + m^{(\mathtt{m})}}.
+  }
+\end{equation}
+\]</span></p>
+<p>在已知 <span class="math inline">\(k^{\mathtt{c}}\)</span>
+之后，<span class="math inline">\(n^{\mathtt{c}}\)</span> 和 <span
+class="math inline">\(l^{\mathtt{c}}\)</span> 可以通过恒等式 <span
+class="math inline">\(\eqref{eq:cca_hill}\)</span>
+得到。类似地，等效模量 <span
+class="math inline">\(p^{\mathtt{c}}\)</span> 等于</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cca_p_eff}
+  \boxed{
+    p^{\mathtt{c}} = \frac{p^{(\mathtt{m})}p^{(\mathtt{f})} + \langle p
+\rangle p^{(\mathtt{m})}}{\langle \tilde{p} \rangle + p^{(\mathtt{m})}}.
+  }
+\end{equation}
+\]</span></p>
+<h2 id="剪切模量的估计">剪切模量的估计</h2>
+<p>公式 <span class="math inline">\(\eqref{eq:csa_k_eff}\)</span>、<span
+class="math inline">\(\eqref{eq:cca_hill}\)</span>、<span
+class="math inline">\(\eqref{eq:cca_k_eff}\)</span> 和 <span
+class="math inline">\(\eqref{eq:cca_p_eff}\)</span> 是 CSA 或 CCA
+模型的<strong>精确解</strong>，不包含任何假设。然而计算 CSA
+模型的等效剪切模量 <span
+class="math inline">\(G^{\mathtt{c}}\)</span>，以及 CCA
+模型的各向同性对称面内的剪切模量 <span
+class="math inline">\(m^{\mathtt{c}}\)</span>，由于外部剪切场不再是均匀的，因此一般无法得到精确的全场结果。然而，如果每一相的剪切模量相同，那么等效剪切模量就等于材料相的剪切模量：</p>
+<p><span class="math display">\[
+G^{\mathtt{c}} = G^{(\mathtt{m})} = G^{(\mathtt{f})}, \quad
+m^{\mathtt{c}} = m^{(\mathtt{m})} = m^{(\mathtt{f})}.
+\]</span></p>
+<p>如果各相材料的剪切模量并不相同，那么一般需要限定胞元的边界条件类型为线性位移或均匀应力，由此得到的等效剪切模量是<strong>估计式</strong>或<strong>上下界</strong>。以下给出
+Christensen (1979) 针对 CSA 和 CCA 模型的广义自洽估计。</p>
+<h3 id="csa-模型">CSA 模型</h3>
+<p>等效剪切模量满足如下二次方程：</p>
+<p><span class="math display">\[
+A(G^{\mathtt{c}}/G^{(\mathtt{m})})^{2} +
+B(G^{\mathtt{c}}/G^{(\mathtt{m})}) + C = 0,
+\]</span></p>
+<p>其中系数为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  A &amp;= 8(4 - 5\nu^{(\mathtt{m})})\eta_{1}\eta_{4}\phi^{10/3}
+  - 2(63\eta_{2}\eta_{4} + 2\eta_{1}\eta_{3})\phi^{7/3}
+  + 252\eta_{2}\eta_{4}\phi^{5/3} \\
+  &amp;\quad - 50\big(7 - 12\nu^{(\mathtt{m})} +
+8(\nu^{(\mathtt{m})})^{2}\big)\eta_{2}\eta_{4}\phi
+  + 4(7 - 10\nu^{(\mathtt{m})})\eta_{2}\eta_{3}, \\
+  B &amp;= -4(1 - 5\nu^{(\mathtt{m})})\eta_{1}\eta_{4}\phi^{10/3}
+  + 4(63\eta_{2}\eta_{4} + 2\eta_{1}\eta_{3})\phi^{7/3}
+  - 504\eta_{2}\eta_{4}\phi^{5/3} \\
+  &amp;\quad + 150(3 -
+\nu^{(\mathtt{m})})\nu^{(\mathtt{m})}\eta_{2}\eta_{4}\phi
+  - 3(7 - 15\nu^{(\mathtt{m})})\eta_{2}\eta_{3}, \\
+  C &amp;= -4(7 - 5\nu^{(\mathtt{m})})\eta_{1}\eta_{4}\phi^{10/3}
+  - 2(63\eta_{2}\eta_{4} + 2\eta_{1}\eta_{3})\phi^{7/3}
+  + 252\eta_{2}\eta_{4}\phi^{5/3} \\
+  &amp;\quad - 25\big(7 -
+(\nu^{(\mathtt{m})})^{2}\big)\eta_{2}\eta_{4}\phi
+  - (7 + 5\nu^{(\mathtt{m})})\eta_{2}\eta_{3},
+\end{aligned}
+\]</span></p>
+<p>以及</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \eta_{1} &amp;= (7 + 5\nu^{(\mathtt{f})})(7 -
+10\nu^{(\mathtt{m})})\eta_{4} + 105(\nu^{(\mathtt{f})} -
+\nu^{(\mathtt{m})}), \\
+  \eta_{2} &amp;= (7 + 5\nu^{(\mathtt{f})})\eta_{4} + 35(1 -
+\nu^{(\mathtt{f})}), \\
+  \eta_{3} &amp;= (8 - 10\nu^{(\mathtt{m})})\eta_{4} + 15(1 -
+\nu^{(\mathtt{m})}), \\
+  \eta_{4} &amp;= G^{(\mathtt{f})}/G^{(\mathtt{m})} - 1.
+\end{aligned}
+\]</span></p>
+<p>其中，<span class="math inline">\(\phi\)</span>
+是内部球核的体积分数，内部和外部材料的泊松比分别为 <span
+class="math inline">\(\nu^{(\mathtt{f})}\)</span> 和 <span
+class="math inline">\(\nu^{(\mathtt{m})}\)</span>。</p>
+<h3 id="cca-模型">CCA 模型</h3>
+<p>等效模量 <span class="math inline">\(m^{\mathtt{c}}\)</span>
+满足二次方程：</p>
+<p><span class="math display">\[
+A_{\mathtt{F}}(m^{\mathtt{c}}/G^{(\mathtt{m})})^{2} +
+B_{\mathtt{F}}(m^{\mathtt{c}}/G^{(\mathtt{m})}) + C_{\mathtt{F}} = 0,
+\]</span></p>
+<p>其中系数表达式为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  A_{\mathtt{F}} &amp;= 3(\gamma - 1)(\gamma +
+\eta^{(\mathtt{f})})\phi(1 - \phi)^{2} \\
+  &amp;\quad + \big[\gamma\eta^{(\mathtt{m})} +
+\eta^{(\mathtt{f})}\eta^{(\mathtt{m})} - (\gamma\eta^{(\mathtt{m})} -
+\eta^{(\mathtt{f})})\phi^{3}\big]
+  \big[(\gamma - 1)\eta^{(\mathtt{m})}\phi - (\gamma\eta^{(\mathtt{m})}
++ 1)\big], \\
+  B_{\mathtt{F}} &amp;= -6(\gamma - 1)(\gamma +
+\eta^{(\mathtt{f})})\phi(1 - \phi)^{2} \\
+  &amp;\quad + \big[\gamma\eta^{(\mathtt{m})} + (\gamma - 1)\phi +
+1\big]
+  \big[(\eta^{(\mathtt{m})} - 1)(\gamma + \eta^{(\mathtt{f})}) -
+2(\gamma\eta^{(\mathtt{m})} - \eta^{(\mathtt{f})})\phi^{3}\big] \\
+  &amp;\quad + (\gamma - 1)(\eta^{(\mathtt{m})} + 1)
+  \big[\gamma + \eta^{(\mathtt{f})} + (\gamma\eta^{(\mathtt{m})} -
+\eta^{(\mathtt{f})})\phi^{3}\big], \\
+  C_{\mathtt{F}} &amp;= 3(\gamma - 1)(\gamma +
+\eta^{(\mathtt{f})})\phi(1 - \phi)^{2} \\
+  &amp;\quad + \big[1 + \gamma\eta^{(\mathtt{m})} + (\gamma -
+1)\phi\big]
+  \big[\gamma + \eta^{(\mathtt{f})} + (\gamma\eta^{(\mathtt{m})} -
+\eta^{(\mathtt{f})})\phi^{3}\big],
+\end{aligned}
+\]</span></p>
+<p>式中，<span class="math inline">\(\phi\)</span>
+是内部纤维的体积分数，<span class="math inline">\(\gamma =
+G^{(\mathtt{f})}/G^{(\mathtt{m})}\)</span>，<span
+class="math inline">\(\eta^{(\mathtt{m})} = 3 -
+4\nu^{(\mathtt{m})}\)</span>，<span
+class="math inline">\(\eta^{(\mathtt{f})} = 3 -
+4\nu^{(\mathtt{f})}\)</span>。</p>
+
+<div class="post-series-card" style="margin: 2em 0 1em; padding: 1em 1.25em; border-radius: 6px; border: 1px solid rgba(128, 128, 128, 0.22); border-left: 4px solid #49b1f5; background: rgba(128, 128, 128, 0.05);">
+  <div class="post-series-header" style="font-weight: 600; font-size: 1.02em; margin-bottom: 0.6em;">
+    系列目录：细观力学：特殊几何域的解析解 <span style="font-weight: 400; font-size: 0.9em; opacity: 0.75;">（第 3 / 3 篇）</span>
+  </div>
+  <ol class="post-series-list" style="margin: 0; padding-left: 1.4em; line-height: 1.8;">
+      <li class="post-series-item"><a href="/mech/mmech/特殊几何域的解析解/层合板/">层合板</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/特殊几何域的解析解/圆球异质/">圆球异质</a></li>
+      <li class="post-series-item is-current"><strong>复合胞元</strong><span class="post-series-badge">当前</span></li>
+  </ol>
+  <style>
+    .post-series-item.is-current { color: #49b1f5; }
+    .post-series-badge { margin-left: 0.5em; padding: 0.1em 0.45em; font-size: 0.78em; border-radius: 3px; background: rgba(73, 177, 245, 0.15); color: #49b1f5; }
+  </style>
+</div>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/%E5%A4%8D%E5%90%88%E7%90%83%E8%83%9E/" rel="tag"># 复合球胞</a>
+              <a href="/tags/%E5%A4%8D%E5%90%88%E5%9C%86%E6%9F%B1/" rel="tag"># 复合圆柱</a>
+              <a href="/tags/Hashin-Shtrikman-%E4%B8%8A%E4%B8%8B%E7%95%8C/" rel="tag"># Hashin--Shtrikman 上下界</a>
+              <a href="/tags/%E5%B9%BF%E4%B9%89%E8%87%AA%E6%B4%BD%E6%96%B9%E6%B3%95/" rel="tag"># 广义自洽方法</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/Hashin--Shtrikman-%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95/" rel="prev" title="Hashin--Shtrikman 变分原理的构造方法">
+                  <i class="fa fa-angle-left"></i> Hashin--Shtrikman 变分原理的构造方法
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%B1%82%E5%90%88%E6%9D%BF/" rel="next" title="层合板">
+                  层合板 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

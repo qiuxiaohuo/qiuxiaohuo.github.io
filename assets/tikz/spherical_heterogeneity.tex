@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{upgreek}
+\usetikzlibrary{arrows.meta, backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Stealth,
+    background rectangle/.style={fill=white},
+    show background rectangle,
+    axis/.style={->, line width=0.75pt, >={Stealth[length=2.6mm, width=1.8mm]}},
+    angle/.style={<->, line width=0.6pt, >={Stealth[length=2mm, width=1.4mm]}}
+]
+
+% 半径与角度参数
+\def\R{1.5}
+\def\angR{-70}
+\def\angr{30}
+
+% 双相圆球异质 (内部夹杂)
+\filldraw[fill=gray!28, draw=black, line width=0.8pt] (0,0) circle (\R);
+
+% 坐标轴与矢量
+\draw[axis] (0,0) -- (3.9, 0) node[below=3pt, pos=0.95] {$z$};
+\draw[axis] (0,0) -- (\angr:3.2) node[above left=1pt, pos=0.95] {$\bm{\mathsf{r}}$};
+\draw[axis] (0,0) -- (\angR:\R) node[left=2pt, pos=0.6] {$R$};
+
+% 夹角 theta
+\draw[angle] (0:2.25) arc (0:\angr:2.25);
+\node[right=2pt] at ({\angr/2}:2.25) {$\theta$};
+
+% 材料参数标注
+\node at (-0.48, 0.52) {$\lambda^{(2)}, G^{(2)}$};
+\node at (-2.15, 1.75) {$\lambda^{(1)}, G^{(1)}$};
+
+% 远场应变标注
+\node at (4.7, 0.85) {$\bm{\upvarepsilon}_{0}$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="虽然 Hashin–Shtrikman (HS) 变分原理在细观力学领域影响深远，但其构造方法对初学者（特指本文作者）还是相当难以理解的。Berdichevsky (2009) 将 HS 变分原理解释为关于最小势能原理的对偶问题，这使得 HS 变分原理的数学结构清楚许多。本文的目的是介绍对偶变分原理，并给出一个案例。HS 变分原理的陈述和构造方法将分别在 Hashin–Shtrikman 变分原理">
+<meta property="og:type" content="article">
+<meta property="og:title" content="变分原理的对偶问题">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E5%AF%B9%E5%81%B6%E9%97%AE%E9%A2%98/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="虽然 Hashin–Shtrikman (HS) 变分原理在细观力学领域影响深远，但其构造方法对初学者（特指本文作者）还是相当难以理解的。Berdichevsky (2009) 将 HS 变分原理解释为关于最小势能原理的对偶问题，这使得 HS 变分原理的数学结构清楚许多。本文的目的是介绍对偶变分原理，并给出一个案例。HS 变分原理的陈述和构造方法将分别在 Hashin–Shtrikman 变分原理">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/maxmin.001.png">
+<meta property="article:published_time" content="2026-07-24T09:40:18.000Z">
+<meta property="article:modified_time" content="2026-12-12T03:00:43.629Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Dirichlet 问题">
+<meta property="article:tag" content="Hashin--Shtrikman 变分原理">
+<meta property="article:tag" content="Neumann 问题">
+<meta property="article:tag" content="对偶变分原理">
+<meta property="article:tag" content="细观力学">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qiuxiaohuo.github.io/assets/maxmin.001.png">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E5%AF%B9%E5%81%B6%E9%97%AE%E9%A2%98/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E5%AF%B9%E5%81%B6%E9%97%AE%E9%A2%98/","path":"mech/mmech/等效模量的上下界/变分原理的对偶问题/","title":"变分原理的对偶问题"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>变分原理的对偶问题 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E5%AF%B9%E5%81%B6%E9%97%AE%E9%A2%98/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%88%E8%BF%B0"><span class="nav-number">1.</span> <span class="nav-text">陈述</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A1%88%E4%BE%8Bdirichletneumann-%E9%97%AE%E9%A2%98"><span class="nav-number">2.</span> <span class="nav-text">案例：Dirichlet–Neumann 问题</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E5%AF%B9%E5%81%B6%E9%97%AE%E9%A2%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="变分原理的对偶问题 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          变分原理的对偶问题
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 17:40:18" itemprop="dateCreated datePublished" datetime="2026-07-24T17:40:18+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:00:43" itemprop="dateModified" datetime="2026-12-12T11:00:43+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/" itemprop="url" rel="index"><span itemprop="name">等效模量的上下界</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>虽然 Hashin–Shtrikman (HS)
+变分原理在细观力学领域影响深远，但其构造方法对初学者（特指本文作者）还是相当难以理解的。Berdichevsky
+(2009) 将 HS 变分原理解释为关于最小势能原理的对偶问题，这使得 HS
+变分原理的数学结构清楚许多。本文的目的是介绍对偶变分原理，并给出一个案例。HS
+变分原理的陈述和构造方法将分别在 <a
+href="Hashin--Shtrikman-变分原理的表述.md">Hashin–Shtrikman
+变分原理的表述</a> 和 <a
+href="Hashin--Shtrikman-变分原理的构造方法.md">Hashin–Shtrikman
+变分原理的构造方法</a> 给出。</p>
+<h2 id="陈述">陈述</h2>
+<p>如果初始求解变分极值的问题是</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:init_vp}
+  \check{I} = \min_{\boldsymbol{\mathsf{u}} \in \mathscr{M}}
+I(\boldsymbol{\mathsf{u}}),
+\end{equation}
+\]</span></p>
+<p>此外，如果构造一个具有两个依赖变量的新泛函 <span
+class="math inline">\(\Phi(\boldsymbol{\mathsf{u}},
+\boldsymbol{\mathsf{v}})\)</span>，其中 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}\)</span> 是原变分 <span
+class="math inline">\(I\)</span> 的依赖变量，<span
+class="math inline">\(\boldsymbol{\mathsf{v}}\)</span>
+是另外一个依赖变量，在集合 <span
+class="math inline">\(\mathscr{N}\)</span>
+中取值，并且原泛函可以写成新泛函在可行域 <span
+class="math inline">\(\mathscr{N}\)</span> 上取最大值：<span
+class="math inline">\(I(\boldsymbol{\mathsf{u}}) =
+\max_{\boldsymbol{\mathsf{v}} \in \mathscr{N}}
+\Phi(\boldsymbol{\mathsf{u}},
+\boldsymbol{\mathsf{v}})\)</span>，那么最初的求解变分极值问题就变成了</p>
+<p><span class="math display">\[
+\check{I} = \min_{\boldsymbol{\mathsf{u}} \in \mathscr{M}}
+\max_{\boldsymbol{\mathsf{v}} \in \mathscr{N}}
+\Phi(\boldsymbol{\mathsf{u}}, \boldsymbol{\mathsf{v}}).
+\]</span></p>
+<p>假如上式中的最大最小运算<strong>交换顺序</strong>后可以保值，那么在可行域
+<span class="math inline">\(\mathscr{M}\)</span>
+寻找原泛函最值问题就可以等价为在另一个依赖变量空间 <span
+class="math inline">\(\mathscr{N}\)</span> 寻找新泛函的最大值：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:dual_vp}
+  \check{I} = \max_{\boldsymbol{\mathsf{v}} \in \mathscr{N}}
+J(\boldsymbol{\mathsf{v}}), \quad
+  J(\boldsymbol{\mathsf{v}}) \triangleq \min_{\boldsymbol{\mathsf{u}}
+\in \mathscr{M}} \Phi(\boldsymbol{\mathsf{u}}, \boldsymbol{\mathsf{v}}).
+\end{equation}
+\]</span></p>
+<p>新的变分问题 <span class="math inline">\(\eqref{eq:dual_vp}\)</span>
+称为关于原变分问题 <span
+class="math inline">\(\eqref{eq:init_vp}\)</span>
+的<strong>对偶问题</strong>。可以看到，寻找原问题的对偶，其关键在于<strong>显式构造</strong>联系
+<span class="math inline">\(I\)</span> 和 <span
+class="math inline">\(J\)</span> 的泛函 <span
+class="math inline">\(\Phi\)</span>，使得最值运算<strong>交换顺序</strong>后保值。然而，并不是所有的泛函都能保证交换顺序之后<strong>最值不变</strong>，例如如下变分问题：</p>
+<figure>
+<img data-src="/assets/maxmin.001.png"
+alt="min-max 与 max-min 交换顺序不等价的反例示意图" />
+<figcaption aria-hidden="true">min-max 与 max-min
+交换顺序不等价的反例示意图</figcaption>
+</figure>
+<p>但是交换顺序后的泛函仍有如下不等式成立：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:maxmin_ineq}
+  \max_{\boldsymbol{\mathsf{v}} \in \mathscr{N}}
+\min_{\boldsymbol{\mathsf{u}} \in \mathscr{M}}
+\Phi(\boldsymbol{\mathsf{u}}, \boldsymbol{\mathsf{v}})
+  \leq \min_{\boldsymbol{\mathsf{u}} \in \mathscr{M}}
+\max_{\boldsymbol{\mathsf{v}} \in \mathscr{N}}
+\Phi(\boldsymbol{\mathsf{u}}, \boldsymbol{\mathsf{v}}).
+\end{equation}
+\]</span></p>
+<h2 id="案例dirichletneumann-问题">案例：Dirichlet–Neumann 问题</h2>
+<p>首先考虑区域 <span class="math inline">\(\Omega\)</span> 内的
+Dirichlet 问题：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:dirichlet}
+  \Delta u = 0, \quad u|_{\partial\Omega} = u_{0}.
+\end{equation}
+\]</span></p>
+<p>该微分方程的解对应为如下变分问题的最小值点：</p>
+<p><span class="math display">\[
+I(u) = \frac{1}{2}\int_{\Omega} \nabla u \cdot \nabla u
+\,\mathrm{d}\Omega, \quad
+u \in \mathscr{H}^{1}.
+\]</span></p>
+<p>如果将 <span class="math inline">\(\nabla u\)</span>
+看作是已知量，那么可以构造如下关于变量 <span
+class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>
+的二次型，使得该二次型的最大值总等于上述变分中的积分项：</p>
+<p><span class="math display">\[
+\max_{\boldsymbol{\mathsf{p}} \in \mathscr{P}} \Big(
+\boldsymbol{\mathsf{p}} \cdot \nabla u -
+\frac{1}{2}\boldsymbol{\mathsf{p}} \cdot \boldsymbol{\mathsf{p}} \Big)
+= \frac{1}{2}\nabla u \cdot \nabla u, \quad \text{at }
+\boldsymbol{\mathsf{p}} = \nabla u.
+\]</span></p>
+<p>因此，原变分问题就可以写成</p>
+<p><span class="math display">\[
+\min_{u \in \mathscr{U}} I(u)
+= \min_{u \in \mathscr{U}} \max_{\boldsymbol{\mathsf{p}} \in
+\mathscr{P}}
+\int_{\Omega} \Big( \boldsymbol{\mathsf{p}} \cdot \nabla u -
+\frac{1}{2}\boldsymbol{\mathsf{p}} \cdot \boldsymbol{\mathsf{p}} \Big)
+\,\mathrm{d}\Omega.
+\]</span></p>
+<p>如果改变最值运算顺序，那么根据不等式 <span
+class="math inline">\(\eqref{eq:maxmin_ineq}\)</span>，有</p>
+<p><span class="math display">\[
+\max_{\boldsymbol{\mathsf{p}} \in \mathscr{P}} \min_{u \in \mathscr{U}}
+\int_{\Omega} \Big( \boldsymbol{\mathsf{p}} \cdot \nabla u -
+\frac{1}{2}\boldsymbol{\mathsf{p}} \cdot \boldsymbol{\mathsf{p}} \Big)
+\,\mathrm{d}\Omega
+\leq \min_{u \in \mathscr{U}} I(u).
+\]</span></p>
+<p>对核心项应用分部积分公式，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:u2p}
+  \begin{aligned}
+    \int_{\Omega} \Big( \boldsymbol{\mathsf{p}} \cdot \nabla u -
+\frac{1}{2}\boldsymbol{\mathsf{p}} \cdot \boldsymbol{\mathsf{p}} \Big)
+\,\mathrm{d}\Omega
+    &amp;= -\int_{\Omega} u\nabla \cdot \boldsymbol{\mathsf{p}}
+\,\mathrm{d}\Omega
+    + \int_{\partial\Omega} u_{0}\boldsymbol{\mathsf{n}} \cdot
+\boldsymbol{\mathsf{p}} \,\mathrm{d}\Gamma
+    - \frac{1}{2}\int_{\Omega} \boldsymbol{\mathsf{p}} \cdot
+\boldsymbol{\mathsf{p}} \,\mathrm{d}\Omega.
+  \end{aligned}
+\end{equation}
+\]</span></p>
+<p>应用如下符号重写不等式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:dual}
+  \begin{cases}
+    \begin{aligned}
+      \max_{\boldsymbol{\mathsf{p}} \in \mathscr{P}}
+\tilde{J}(\boldsymbol{\mathsf{p}})
+      &amp;\leq \min_{u \in \mathscr{U}} I(u), \quad
+      \tilde{J}(\boldsymbol{\mathsf{p}}) \triangleq \min_{u \in
+\mathscr{U}} \big[ \Phi(u, \boldsymbol{\mathsf{p}}) \big] -
+I^{\mathtt{c}}(\boldsymbol{\mathsf{p}}), \\
+      \Phi(u, \boldsymbol{\mathsf{p}})
+      &amp;\triangleq -\int_{\Omega} u\nabla \cdot
+\boldsymbol{\mathsf{p}} \,\mathrm{d}\Omega + l(\boldsymbol{\mathsf{p}}),
+\quad
+      l(\boldsymbol{\mathsf{p}}) \triangleq \int_{\partial\Omega}
+u_{0}\boldsymbol{\mathsf{n}} \cdot \boldsymbol{\mathsf{p}}
+\,\mathrm{d}\Gamma, \\
+      I^{\mathtt{c}}(\boldsymbol{\mathsf{p}})
+      &amp;\triangleq \frac{1}{2}\int_{\Omega} \boldsymbol{\mathsf{p}}
+\cdot \boldsymbol{\mathsf{p}} \,\mathrm{d}\Omega.
+    \end{aligned}
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>接下来关注式中的不等号能否取等号。首先注意到泛函 <span
+class="math inline">\(\Phi\)</span> 是关于 <span
+class="math inline">\(u\)</span> 的线性泛函，因此 <span
+class="math inline">\(\Phi\)</span> 取值可以任意小，除非 <span
+class="math inline">\(\nabla \cdot \boldsymbol{\mathsf{p}} \equiv
+0\)</span>：</p>
+<p><span class="math display">\[
+\min_{u \in \mathscr{U}} \big[ \Phi(u, \boldsymbol{\mathsf{p}}) \big]
+= \begin{cases}
+  l(\boldsymbol{\mathsf{p}}), &amp; \nabla \cdot \boldsymbol{\mathsf{p}}
+\equiv 0, \\
+  -\infty, &amp; \text{otherwise}.
+\end{cases}
+\]</span></p>
+<p>所以，限制泛函 <span class="math inline">\(\tilde{J}\)</span>
+的可行域为 <span class="math inline">\(\tilde{\mathscr{P}} = \{
+\boldsymbol{\mathsf{p}} \mid \nabla \cdot \boldsymbol{\mathsf{p}} \equiv
+0 \}\)</span>，并不会影响该泛函最大值：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:j_tilde}
+  \max_{\boldsymbol{\mathsf{p}} \in \tilde{\mathscr{P}}}
+\tilde{J}(\boldsymbol{\mathsf{p}})
+  \leq \min_{u \in \mathscr{U}} I(u), \quad
+  \tilde{J}(\boldsymbol{\mathsf{p}}) = l(\boldsymbol{\mathsf{p}}) -
+I^{\mathtt{c}}(\boldsymbol{\mathsf{p}}).
+\end{equation}
+\]</span></p>
+<p>如果取 <span class="math inline">\(\boldsymbol{\mathsf{p}} :=
+\hat{\boldsymbol{\mathsf{p}}} = \nabla \check{u}\)</span>，其中 <span
+class="math inline">\(\check{u}\)</span> 是 Dirichlet 问题 <span
+class="math inline">\(\eqref{eq:dirichlet}\)</span> 的解，因此 <span
+class="math inline">\(\hat{\boldsymbol{\mathsf{p}}} \in
+\tilde{\mathscr{P}}\)</span>，代入泛函 <span
+class="math inline">\(\tilde{J}\)</span> 中得到</p>
+<p><span class="math display">\[
+\tilde{J}(\hat{\boldsymbol{\mathsf{p}}})
+= l(\hat{\boldsymbol{\mathsf{p}}}) -
+I^{\mathtt{c}}(\hat{\boldsymbol{\mathsf{p}}})
+= \frac{1}{2}\int_{\Omega} \nabla\check{u} \cdot \nabla\check{u}
+\,\mathrm{d}\Omega
+= \min_{u \in \mathscr{U}} I(u).
+\]</span></p>
+<p>因此，式 <span class="math inline">\(\eqref{eq:j_tilde}\)</span>
+中的不等号可以取等号，由此得到与原变分问题 <span
+class="math inline">\(\min_{u \in \mathscr{U}} I(u)\)</span>
+对偶的变分问题 <span class="math inline">\(\max_{\boldsymbol{\mathsf{p}}
+\in \tilde{\mathscr{P}}}
+\tilde{J}(\boldsymbol{\mathsf{p}})\)</span>。特别地，在二维问题中，根据
+<span class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>
+散度恒等于零，可以找到一个标量值函数 <span
+class="math inline">\(\psi\)</span>，以及垂直于二维平面的法向 <span
+class="math inline">\(\boldsymbol{\mathsf{N}}_{0}\)</span>，使得 <span
+class="math inline">\(\boldsymbol{\mathsf{p}}\)</span> 等于</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{p}} = (\psi_{,y}, -\psi_{,x})
+= \nabla\psi \times \boldsymbol{\mathsf{N}}_{0}.
+\]</span></p>
+<p>由此可以定义新的关于 <span class="math inline">\(\psi\)</span> 的泛函
+<span class="math inline">\(J\)</span>：</p>
+<p><span class="math display">\[
+J(\psi)
+= \oint_{\partial\Omega} u_{0}\boldsymbol{\mathsf{n}} \cdot \nabla\psi
+\times \boldsymbol{\mathsf{N}}_{0} \,\mathrm{d}\Gamma
+- \frac{1}{2}\int_{\Omega} \nabla\psi \cdot \nabla\psi
+\,\mathrm{d}\Omega,
+\]</span></p>
+<p>其中，边界积分项可以进一步化简为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \oint_{\partial\Omega} u_{0}\boldsymbol{\mathsf{n}} \cdot \nabla\psi
+\times \boldsymbol{\mathsf{N}}_{0} \,\mathrm{d}\Gamma
+  &amp;= \oint_{\partial\Omega} u_{0}\nabla\psi \cdot
+\boldsymbol{\mathsf{N}}_{0} \times \boldsymbol{\mathsf{n}}
+\,\mathrm{d}\Gamma \\
+  &amp;= \oint_{\partial\Omega} u_{0}\frac{\mathrm{d}\psi}{\mathrm{d}s}
+\,\mathrm{d}s
+  = -\oint_{\partial\Omega} \psi\frac{\mathrm{d}u_{0}}{\mathrm{d}s}
+\,\mathrm{d}s.
+\end{aligned}
+\]</span></p>
+<p>所以得到泛函 <span class="math inline">\(J\)</span>：</p>
+<p><span class="math display">\[
+J(\psi)
+= -\oint_{\partial\Omega} \psi\frac{\mathrm{d}u_{0}}{\mathrm{d}s}
+\,\mathrm{d}s
+- \frac{1}{2}\int_{\Omega} \nabla\psi \cdot \nabla\psi
+\,\mathrm{d}\Omega,
+\]</span></p>
+<p>而这一泛函的最大值，恰好是如下 Neumann 问题的解：</p>
+<p><span class="math display">\[
+\Delta\psi = 0, \quad
+\nabla\psi \cdot \boldsymbol{\mathsf{n}} =
+-\frac{\mathrm{d}u_{0}}{\mathrm{d}s}.
+\]</span></p>
+<p>在式 <span class="math inline">\(\eqref{eq:u2p}\)</span>
+的变换中，将微分算子转移到依赖变量 <span
+class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>，由于可行域空间假设
+<span class="math inline">\(u\)</span> 和 <span
+class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>
+具有足够的连续性，所以可以直接应用 Green
+公式。但是，当方程系统引入正定但不连续的系数时：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:dirichlet_disctn}
+  \nabla \cdot (\boldsymbol{A} \cdot \nabla u) = 0, \quad
+  I(u) = \frac{1}{2}\int_{\Omega} \nabla u \cdot \boldsymbol{A} \cdot
+\nabla u \,\mathrm{d}\Omega.
+\end{equation}
+\]</span></p>
+<p>该方程对应的对偶变分原理中有</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \int_{\Omega} \Big( \boldsymbol{\mathsf{p}} \cdot \boldsymbol{A} \cdot
+\nabla u - \frac{1}{2}\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A} \cdot
+\boldsymbol{\mathsf{p}} \Big) \,\mathrm{d}\Omega
+  &amp;= -\int_{\Omega} u\nabla \cdot (\boldsymbol{\mathsf{p}} \cdot
+\boldsymbol{A}) \,\mathrm{d}\Omega
+  - \frac{1}{2}\int_{\Omega} \boldsymbol{\mathsf{p}} \cdot
+\boldsymbol{A} \cdot \boldsymbol{\mathsf{p}} \,\mathrm{d}\Omega \\
+  &amp;\quad + \int_{\partial\Omega} u_{0}\boldsymbol{\mathsf{n}} \cdot
+(\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}) \,\mathrm{d}\Gamma
+  + \boxed{\int_{\Gamma} u_{\Gamma}\boldsymbol{\mathsf{n}} \cdot
+[\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}] \,\mathrm{d}\Gamma},
+\end{aligned}
+\]</span></p>
+<p>其中，框中来自物理量 <span
+class="math inline">\(\boldsymbol{\mathsf{p}} \cdot
+\boldsymbol{A}\)</span> 在内界面 <span
+class="math inline">\(\Gamma\)</span> 的间断值，符号含义为</p>
+<p><span class="math display">\[
+[\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}]
+= (\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A})^{+} -
+(\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A})^{-}.
+\]</span></p>
+<p>因此，泛函 <span class="math inline">\(\Phi(u,
+\boldsymbol{\mathsf{p}})\)</span> 中需要额外添加关于间断条件的泛函项
+<span class="math inline">\(d(u, \boldsymbol{\mathsf{p}})\)</span>：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \Phi(u, \boldsymbol{\mathsf{p}})
+  &amp;\triangleq -\int_{\Omega} u\nabla \cdot (\boldsymbol{\mathsf{p}}
+\cdot \boldsymbol{A}) \,\mathrm{d}\Omega + d(u, \boldsymbol{\mathsf{p}})
++ l(\boldsymbol{\mathsf{p}}), \\
+  d(u, \boldsymbol{\mathsf{p}})
+  &amp;\triangleq \int_{\Gamma} u_{\Gamma}\boldsymbol{\mathsf{n}} \cdot
+[\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}] \,\mathrm{d}\Gamma.
+\end{aligned}
+\]</span></p>
+<p>这导致依赖变量的容许空间 <span
+class="math inline">\(\tilde{\mathscr{P}}\)</span>
+除了原来的散度等于零的限制之外，还要<strong>额外引入间断条件</strong>，这源于泛函
+<span class="math inline">\(\Phi\)</span>
+取有意义值（有限值）的要求：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:disctn}
+  \min_{u \in \mathscr{U}} \big[ \Phi(u, \boldsymbol{\mathsf{p}}) \big]
+  = \begin{cases}
+    l(\boldsymbol{\mathsf{p}}), &amp; \nabla \cdot
+(\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}) \equiv 0 \textbf{ and }
+[\boldsymbol{\mathsf{p}} \cdot \boldsymbol{A}] \equiv 0, \\
+    -\infty, &amp; \text{otherwise}.
+  \end{cases}
+\end{equation}
+\]</span></p>
+
+<div class="post-series-card" style="margin: 2em 0 1em; padding: 1em 1.25em; border-radius: 6px; border: 1px solid rgba(128, 128, 128, 0.22); border-left: 4px solid #49b1f5; background: rgba(128, 128, 128, 0.05);">
+  <div class="post-series-header" style="font-weight: 600; font-size: 1.02em; margin-bottom: 0.6em;">
+    系列目录：细观力学：等效模量的上下界 <span style="font-weight: 400; font-size: 0.9em; opacity: 0.75;">（第 1 / 3 篇）</span>
+  </div>
+  <ol class="post-series-list" style="margin: 0; padding-left: 1.4em; line-height: 1.8;">
+      <li class="post-series-item is-current"><strong>变分原理的对偶问题</strong><span class="post-series-badge">当前</span></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的上下界/Hashin--Shtrikman-变分原理的表述/">Hashin--Shtrikman 变分原理的表述</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的上下界/Hashin--Shtrikman-变分原理的构造方法/">Hashin--Shtrikman 变分原理的构造方法</a></li>
+  </ol>
+  <style>
+    .post-series-item.is-current { color: #49b1f5; }
+    .post-series-badge { margin-left: 0.5em; padding: 0.1em 0.45em; font-size: 0.78em; border-radius: 3px; background: rgba(73, 177, 245, 0.15); color: #49b1f5; }
+  </style>
+</div>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/Hashin-Shtrikman-%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86/" rel="tag"># Hashin--Shtrikman 变分原理</a>
+              <a href="/tags/%E5%AF%B9%E5%81%B6%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86/" rel="tag"># 对偶变分原理</a>
+              <a href="/tags/Dirichlet-%E9%97%AE%E9%A2%98/" rel="tag"># Dirichlet 问题</a>
+              <a href="/tags/Neumann-%E9%97%AE%E9%A2%98/" rel="tag"># Neumann 问题</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E8%87%AA%E6%B4%BD%E6%B3%95/" rel="prev" title="自洽法">
+                  <i class="fa fa-angle-left"></i> 自洽法
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/Hashin--Shtrikman-%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95/" rel="next" title="Hashin--Shtrikman 变分原理的构造方法">
+                  Hashin--Shtrikman 变分原理的构造方法 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

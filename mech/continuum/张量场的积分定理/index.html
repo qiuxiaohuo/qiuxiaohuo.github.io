@@ -22,15 +22,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="首先，先定义梯度，散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范使用的 notation。然后，以二维空间为例，引出散度定理，Stokes 公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。 梯度、散度和旋度 引入记号 \(\nabla\)，\(\nabla \cdot\)，\(\nabla \times\)，分别表示梯度，散度和旋度。首先介绍这三种运算最简单的情况，">
+    <meta name="description" content="首先，先定义梯度、散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范所使用的数学记号。然后，以二维空间为例，引出散度定理、Stokes 公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。 梯度、散度和旋度 引入记号 \(\nabla\)、\(\nabla \cdot\)、\(\nabla \times\)，分别表示梯度、散度和旋度。首先介绍这三种运算最简单的情况，然后再推">
 <meta property="og:type" content="article">
 <meta property="og:title" content="张量场的积分定理">
-<meta property="og:url" content="http://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/index.html">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/index.html">
 <meta property="og:site_name" content="邱小伙的博客">
-<meta property="og:description" content="首先，先定义梯度，散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范使用的 notation。然后，以二维空间为例，引出散度定理，Stokes 公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。 梯度、散度和旋度 引入记号 \(\nabla\)，\(\nabla \cdot\)，\(\nabla \times\)，分别表示梯度，散度和旋度。首先介绍这三种运算最简单的情况，">
+<meta property="og:description" content="首先，先定义梯度、散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范所使用的数学记号。然后，以二维空间为例，引出散度定理、Stokes 公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。 梯度、散度和旋度 引入记号 \(\nabla\)、\(\nabla \cdot\)、\(\nabla \times\)，分别表示梯度、散度和旋度。首先介绍这三种运算最简单的情况，然后再推">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-07-19T03:02:02.000Z">
-<meta property="article:modified_time" content="2026-06-25T11:17:55.159Z">
+<meta property="article:modified_time" content="2026-12-12T04:15:13.053Z">
 <meta property="article:author" content="Qiu Xiaohuo">
 <meta property="article:tag" content="Gauss 公式">
 <meta property="article:tag" content="Stokes 公式">
@@ -38,10 +38,10 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="http://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/">
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/","path":"mech/continuum/张量场的积分定理/","title":"张量场的积分定理"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/","path":"mech/continuum/张量场的积分定理/","title":"张量场的积分定理"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>张量场的积分定理 | 邱小伙的博客</title>
@@ -88,7 +88,7 @@
 
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
-  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"http://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/"}</script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/"}</script>
   <script src="/js/third-party/quicklink.js" defer></script>
 
   <noscript>
@@ -129,7 +129,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-nichijou"><a href="/nichijou/" rel="section"><i class="fa-solid fa-sun fa-fw"></i>日常</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -189,24 +189,24 @@
     <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
       src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
   <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
-  <div class="site-description" itemprop="description"></div>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
 </div>
 <div class="site-state-wrap animated">
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">30</span>
+          <span class="site-state-item-count">91</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">25</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">211</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -220,7 +220,7 @@
       </span>
   </div>
   <div class="cc-license animated" itemprop="license">
-    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_sa.svg" alt="Creative Commons"></span>
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
   </div>
 
         </div>
@@ -248,7 +248,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
@@ -257,7 +257,7 @@
 
     <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
       <meta itemprop="name" content="邱小伙的博客">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
@@ -284,7 +284,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-06-25 19:17:55" itemprop="dateModified" datetime="2026-06-25T19:17:55+08:00">2026-06-25</time>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -293,6 +293,10 @@
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
           <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
         </span>
     </span>
 
@@ -312,60 +316,82 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>首先，先定义梯度，散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范使用的
-notation。然后，以二维空间为例，引出散度定理，Stokes 公式和 Gauss
-公式。最后，再给出一般的张量场中这三种公式的形式。</p>
+    <div class="post-body" itemprop="articleBody"><p>首先，先定义梯度、散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范所使用的数学记号。然后，以二维空间为例，引出散度定理、Stokes
+公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。</p>
 <h2 id="梯度散度和旋度">梯度、散度和旋度</h2>
-<p>引入记号 <span class="math inline">\(\nabla\)</span>，<span
-class="math inline">\(\nabla \cdot\)</span>，<span
+<p>引入记号 <span class="math inline">\(\nabla\)</span>、<span
+class="math inline">\(\nabla \cdot\)</span>、<span
 class="math inline">\(\nabla
-\times\)</span>，分别表示梯度，散度和旋度。首先介绍这三种运算最简单的情况，然后再推广到一般的张量空间当中。</p>
-<p>对标量场的梯度运算，得到的是一个向量场： <span
-class="math display">\[
-\nabla \phi = \frac{\partial \phi\ }{\partial x_i} e_i
-\]</span> 对向量场的散度运算，得到的是一个标量场： <span
-class="math display">\[
-\nabla \cdot v = \frac{\partial v_i}{\partial x_i}
-\]</span> 对向量场的旋度运算，得到的仍是一个向量场： <span
-class="math display">\[
-\nabla \times v = \begin{vmatrix}
-i &amp; j &amp; k \\
-\dfrac{\partial \ }{\partial x_1} &amp; \dfrac{\partial \ }{\partial
-x_1} &amp; \dfrac{\partial \ }{\partial x_1} \\
-v_1 &amp; v_2 &amp; v_3
-\end{vmatrix}
-\]</span>
-可以看到，上述运算分别将原本张量的阶数提升(梯度)或下降(散度)一阶，或者保持不变(旋度)。推广到高阶之后情况也是相同，但需要特别强调的是，因为高阶张量
-(二阶及以上)
-引入了指标的排序，所以即使所有分量所构成的集合相同，排列不同，也是不同的张量。</p>
-<p>定义高阶张量的梯度运算为 <span class="math display">\[
+\times\)</span>，分别表示梯度、散度和旋度。首先介绍这三种运算最简单的情况，然后再推广到一般的张量空间当中。</p>
+<p>对标量场的梯度运算，得到的是一个向量场：</p>
+<p><span class="math display">\[
+\nabla \phi = \frac{\partial \phi}{\partial x_{i} }
+\boldsymbol{\mathsf{e} }_{i}.
+\]</span></p>
+<p>对向量场的散度运算，得到的是一个标量场：</p>
+<p><span class="math display">\[
+\nabla \cdot \boldsymbol{\mathsf{v} } = \frac{\partial v_{i} }{\partial
+x_{i} }.
+\]</span></p>
+<p>对向量场的旋度运算，得到的仍是一个向量场：</p>
+<p><span class="math display">\[
+\nabla \times \boldsymbol{\mathsf{v} } = \begin{vmatrix}
+\boldsymbol{\mathsf{e} }_{1} &amp; \boldsymbol{\mathsf{e} }_{2} &amp;
+\boldsymbol{\mathsf{e} }_{3} \\
+\dfrac{\partial}{\partial x_{1} } &amp; \dfrac{\partial}{\partial x_{2}
+} &amp; \dfrac{\partial}{\partial x_{3} } \\
+v_{1} &amp; v_{2} &amp; v_{3}
+\end{vmatrix}.
+\]</span></p>
+<p>可以看到，上述运算分别将原本张量的阶数提升（梯度）或下降（散度）一阶，或者保持不变（旋度）。推广到高阶之后情况也是相同，但需要特别强调的是，因为高阶张量（二阶及以上）引入了指标的排序，所以即使所有分量所构成的集合相同，排列不同，也是不同的张量。</p>
+<p>定义高阶张量的梯度运算为</p>
+<p><span class="math display">\[
 \boxed{
-\nabla B \triangleq e_k \otimes \frac{\partial B}{\partial x_k}, \quad
-B \nabla \triangleq \frac{\partial B}{\partial x_k} \otimes e_k
+\nabla B \triangleq \boldsymbol{\mathsf{e} }_{k} \otimes \frac{\partial
+B}{\partial x_{k} }, \quad
+B \nabla \triangleq \frac{\partial B}{\partial x_{k} } \otimes
+\boldsymbol{\mathsf{e} }_{k}
 }
 \tag{1}
-\]</span> 例如，向量场 <span class="math inline">\(v\)</span>
-的梯度为二阶张量 <span class="math display">\[
-\nabla v = v_{j,i} e_{i} \otimes e_{j}, \quad
-v \nabla = v_{i,j} e_{i} \otimes e_{j}
-\]</span> 所以 <span class="math display">\[
-\nabla v = (v \nabla)^{\top}
-\]</span> 定义张量的散度运算为 <span class="math display">\[
+\]</span></p>
+<p>例如，向量场 <span class="math inline">\(\boldsymbol{\mathsf{v}
+}\)</span> 的梯度为二阶张量</p>
+<p><span class="math display">\[
+\nabla \boldsymbol{\mathsf{v} } = v_{j, i} \boldsymbol{\mathsf{e} }_{i}
+\otimes \boldsymbol{\mathsf{e} }_{j}, \quad
+\boldsymbol{\mathsf{v} } \nabla = v_{i, j} \boldsymbol{\mathsf{e} }_{i}
+\otimes \boldsymbol{\mathsf{e} }_{j},
+\]</span></p>
+<p>所以</p>
+<p><span class="math display">\[
+\nabla \boldsymbol{\mathsf{v} } = (\boldsymbol{\mathsf{v} }
+\nabla)^{\top}.
+\]</span></p>
+<p>定义张量的散度运算为</p>
+<p><span class="math display">\[
 \boxed{
-\nabla \cdot B \triangleq e_k \cdot \frac{\partial B}{\partial x_k},
-\quad
-B \cdot \nabla \triangleq \frac{\partial B}{\partial x_k} \cdot e_k
+\nabla \cdot B \triangleq \boldsymbol{\mathsf{e} }_{k} \cdot
+\frac{\partial B}{\partial x_{k} }, \quad
+B \cdot \nabla \triangleq \frac{\partial B}{\partial x_{k} } \cdot
+\boldsymbol{\mathsf{e} }_{k}
 }
 \tag{2}
-\]</span> 例如，二阶张量场 <span class="math inline">\(\sigma\)</span>
-的散度为向量场 <span class="math display">\[
-\nabla \cdot \sigma = \sigma_{ij,i} e_j , \quad
-\sigma \cdot \nabla = \sigma_{ij,j} e_i
-\]</span> 定义张量的旋度运算为 <span class="math display">\[
+\]</span></p>
+<p>例如，二阶张量场 <span
+class="math inline">\(\boldsymbol{\sigma}\)</span> 的散度为向量场</p>
+<p><span class="math display">\[
+\nabla \cdot \boldsymbol{\sigma} = \sigma_{ij, i} \boldsymbol{\mathsf{e}
+}_{j}, \quad
+\boldsymbol{\sigma} \cdot \nabla = \sigma_{ij, j} \boldsymbol{\mathsf{e}
+}_{i}.
+\]</span></p>
+<p>定义张量的旋度运算为</p>
+<p><span class="math display">\[
 \boxed{
-\nabla \times B \triangleq e_k \times \frac{\partial B}{\partial x_k},
-\quad
-B \times \nabla \triangleq \frac{\partial B}{\partial x_k} \times e_k
+\nabla \times B \triangleq \boldsymbol{\mathsf{e} }_{k} \times
+\frac{\partial B}{\partial x_{k} }, \quad
+B \times \nabla \triangleq \frac{\partial B}{\partial x_{k} } \times
+\boldsymbol{\mathsf{e} }_{k}
 }
 \tag{3}
 \]</span></p>
@@ -375,108 +401,136 @@ B \times \nabla \triangleq \frac{\partial B}{\partial x_k} \times e_k
 的无旋流动，以下三个条件是<strong>等价</strong>的：</p>
 <ol type="1">
 <li><p>速度场环绕任意闭合路径 <span class="math inline">\(C\)</span>
-的积分等于 0： <span class="math display">\[
-\oint_{C} v \cdot \mathrm{d} r = 0
+的积分等于 <span class="math inline">\(0\)</span>：</p>
+<p><span class="math display">\[
+\oint_{C} \boldsymbol{\mathsf{v} } \cdot
+\mathrm{d}\boldsymbol{\mathsf{r} } = 0.
 \]</span></p></li>
 <li><p>速度场是某一势函数 <span class="math inline">\(u\)</span>
-的梯度： <span class="math display">\[
-v = \nabla u
+的梯度：</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{v} } = \nabla u.
 \]</span></p></li>
-<li><p>速度场的旋度 (vorticity) 等于 0： <span class="math display">\[
-\mathrm{curl}\  v \triangleq \frac{\partial v_y}{\partial x} -
-\frac{\partial v_x}{\partial y} \equiv 0
+<li><p>速度场的旋度（vorticity）等于 <span
+class="math inline">\(0\)</span>：</p>
+<p><span class="math display">\[
+\operatorname{curl} \boldsymbol{\mathsf{v} } \triangleq \frac{\partial
+v_{y} }{\partial x} - \frac{\partial v_{x} }{\partial y} \equiv 0.
 \]</span></p></li>
 </ol>
-<p>条件 1 和 3 的等价性可以通过 <strong>Stokes 定理</strong>
-证明。在二维情景下，区域 <span class="math inline">\(S\)</span>
-内对旋度的积分等于在边界 <span class="math inline">\(C\)</span>
-上的第二类曲线积分： <span class="math display">\[
+<p>条件 1 和 3 的等价性可以通过 <strong>Stokes
+定理</strong>证明。在二维情景下，区域 <span
+class="math inline">\(S\)</span> 内对旋度的积分等于在边界 <span
+class="math inline">\(C\)</span> 上的第二类曲线积分：</p>
+<p><span class="math display">\[
 \boxed{
-\int_{S} \mathrm{curl}\  v \ \mathrm{d}S =  \oint_{C} v \cdot \mathrm{d}
-r
+\int_{S} \operatorname{curl} \boldsymbol{\mathsf{v} } \,\mathrm{d}S =
+\oint_{C} \boldsymbol{\mathsf{v} } \cdot
+\mathrm{d}\boldsymbol{\mathsf{r} }
 }
-\]</span> 条件 2 和 3 的等价性更加直接。如果速度场满足条件
-2，同时假设势函数 <span class="math inline">\(u\)</span>
-二阶导数连续，那么 <span class="math display">\[
-\mathrm{curl}\  v
-= \frac{\partial^2 u}{\partial x \partial y} - \frac{\partial^2
+\]</span></p>
+<p>条件 2 和 3 的等价性更加直接。如果速度场满足条件 2，同时假设势函数
+<span class="math inline">\(u\)</span> 二阶导数连续，那么</p>
+<p><span class="math display">\[
+\operatorname{curl} \boldsymbol{\mathsf{v} }
+= \frac{\partial^{2} u}{\partial x \partial y} - \frac{\partial^{2}
 u}{\partial y \partial x}
-\equiv 0
-\]</span> 因此，<span class="math inline">\(\nabla u\)</span>
+\equiv 0.
+\]</span></p>
+<p>因此，<span class="math inline">\(\nabla u\)</span>
 表征的是空间中的无旋流动。条件 1 和 3 提供了检验流场有旋无旋的方式，条件
 1 是全局的，条件 3 是点态的。</p>
-<blockquote>
-<p>[!NOTE]</p>
-<p>旋度 <span class="math inline">\(\mathrm{curl}\)</span>
+<div class="note info"><p>旋度 <span class="math inline">\(\operatorname{curl}\)</span>
 作用在向量上，得到的是一个向量场。在二维情景下，旋度只在垂直于平面方向的分量不等于
-0，因此这里使用的旋度是标量。</p>
-</blockquote>
+<span class="math inline">\(0\)</span>，因此这里使用的旋度是标量。</p>
+</div>
 <h3 id="散度定理">散度定理</h3>
-<p>以上通过势函数的梯度刻画了无旋流动速度场，接下来将通过数学公式描述物理场的另一种重要的性质：<strong>守恒性质</strong>。类似于上文中的条件
-1 和 条件 3，守恒性质同样也可以通过全局和点态两种方式进行描述：</p>
+<p>以上通过势函数的梯度刻画了无旋流动速度场，接下来将通过数学公式描述物理场的另一种重要性质：<strong>守恒性质</strong>。类似于上文中的条件
+1 和条件 3，守恒性质同样也可以通过全局和点态两种方式进行描述：</p>
 <ol type="1">
-<li><p>对任意闭合曲线，通量等于 0： <span class="math display">\[
-\oint_{C} n \cdot v \ \mathrm{d}s = 0
+<li><p>对任意闭合曲线，通量等于 <span
+class="math inline">\(0\)</span>：</p>
+<p><span class="math display">\[
+\oint_{C} \boldsymbol{\mathsf{n} } \cdot \boldsymbol{\mathsf{v} }
+\,\mathrm{d}s = 0.
 \]</span></p></li>
-<li><p>速度场的散度恒等于 0： <span class="math display">\[
-\nabla \cdot v \equiv 0
+<li><p>速度场的散度恒等于 <span class="math inline">\(0\)</span>：</p>
+<p><span class="math display">\[
+\nabla \cdot \boldsymbol{\mathsf{v} } \equiv 0.
 \]</span></p></li>
 </ol>
 <p>这里的条件 1 和 2
 的等价性可以通过<strong>散度定理</strong>证明：在区域 <span
 class="math inline">\(S\)</span> 中对散度的积分，等于在边界处 <span
-class="math inline">\(C\)</span> 的通量： <span class="math display">\[
+class="math inline">\(C\)</span> 的通量：</p>
+<p><span class="math display">\[
 \boxed{
-\int_{S} \nabla \cdot v \ \mathrm{d}S = \oint_{C} n \cdot v \
-\mathrm{d}s
+\int_{S} \nabla \cdot \boldsymbol{\mathsf{v} } \,\mathrm{d}S = \oint_{C}
+\boldsymbol{\mathsf{n} } \cdot \boldsymbol{\mathsf{v} } \,\mathrm{d}s
 }
 \]</span></p>
 <h3 id="gauss-公式">Gauss 公式</h3>
-<p>Gauss 公式是分部积分公式在高维情景下的推广： <span
-class="math display">\[
-\int \boldsymbol{w} \cdot \nabla u \ \mathrm{d}S
-= \int u (-\nabla \cdot \boldsymbol{w}) \ \mathrm{d}S
-+ \int \nabla \cdot (u \boldsymbol{w}) \ \mathrm{d}S
-\]</span> 上式最后一项可以通过散度定理化简为 <span
-class="math display">\[
+<p>Gauss 公式是分部积分公式在高维情景下的推广：</p>
+<p><span class="math display">\[
+\int \boldsymbol{\mathsf{w} } \cdot \nabla u \,\mathrm{d}S
+= \int u (-\nabla \cdot \boldsymbol{\mathsf{w} }) \,\mathrm{d}S
++ \int \nabla \cdot (u \boldsymbol{\mathsf{w} }) \,\mathrm{d}S.
+\]</span></p>
+<p>上式最后一项可以通过散度定理化简为</p>
+<p><span class="math display">\[
 \boxed{
-\int \boldsymbol{w} \cdot \nabla u \ \mathrm{d}S
-= \int u (-\nabla \cdot \boldsymbol{w}) \ \mathrm{d}S
-+ \underbrace{\oint u\  \boldsymbol{w} \cdot \boldsymbol{n} \
-\mathrm{d}s}_{\bigstar}
+\int \boldsymbol{\mathsf{w} } \cdot \nabla u \,\mathrm{d}S
+= \int u (-\nabla \cdot \boldsymbol{\mathsf{w} }) \,\mathrm{d}S
++ \underbrace{\oint u \boldsymbol{\mathsf{w} } \cdot
+\boldsymbol{\mathsf{n} } \,\mathrm{d}s}_{\bigstar}
 }
-\]</span> 这就得到了 Gauss 公式。</p>
+\]</span></p>
+<p>这就得到了 Gauss 公式。</p>
 <h2 id="一般形式的散度定理">一般形式的散度定理</h2>
 <p>对于区域 <span class="math inline">\(V\)</span> 上的光滑标量场 <span
 class="math inline">\(\varphi\)</span>，并假设边界 <span
-class="math inline">\(\partial V\)</span> 分片光滑，那么以下等式成立：
-<span class="math display">\[
-\int_{V} \varphi_{,i} \ \mathrm{d}x = \int_{\partial V} \varphi n_i \
-\mathrm{d}\sigma(x), \quad i=1,2,3
-\]</span> 首先考虑梯度运算，写成分量形式为 <span class="math display">\[
-\int_V \nabla B \ \mathrm{d}x = \int_{V} B_{\cdot,i} e_i \otimes
-e_{\cdot} \ \mathrm{d}x
-= \int_{\partial V} B_{\cdot} n_i \ e_i \otimes e_{\cdot} \
-\mathrm{d}\sigma(x)
-= \int_{\partial V} n \otimes B  \ \mathrm{d}\sigma(x)
-\]</span> 再考虑散度运算， <span class="math display">\[
-\int_{V} \nabla \cdot B \ \mathrm{d}x = \int_{V} B_{i\cdot,i} \
-e_{\cdot} \ \mathrm{d}x
-= \int_{\partial V} B_{i\cdot} n_i \ e_{\cdot} \ \mathrm{d}\sigma(x)
-= \int_{\partial V} n \cdot B \ \mathrm{d}\sigma(x)
-\]</span> 最后考虑旋度运算 <span class="math display">\[
-\int_{V} \nabla \times B \ \mathrm{d}x = \int_{V} B_{\cdot,i} \  e_{i}
-\times e_{\cdot} \ \mathrm{d}x
-= \int_{\partial V} B_{\cdot} n_i \  e_{i} \times e_{\cdot} \
-\mathrm{d}\sigma(x)
-= \int_{\partial V} n \times B \ \mathrm{d}\sigma(x)
-\]</span> 对于右侧的运算也是类似的，因此，如果定义一般的运算符 <span
-class="math inline">\(\divideontimes\)</span>，代表梯度，散度或旋度的其中一种，那么
-<span class="math display">\[
-\int_V \nabla \divideontimes B \ \mathrm{d}x = \int_{\partial V} n
-\divideontimes B \ \mathrm{d}\sigma(x), \quad
-\int_V B \divideontimes \nabla \ \mathrm{d}x = \int_{\partial V} B
-\divideontimes n \ \mathrm{d}\sigma(x)
+class="math inline">\(\partial V\)</span>
+分片光滑，那么以下等式成立：</p>
+<p><span class="math display">\[
+\int_{V} \varphi_{, i} \,\mathrm{d}x = \int_{\partial V} \varphi n_{i}
+\,\mathrm{d}\sigma(x), \quad i = 1, 2, 3.
+\]</span></p>
+<p>首先考虑梯度运算，写成分量形式为</p>
+<p><span class="math display">\[
+\int_{V} \nabla B \,\mathrm{d}x = \int_{V} B_{\cdot, i}
+\boldsymbol{\mathsf{e} }_{i} \otimes \boldsymbol{\mathsf{e} }_{\cdot}
+\,\mathrm{d}x
+= \int_{\partial V} B_{\cdot} n_{i} \boldsymbol{\mathsf{e} }_{i} \otimes
+\boldsymbol{\mathsf{e} }_{\cdot} \,\mathrm{d}\sigma(x)
+= \int_{\partial V} \boldsymbol{\mathsf{n} } \otimes B
+\,\mathrm{d}\sigma(x).
+\]</span></p>
+<p>再考虑散度运算：</p>
+<p><span class="math display">\[
+\int_{V} \nabla \cdot B \,\mathrm{d}x = \int_{V} B_{i\cdot, i}
+\boldsymbol{\mathsf{e} }_{\cdot} \,\mathrm{d}x
+= \int_{\partial V} B_{i\cdot} n_{i} \boldsymbol{\mathsf{e} }_{\cdot}
+\,\mathrm{d}\sigma(x)
+= \int_{\partial V} \boldsymbol{\mathsf{n} } \cdot B
+\,\mathrm{d}\sigma(x).
+\]</span></p>
+<p>最后考虑旋度运算：</p>
+<p><span class="math display">\[
+\int_{V} \nabla \times B \,\mathrm{d}x = \int_{V} B_{\cdot, i}
+\boldsymbol{\mathsf{e} }_{i} \times \boldsymbol{\mathsf{e} }_{\cdot}
+\,\mathrm{d}x
+= \int_{\partial V} B_{\cdot} n_{i} \boldsymbol{\mathsf{e} }_{i} \times
+\boldsymbol{\mathsf{e} }_{\cdot} \,\mathrm{d}\sigma(x)
+= \int_{\partial V} \boldsymbol{\mathsf{n} } \times B
+\,\mathrm{d}\sigma(x).
+\]</span></p>
+<p>对于右侧的运算也是类似的，因此，如果定义一般的运算符 <span
+class="math inline">\(\divideontimes\)</span>，代表梯度、散度或旋度的其中一种，那么</p>
+<p><span class="math display">\[
+\int_{V} \nabla \divideontimes B \,\mathrm{d}x = \int_{\partial V}
+\boldsymbol{\mathsf{n} } \divideontimes B \,\mathrm{d}\sigma(x), \quad
+\int_{V} B \divideontimes \nabla \,\mathrm{d}x = \int_{\partial V} B
+\divideontimes \boldsymbol{\mathsf{n} } \,\mathrm{d}\sigma(x).
 \]</span></p>
 
     </div>
@@ -496,12 +550,12 @@ class="math inline">\(\divideontimes\)</span>，代表梯度，散度或旋度�
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/math/Fourier-%E5%8F%98%E6%8D%A2%E5%85%AC%E5%BC%8F%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7/" rel="prev" title="Fourier 变换和逆变换公式系数的一致性">
+                <a href="/math/fourier/Fourier-%E5%8F%98%E6%8D%A2%E5%92%8C%E9%80%86%E5%8F%98%E6%8D%A2%E5%85%AC%E5%BC%8F%E7%B3%BB%E6%95%B0%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7/" rel="prev" title="Fourier 变换和逆变换公式系数的一致性">
                   <i class="fa fa-angle-left"></i> Fourier 变换和逆变换公式系数的一致性
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/mech/continuum/%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E4%B8%8B%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" rel="next" title="使用空间坐标描述的守恒方程">
+                <a href="/mech/continuum/%E4%BD%BF%E7%94%A8%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" rel="next" title="使用空间坐标描述的守恒方程">
                   使用空间坐标描述的守恒方程 <i class="fa fa-angle-right"></i>
                 </a>
             </div>

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文沿一条主线梳理三维各向同性线弹性力学中椭球夹杂问题的经典解析求解过程：首先由 Newton 位势与 Papkovich–Neuber 通解导出 Navier 方程的 Kelvin 基本解，随后结合 Betti 互易定理与 Somigliana 边界积分公式建立本征应变引起的位移场表达，最终利用立体角微元与椭圆积分证明椭球夹杂内的常值应变性质并给出 Eshelby 张量。 由 Papkovich">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Papkovich--Neuber 通解求解椭球夹杂问题">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文沿一条主线梳理三维各向同性线弹性力学中椭球夹杂问题的经典解析求解过程：首先由 Newton 位势与 Papkovich–Neuber 通解导出 Navier 方程的 Kelvin 基本解，随后结合 Betti 互易定理与 Somigliana 边界积分公式建立本征应变引起的位移场表达，最终利用立体角微元与椭圆积分证明椭球夹杂内的常值应变性质并给出 Eshelby 张量。 由 Papkovich">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-07-24T12:35:47.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:20:58.133Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Eshelby 张量">
+<meta property="article:tag" content="Kelvin 解">
+<meta property="article:tag" content="Papkovich--Neuber 通解">
+<meta property="article:tag" content="椭球夹杂">
+<meta property="article:tag" content="细观力学">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/","path":"mech/mmech/其它/Papkovich--Neuber-通解求解椭球夹杂问题/","title":"Papkovich--Neuber 通解求解椭球夹杂问题"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Papkovich--Neuber 通解求解椭球夹杂问题 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%B1-papkovichneuber-%E9%80%9A%E8%A7%A3%E5%AF%BC%E5%87%BA-kelvin-%E5%9F%BA%E6%9C%AC%E8%A7%A3"><span class="nav-number">1.</span> <span class="nav-text">由 Papkovich–Neuber
+通解导出 Kelvin 基本解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#newton-%E4%BD%8D%E5%8A%BF%E4%B8%8E-poisson-%E6%96%B9%E7%A8%8B%E5%9F%BA%E6%9C%AC%E8%A7%A3"><span class="nav-number">1.1.</span> <span class="nav-text">Newton 位势与 Poisson
+方程基本解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#papkovichneuber-%E9%80%9A%E8%A7%A3%E5%8F%8A%E5%85%B6%E5%AE%8C%E5%A4%87%E6%80%A7"><span class="nav-number">1.2.</span> <span class="nav-text">Papkovich–Neuber
+通解及其完备性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%AB%E4%BD%93%E5%8A%9B%E7%89%B9%E8%A7%A3%E4%B8%8E-kelvin-%E5%9F%BA%E6%9C%AC%E8%A7%A3"><span class="nav-number">1.3.</span> <span class="nav-text">含体力特解与 Kelvin 基本解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#somigliana-%E5%85%AC%E5%BC%8F%E4%B8%8E%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82-eshelby-%E5%BC%A0%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">Somigliana
+公式与椭球夹杂 Eshelby 张量</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#betti-%E4%BA%92%E6%98%93%E5%AE%9A%E7%90%86%E4%B8%8E-somigliana-%E5%85%AC%E5%BC%8F"><span class="nav-number">2.1.</span> <span class="nav-text">Betti 互易定理与 Somigliana
+公式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A4%AD%E7%90%83%E6%9C%AC%E5%BE%81%E5%BA%94%E5%8F%98%E4%BD%8D%E7%A7%BB%E5%9C%BA%E4%B8%8E-eshelby-%E5%BC%A0%E9%87%8F"><span class="nav-number">2.2.</span> <span class="nav-text">椭球本征应变位移场与 Eshelby
+张量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A4%AD%E5%9C%86%E7%A7%AF%E5%88%86%E7%9A%84%E6%8E%A8%E5%AF%BC"><span class="nav-number">2.3.</span> <span class="nav-text">椭圆积分的推导</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Papkovich--Neuber 通解求解椭球夹杂问题 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Papkovich--Neuber 通解求解椭球夹杂问题
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 20:35:47" itemprop="dateCreated datePublished" datetime="2026-07-24T20:35:47+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 20:20:58" itemprop="dateModified" datetime="2026-12-11T20:20:58+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E5%85%B6%E5%AE%83/" itemprop="url" rel="index"><span itemprop="name">其它</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文沿一条主线梳理三维各向同性线弹性力学中椭球夹杂问题的经典解析求解过程：首先由
+Newton 位势与 Papkovich–Neuber 通解导出 Navier 方程的 Kelvin
+基本解，随后结合 Betti 互易定理与 Somigliana
+边界积分公式建立本征应变引起的位移场表达，最终利用立体角微元与椭圆积分证明椭球夹杂内的常值应变性质并给出
+Eshelby 张量。</p>
+<h2 id="由-papkovichneuber-通解导出-kelvin-基本解">由 Papkovich–Neuber
+通解导出 Kelvin 基本解</h2>
+<h3 id="newton-位势与-poisson-方程基本解">Newton 位势与 Poisson
+方程基本解</h3>
+<p>在空间中某一点 <span class="math inline">\(\boldsymbol{\mathsf{\xi}}
+= (\xi, \eta, \zeta)\)</span> 处有一质量为 <span
+class="math inline">\(M\)</span> 的质点，对空间中另外一点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}} = (x, y, z)\)</span>
+处单位质量的引力及其势函数 <span class="math inline">\(\varphi\)</span>
+分别为</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{F}} =
+-\frac{GM}{\|\boldsymbol{\mathsf{r}}\|^{2}}\hat{\boldsymbol{\mathsf{r}}},
+\quad
+\varphi(\boldsymbol{\mathsf{x}}) =
+-\frac{GM}{\|\boldsymbol{\mathsf{r}}\|}, \quad
+\nabla\varphi = -\boldsymbol{\mathsf{F}},
+\]</span></p>
+<p>其中 <span class="math inline">\(\boldsymbol{\mathsf{r}} \triangleq
+\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{\xi}}\)</span>，<span
+class="math inline">\(\hat{\boldsymbol{\mathsf{r}}} =
+\boldsymbol{\mathsf{r}}/\|\boldsymbol{\mathsf{r}}\|\)</span>。利用各向同性函数的微分公式</p>
+<p><span class="math display">\[
+\nabla\|\boldsymbol{\mathsf{r}}\|^{-n} =
+-n\|\boldsymbol{\mathsf{r}}\|^{-(n + 1)}\hat{\boldsymbol{\mathsf{r}}},
+\quad
+\nabla^{2}\|\boldsymbol{\mathsf{r}}\|^{-n} = n(n -
+1)\|\boldsymbol{\mathsf{r}}\|^{-(n + 2)},
+\]</span></p>
+<p>可知当 <span class="math inline">\(n = 1\)</span> 时，<span
+class="math inline">\(\|\boldsymbol{\mathsf{r}}\|^{-1}\)</span> 在除点
+<span class="math inline">\(\boldsymbol{\mathsf{\xi}}\)</span>
+之外满足调和方程 <span
+class="math inline">\(\nabla^{2}\|\boldsymbol{\mathsf{r}}\|^{-1} =
+0\)</span>。更一般地，Poisson 方程基本解 <span
+class="math inline">\(\nabla^{2} G = \delta(\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}})\)</span> 在各维度下为</p>
+<p><span class="math display">\[
+G(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{y}}) = \begin{cases}
+  \dfrac{1}{2}|x - y|, &amp; d = 1, \\
+  \dfrac{1}{2\pi}\ln\|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|, &amp; d = 2, \\
+  \dfrac{1}{(2 - d)\omega_{d - 1}}\|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|^{2 - d}, &amp; d \geq 3,
+\end{cases}
+\]</span></p>
+<p>式中，<span class="math inline">\(\omega_{d - 1}\)</span> 是 <span
+class="math inline">\(d - 1\)</span> 维单位球面的面积。当 <span
+class="math inline">\(d = 3\)</span> 时（<span
+class="math inline">\(\omega_{2} = 4\pi\)</span>），基本解又称 Newton
+位势 <span class="math inline">\(N\)</span>：</p>
+<p><span class="math display">\[
+N(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{y}}) =
+-\frac{1}{4\pi}\|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|^{-1}.
+\]</span></p>
+<p>因此，对任意三维空间中的函数 <span
+class="math inline">\(f\)</span>，Poisson 方程 <span
+class="math inline">\(\nabla^{2} u = f\)</span> 的解及其逆算子 <span
+class="math inline">\(\mathcal{F}\)</span> 可表示为</p>
+<p><span class="math display">\[
+u(\boldsymbol{\mathsf{x}})
+= \mathcal{F}(f)(\boldsymbol{\mathsf{x}})
+= \int_{V} N(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{y}})
+f(\boldsymbol{\mathsf{y}}) \,\mathrm{d}\boldsymbol{\mathsf{y}}
+= -\frac{1}{4\pi}\int_{V}
+\frac{f(\boldsymbol{\mathsf{y}})}{\|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|} \,\mathrm{d}\boldsymbol{\mathsf{y}}.
+\]</span></p>
+<h3 id="papkovichneuber-通解及其完备性">Papkovich–Neuber
+通解及其完备性</h3>
+<p>各向同性弹性力学 Navier 方程可表示为</p>
+<p><span class="math display">\[
+\nabla^{2}\boldsymbol{\mathsf{u}} + \frac{1}{1 - 2\nu}\nabla(\nabla
+\cdot \boldsymbol{\mathsf{u}}) + \frac{1}{\mu}\boldsymbol{\mathsf{f}} =
+\boldsymbol{\mathsf{0}}, \quad
+\text{or} \quad \mathcal{L}\boldsymbol{\mathsf{u}} +
+\frac{1}{\mu}\boldsymbol{\mathsf{f}} = \boldsymbol{\mathsf{0}}.
+\]</span></p>
+<p>对于无体力项方程 <span
+class="math inline">\(\mathcal{L}\boldsymbol{\mathsf{u}} =
+\boldsymbol{\mathsf{0}}\)</span>，若存在矢量调和函数 <span
+class="math inline">\(\boldsymbol{\mathsf{P}}\)</span> 与标量调和函数
+<span class="math inline">\(P_{0}\)</span>，则可构造
+Papkovich–Neuber（P-N）通解 <span
+class="math inline">\(\hat{\boldsymbol{\mathsf{u}}}\)</span>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:pn_solution}
+  \begin{cases}
+    \hat{\boldsymbol{\mathsf{u}}} = \boldsymbol{\mathsf{P}} -
+\dfrac{1}{4(1 - \nu)}\nabla(P_{0} + \boldsymbol{\mathsf{r}} \cdot
+\boldsymbol{\mathsf{P}}), \\
+    \nabla^{2}\boldsymbol{\mathsf{P}} = \boldsymbol{\mathsf{0}}, \quad
+\nabla^{2} P_{0} = 0,
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>其中 <span class="math inline">\(\boldsymbol{\mathsf{r}}\)</span>
+是位置矢量。将式 <span
+class="math inline">\(\eqref{eq:pn_solution}\)</span> 代入 <span
+class="math inline">\(\mathcal{L}\hat{\boldsymbol{\mathsf{u}}}\)</span>，利用恒等式
+<span class="math inline">\(\nabla^{2}(\boldsymbol{\mathsf{r}} \cdot
+\boldsymbol{\mathsf{P}}) = \boldsymbol{\mathsf{r}} \cdot
+\nabla^{2}\boldsymbol{\mathsf{P}} + 2\nabla \cdot
+\boldsymbol{\mathsf{P}}\)</span> 可得</p>
+<p><span class="math display">\[
+\nabla^{2}\hat{\boldsymbol{\mathsf{u}}}
+= -\frac{1}{2(1 - \nu)}\nabla(\nabla \cdot \boldsymbol{\mathsf{P}}),
+\quad
+\nabla(\nabla \cdot \hat{\boldsymbol{\mathsf{u}}})
+= \frac{1 - 2\nu}{2(1 - \nu)}\nabla(\nabla \cdot
+\boldsymbol{\mathsf{P}}),
+\]</span></p>
+<p>从而 <span
+class="math inline">\(\mathcal{L}\hat{\boldsymbol{\mathsf{u}}} =
+\boldsymbol{\mathsf{0}}\)</span> 恒成立。反之，为验证完备性，对任意满足
+<span class="math inline">\(\mathcal{L}\boldsymbol{\mathsf{u}} =
+\boldsymbol{\mathsf{0}}\)</span> 的解 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}\)</span>，可构造</p>
+<p><span class="math display">\[
+\hat{\boldsymbol{\mathsf{P}}} = \boldsymbol{\mathsf{u}} + \frac{1}{1 -
+2\nu}\nabla(\nabla \cdot \mathcal{F}\boldsymbol{\mathsf{u}}), \quad
+\hat{P}_{0} = \frac{4(1 - \nu)}{1 - 2\nu}\nabla \cdot
+\mathcal{F}\boldsymbol{\mathsf{u}} - \boldsymbol{\mathsf{r}} \cdot
+\hat{\boldsymbol{\mathsf{P}}},
+\]</span></p>
+<p>直接求 Laplacian 即得</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \nabla^{2}\hat{\boldsymbol{\mathsf{P}}}
+  &amp;= \nabla^{2}\boldsymbol{\mathsf{u}}
+  + \frac{1}{1 - 2\nu}\nabla(\nabla \cdot \boldsymbol{\mathsf{u}}) =
+\mathcal{L}\boldsymbol{\mathsf{u}} = \boldsymbol{\mathsf{0}}, \\
+  \nabla^{2}\hat{P}_{0}
+  &amp;= \frac{4(1 - \nu)}{1 - 2\nu}\nabla \cdot \boldsymbol{\mathsf{u}}
+- 2\nabla \cdot \hat{\boldsymbol{\mathsf{P}}} \\
+  &amp;= \frac{4(1 - \nu)}{1 - 2\nu}\nabla \cdot \boldsymbol{\mathsf{u}}
+- 2\nabla \cdot \boldsymbol{\mathsf{u}}
+  - \frac{2}{1 - 2\nu}\nabla \cdot \boldsymbol{\mathsf{u}} = 0,
+\end{aligned}
+\]</span></p>
+<p>且满足通解表达式 <span
+class="math inline">\(\eqref{eq:pn_solution}\)</span>。</p>
+<h3 id="含体力特解与-kelvin-基本解">含体力特解与 Kelvin 基本解</h3>
+<p>仍设位移具有通解形式 <span
+class="math inline">\(\eqref{eq:pn_solution}\)</span>，代入含体力项的
+Navier 方程中得到：</p>
+<p><span class="math display">\[
+\nabla^{2}\boldsymbol{\mathsf{P}}
+- \frac{1}{2(1 - 2\nu)}\nabla(\nabla^{2} P_{0} + \boldsymbol{\mathsf{r}}
+\cdot \nabla^{2}\boldsymbol{\mathsf{P}})
++ \frac{1}{\mu}\boldsymbol{\mathsf{f}} = \boldsymbol{\mathsf{0}}.
+\]</span></p>
+<p>令函数 <span class="math inline">\(\boldsymbol{\mathsf{P}}\)</span>
+和 <span class="math inline">\(P_{0}\)</span> 分别满足如下 Poisson
+方程：</p>
+<p><span class="math display">\[
+\nabla^{2}\boldsymbol{\mathsf{P}} =
+-\frac{1}{\mu}\boldsymbol{\mathsf{f}}, \quad
+\nabla^{2} P_{0} = \frac{1}{\mu}\boldsymbol{\mathsf{r}} \cdot
+\boldsymbol{\mathsf{f}},
+\]</span></p>
+<p>即可通过逆算子 <span class="math inline">\(\mathcal{F}\)</span> 写出
+<span class="math inline">\(\boldsymbol{\mathsf{P}} =
+-\frac{1}{\mu}\mathcal{F}(\boldsymbol{\mathsf{f}})\)</span> 与 <span
+class="math inline">\(P_{0} =
+\frac{1}{\mu}\mathcal{F}(\boldsymbol{\mathsf{r}} \cdot
+\boldsymbol{\mathsf{f}})\)</span>，代回位移场并展开 Newton 位势得到（记
+<span class="math inline">\(\boldsymbol{\mathsf{\rho}} =
+\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{y}}\)</span>，<span
+class="math inline">\(\rho = \|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|\)</span>）：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \boldsymbol{\mathsf{u}}(\boldsymbol{\mathsf{x}})
+  &amp;= -\frac{1}{\mu}\mathcal{F}(\boldsymbol{\mathsf{f}})
+  + \frac{1}{4(1 - \nu)\mu}\nabla\Big( \boldsymbol{\mathsf{r}} \cdot
+\mathcal{F}(\boldsymbol{\mathsf{f}}) -
+\mathcal{F}(\boldsymbol{\mathsf{r}} \cdot \boldsymbol{\mathsf{f}}) \Big)
+\\
+  &amp;= \frac{3 - 4\nu}{16\pi(1 - \nu)\mu}\int_{V}
+\frac{\boldsymbol{\mathsf{f}}}{\rho} \,\mathrm{d}\boldsymbol{\mathsf{y}}
+  + \frac{1}{16\pi(1 - \nu)\mu}\int_{V} (\boldsymbol{\mathsf{f}} \cdot
+\boldsymbol{\mathsf{\rho}})\frac{\boldsymbol{\mathsf{\rho}}}{\rho^{3}}
+\,\mathrm{d}\boldsymbol{\mathsf{y}}.
+\end{aligned}
+\]</span></p>
+<p>特别地，若取体力为点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}_{0}\)</span>
+处的单位集中力 <span
+class="math inline">\((\boldsymbol{\mathsf{f}}_{\delta}^{(m)})_{i}(\boldsymbol{\mathsf{x}})
+\triangleq \delta_{mi}\delta(\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}_{0})\)</span>，则得到 <strong>Kelvin
+基本解</strong>：</p>
+<p><span class="math display">\[
+u_{i}^{(m)}(\boldsymbol{\mathsf{x}}; \boldsymbol{\mathsf{x}}_{0})
+= \frac{3 - 4\nu}{16\pi(1 - \nu)\mu}\frac{\delta_{mi}}{\rho}
++ \frac{1}{16\pi(1 - \nu)\mu}\frac{\rho_{m}\rho_{i}}{\rho^{3}}, \quad
+\boldsymbol{\mathsf{\rho}} = \boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}_{0}, \quad
+\rho = \|\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}_{0}\|.
+\]</span></p>
+<h2 id="somigliana-公式与椭球夹杂-eshelby-张量">Somigliana
+公式与椭球夹杂 Eshelby 张量</h2>
+<h3 id="betti-互易定理与-somigliana-公式">Betti 互易定理与 Somigliana
+公式</h3>
+<p>由 Betti 互易公式</p>
+<p><span class="math display">\[
+\int_{\Omega} \big( \mathcal{L}\boldsymbol{\mathsf{u}}^{(2)} \cdot
+\boldsymbol{\mathsf{u}}^{(1)}
+- \mathcal{L}\boldsymbol{\mathsf{u}}^{(1)} \cdot
+\boldsymbol{\mathsf{u}}^{(2)} \big) \,\mathrm{d}\Omega
+= \int_{\partial\Omega} \big( \boldsymbol{\mathsf{t}}^{(2)} \cdot
+\boldsymbol{\mathsf{u}}^{(1)}
+- \boldsymbol{\mathsf{t}}^{(1)} \cdot \boldsymbol{\mathsf{u}}^{(2)}
+\big) \,\mathrm{d}\Gamma,
+\]</span></p>
+<p>对无限大域中的基本解而言，远场边界积分因 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(m)} \sim
+\mathcal{O}(1/\rho)\)</span> 衰减而消去，从而有互易性质</p>
+<p><span class="math display">\[
+u_{i}^{(m)}(\boldsymbol{\mathsf{x}}, \boldsymbol{\mathsf{y}})
+= u_{m}^{(i)}(\boldsymbol{\mathsf{y}}, \boldsymbol{\mathsf{x}})
+= u_{m}^{(i)}(\boldsymbol{\mathsf{x}}, \boldsymbol{\mathsf{y}}),
+\]</span></p>
+<p>以及如下 Somigliana 边界积分公式：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  u_{i}(\boldsymbol{\mathsf{x}})
+  &amp;= \int_{V} \boldsymbol{\mathsf{u}}^{(i)}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{y}}) \cdot
+\boldsymbol{\mathsf{f}}(\boldsymbol{\mathsf{y}})
+\,\mathrm{d}V_{\boldsymbol{\mathsf{y}}} \\
+  &amp;\quad + \int_{\partial V} \big[
+\boldsymbol{\mathsf{u}}^{(i)}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{y}}) \cdot
+\boldsymbol{\mathsf{t}}(\boldsymbol{\mathsf{y}})
+  - \boldsymbol{\mathsf{t}}^{(i)}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{y}}) \cdot
+\boldsymbol{\mathsf{u}}(\boldsymbol{\mathsf{y}}) \big]
+\,\mathrm{d}S_{\boldsymbol{\mathsf{y}}}.
+\end{aligned}
+\]</span></p>
+<p>在后续 Eshelby 夹杂推导中约定：基本解奇异性估计为 <span
+class="math inline">\(\boldsymbol{\mathsf{x}} \to
+\boldsymbol{\mathsf{y}}\)</span> 时 <span
+class="math inline">\(u_{i}^{(m)} \sim
+\mathcal{O}(\|\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{y}}\|^{-1})\)</span>、<span
+class="math inline">\(\boldsymbol{\mathsf{x}} \to \infty\)</span> 时
+<span class="math inline">\(u_{i}^{(m)} \sim
+\mathcal{O}(\|\boldsymbol{\mathsf{x}}\|^{-1})\)</span>（远场面积分项若为
+<span class="math inline">\(o(\|\boldsymbol{\mathsf{x}}\|^{-2})\)</span>
+则极限为零）；用 <span class="math inline">\(\xi_{i}\)</span>
+表示积分哑坐标，偏导数简记 <span class="math inline">\(f_{,i} \triangleq
+\partial f/\partial \xi_{i}\)</span>，故有 <span
+class="math inline">\(\partial f/\partial x_{i} = -f_{,i}\)</span>。</p>
+<h3 id="椭球本征应变位移场与-eshelby-张量">椭球本征应变位移场与 Eshelby
+张量</h3>
+<p>考虑无穷大无体力弹性区域 <span
+class="math inline">\(\Omega_{\infty}\)</span>，在椭球夹杂区域 <span
+class="math inline">\(\Omega\)</span> 内施加均匀本征应变场 <span
+class="math inline">\(\boldsymbol{\mu}\)</span>，其控制方程为</p>
+<p><span class="math display">\[
+L_{ijkl} u_{k,lj} - L_{ijkl}\mu_{kl,j} = 0.
+\]</span></p>
+<p>将 <span class="math inline">\(-L_{ijkl}\mu_{kl,j}\)</span>
+视作等效体力代入 Somigliana
+公式并略去无穷远边界积分，经分部积分后得到</p>
+<p><span class="math display">\[
+u_{m}(\boldsymbol{\mathsf{x}})
+= -\int_{\Omega_{\infty}} u_{i}^{(m)}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{\xi}}) L_{ijkl}\mu_{kl,j} \,\mathrm{d}\Omega
+= L_{ijkl}\mu_{kl}\int_{\Omega} u_{i,j}^{(m)}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{\xi}}) \,\mathrm{d}\Omega.
+\]</span></p>
+<p>代入各向同性本构关系 <span class="math inline">\(L_{ijkl}\mu_{kl} =
+\lambda\mu_{kk}\delta_{ij} + 2G\mu_{ij}\)</span>（其中 <span
+class="math inline">\(\lambda = \frac{2\nu}{1 -
+2\nu}G\)</span>）及基本解偏导数</p>
+<p><span class="math display">\[
+u_{i,j}^{(m)} = -\frac{\partial u_{i}^{(m)}}{\partial x_{j}}
+= (3 - 4\nu)\alpha\frac{\rho_{j}\delta_{mi}}{\rho^{3}}
+- \alpha\frac{\rho_{i}\delta_{mj} + \rho_{m}\delta_{ij}}{\rho^{3}}
++ 3\alpha\frac{\rho_{m}\rho_{i}\rho_{j}}{\rho^{5}}, \quad
+\alpha = \frac{1}{16\pi(1 - \nu)G},
+\]</span></p>
+<p>引入三阶对称张量 <span
+class="math inline">\(g_{mij}(\boldsymbol{\mathsf{n}}) = (1 -
+2\nu)(n_{i}\delta_{mj} + n_{j}\delta_{mi} - n_{m}\delta_{ij}) +
+3n_{m}n_{i}n_{j}\)</span>（其中 <span class="math inline">\(n_{i} =
+\rho_{i}/\rho\)</span>），可得</p>
+<p><span class="math display">\[
+u_{m}(\boldsymbol{\mathsf{x}})
+= \frac{1}{8\pi(1 - \nu)}\mu_{ij}\int_{\Omega} \frac{1}{\rho^{2}}
+g_{mij}(\boldsymbol{\mathsf{n}}) \,\mathrm{d}\Omega.
+\]</span></p>
+<p>当区域 <span class="math inline">\(\Omega\)</span> 为椭球且点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+位于椭球内部时，利用立体角概念（曲面 <span
+class="math inline">\(S\)</span> 相对于点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span> 的立体角微元为
+<span class="math inline">\(\mathrm{d}\omega =
+\frac{\hat{\boldsymbol{\mathsf{r}}} \cdot
+\mathrm{d}\boldsymbol{\mathsf{A}}_{\boldsymbol{\mathsf{\xi}}}}{r^{2}}\)</span>，闭曲面对内部点的总立体角为
+<span class="math inline">\(4\pi\)</span>），将体积微元写为沿方向 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>、长度为 <span
+class="math inline">\(\rho\)</span>、立体角为 <span
+class="math inline">\(\mathrm{d}\omega\)</span> 的圆锥微元 <span
+class="math inline">\(\mathrm{d}\Omega =
+\rho^{2}\,\mathrm{d}\rho\,\mathrm{d}\omega\)</span>。设从点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span> 沿方向 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span> 至椭球面 <span
+class="math inline">\(\partial\Omega\)</span> 的距离为 <span
+class="math inline">\(t(\boldsymbol{\mathsf{n}})\)</span>，则 <span
+class="math inline">\(\rho^{-2}\)</span> 与 <span
+class="math inline">\(\rho^{2}\)</span> 抵消，对 <span
+class="math inline">\(\rho\)</span> 积分后得到</p>
+<p><span class="math display">\[
+u_{m}(\boldsymbol{\mathsf{x}})
+= \frac{1}{8\pi(1 -
+\nu)}\mu_{ij}\int_{S}\int_{0}^{t(\boldsymbol{\mathsf{n}})}
+\frac{1}{\rho^{2}} g_{mij}(\boldsymbol{\mathsf{n}})\rho^{2}
+\,\mathrm{d}\rho\,\mathrm{d}\omega
+= \frac{1}{8\pi(1 - \nu)}\mu_{ij}\int_{S} t(\boldsymbol{\mathsf{n}})
+g_{mij}(\boldsymbol{\mathsf{n}}) \,\mathrm{d}\omega.
+\]</span></p>
+<p>由于点 <span class="math inline">\(\boldsymbol{\mathsf{x}} -
+t\boldsymbol{\mathsf{n}}\)</span> 位于椭球面 <span
+class="math inline">\(\sum_{i=1}^{3} (x_{i} - t n_{i})^{2}/a_{i}^{2} =
+1\)</span> 上，展开得到关于 <span class="math inline">\(t\)</span>
+的二次方程：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \underbrace{\frac{x_{1}^{2}}{a_{1}^{2}} + \frac{x_{2}^{2}}{a_{2}^{2}}
++ \frac{x_{3}^{2}}{a_{3}^{2}} - 1}_{\triangleq e}
+  &amp;- 2\Big(\underbrace{\frac{x_{1}n_{1}}{a_{1}^{2}} +
+\frac{x_{2}n_{2}}{a_{2}^{2}} + \frac{x_{3}n_{3}}{a_{3}^{2}}}_{\triangleq
+f}\Big) t \\
+  &amp;+ \Big(\underbrace{\frac{n_{1}^{2}}{a_{1}^{2}} +
+\frac{n_{2}^{2}}{a_{2}^{2}} + \frac{n_{3}^{2}}{a_{3}^{2}}}_{\triangleq
+g}\Big) t^{2} = 0.
+\end{aligned}
+\]</span></p>
+<p>椭球内过一点的直线与椭球面有两个正负交点 <span
+class="math inline">\(t_{1}(\boldsymbol{\mathsf{n}}),
+t_{2}(\boldsymbol{\mathsf{n}})\)</span>，且由韦达定理有 <span
+class="math inline">\(t_{1} + t_{2} = 2f/g\)</span>。定义 <span
+class="math inline">\(r\)</span> 为坐标原点沿 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+方向到椭球面的距离，即 <span class="math inline">\(gr^{2} =
+1\)</span>，则位移积分简化为</p>
+<p><span class="math display">\[
+u_{m}(\boldsymbol{\mathsf{x}})
+= \frac{1}{16\pi(1 - \nu)}\mu_{ij}\int_{S} \big(
+t_{1}(\boldsymbol{\mathsf{n}}) + t_{2}(\boldsymbol{\mathsf{n}}) \big)
+g_{mij}(\boldsymbol{\mathsf{n}}) \,\mathrm{d}\omega
+= \frac{\mu_{ij} x_{k}}{16\pi(1 - \nu)}\int_{S} 2\lambda_{k} g_{mij}
+r^{2} \,\mathrm{d}\omega, \quad
+\lambda_{k} = \frac{n_{k}}{a_{k}^{2}}.
+\]</span></p>
+<p>可见椭球内的位移场是空间坐标 <span
+class="math inline">\(x_{k}\)</span>
+的一次函数，再次求偏导即得<strong>椭球内应变场为常值</strong>，从而定义四阶
+Eshelby 张量 <span
+class="math inline">\(\mathbb{S}\)</span>（具有次对称性 <span
+class="math inline">\(S_{mnij} = S_{nmij} = S_{mnji}\)</span>）：</p>
+<p><span class="math display">\[
+\varepsilon_{mn} = S_{mnij}\mu_{ij}, \quad
+S_{mnij} = \frac{1}{16\pi(1 - \nu)}\int_{S} (\lambda_{m} g_{nij} +
+\lambda_{n} g_{mij}) r^{2} \,\mathrm{d}\omega.
+\]</span></p>
+<p>由对称性，被积函数中只有下标出现偶数次的项才贡献非零积分，所有可能出现的积分均为如下标准椭圆积分（以下指标均不求和）：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:elliptic_integrals}
+  \begin{aligned}
+    I &amp;= \int_{S} r^{2} \,\mathrm{d}\omega
+    = 2\pi a_{1}a_{2}a_{3}\int_{0}^{\infty} \frac{\mathrm{d}u}{\Delta},
+\\
+    I_{i} &amp;= \int_{S} \frac{n_{i}^{2} r^{2}}{a_{i}^{2}}
+\,\mathrm{d}\omega
+    = 2\pi a_{1}a_{2}a_{3}\int_{0}^{\infty} \frac{1}{a_{i}^{2} +
+u}\frac{\mathrm{d}u}{\Delta}, \\
+    I_{ii} &amp;= \int_{S} \frac{n_{i}^{4} r^{2}}{a_{i}^{4}}
+\,\mathrm{d}\omega
+    = 2\pi a_{1}a_{2}a_{3}\int_{0}^{\infty} \frac{1}{(a_{i}^{2} +
+u)^{2}}\frac{\mathrm{d}u}{\Delta}, \\
+    I_{ij} &amp;= 3\int_{S} \frac{n_{i}^{2}n_{j}^{2}
+r^{2}}{a_{i}^{2}a_{j}^{2}} \,\mathrm{d}\omega
+    = 2\pi a_{1}a_{2}a_{3}\int_{0}^{\infty} \frac{1}{(a_{i}^{2} +
+u)(a_{j}^{2} + u)}\frac{\mathrm{d}u}{\Delta},
+  \end{aligned}
+\end{equation}
+\]</span></p>
+<p>其中 <span class="math inline">\(\Delta^{2} \triangleq (a_{1}^{2} +
+u)(a_{2}^{2} + u)(a_{3}^{2} +
+u)\)</span>，且这些积分满足如下代数恒等式：</p>
+<p><span class="math display">\[
+\sum_{i=1}^{3} a_{i}^{2} I_{i} = I, \quad
+\sum_{i=1}^{3} I_{i} = 4\pi, \quad
+\sum_{j=1}^{3} a_{j}^{2} I_{ij} = 3I_{i} - 2I_{ii}.
+\]</span></p>
+<h3 id="椭圆积分的推导">椭圆积分的推导</h3>
+<p>以下简要推导式 <span
+class="math inline">\(\eqref{eq:elliptic_integrals}\)</span>
+中椭圆积分的显式表达式。在球坐标系下，椭球面方程与立体角微元分别为</p>
+<p><span class="math display">\[
+\frac{1}{r^{2}} = \sin^{2}\varphi\Big(
+  \frac{\cos^{2}\vartheta}{a_{1}^{2}} +
+\frac{\sin^{2}\vartheta}{a_{2}^{2}}
+\Big) + \frac{\cos^{2}\varphi}{a_{3}^{2}}, \quad
+\mathrm{d}\omega = \sin\varphi\,\mathrm{d}\varphi\,\mathrm{d}\vartheta.
+\]</span></p>
+<p>利用被积函数在八个卦限内的对称性，将积分区域限制在第一卦限并乘 <span
+class="math inline">\(8\)</span>：</p>
+<p><span class="math display">\[
+I = \int_{S} r^{2}\,\mathrm{d}\omega
+= 8\int_{0}^{\frac{\pi}{2}} \sin\varphi \,\mathrm{d}\varphi
+\int_{0}^{\frac{\pi}{2}}
+\frac{\mathrm{d}\vartheta}{\sin^{2}\varphi\big(
+\cos^{2}\vartheta/a_{1}^{2} + \sin^{2}\vartheta/a_{2}^{2} \big) +
+\cos^{2}\varphi/a_{3}^{2}}.
+\]</span></p>
+<p>被积函数关于 <span class="math inline">\(\vartheta\)</span>
+为偶次幂三角有理式，作换元 <span class="math inline">\(t =
+\tan\vartheta\)</span> 得</p>
+<p><span class="math display">\[
+I = 8\int_{0}^{\frac{\pi}{2}} \sin\varphi \,\mathrm{d}\varphi
+\int_{0}^{\infty}
+\frac{\mathrm{d}t}{\sin^{2}\varphi/a_{1}^{2} + \cos^{2}\varphi/a_{3}^{2}
++ t^{2}(\sin^{2}\varphi/a_{2}^{2} + \cos^{2}\varphi/a_{3}^{2})}.
+\]</span></p>
+<p>利用积分公式 <span class="math inline">\(\int_{0}^{\infty}
+\frac{\mathrm{d}t}{A^{2} + B^{2}t^{2}} = \frac{\pi}{2AB}\)</span> 消去
+<span class="math inline">\(t\)</span>，得到</p>
+<p><span class="math display">\[
+I = 4\pi a_{1}a_{2}a_{3}^{2}\int_{0}^{\frac{\pi}{2}}
+\frac{\sec^{2}\varphi\sin\varphi \,\mathrm{d}\varphi}{(a_{1}^{2} +
+a_{3}^{2}\tan^{2}\varphi)^{1/2}(a_{2}^{2} +
+a_{3}^{2}\tan^{2}\varphi)^{1/2}}.
+\]</span></p>
+<p>再作代换 <span class="math inline">\(u =
+a_{3}^{2}\tan^{2}\varphi\)</span>（从而 <span
+class="math inline">\(\mathrm{d}u =
+2a_{3}^{2}\sin\varphi\sec^{3}\varphi\,\mathrm{d}\varphi\)</span> 且
+<span class="math inline">\(\sqrt{a_{3}^{2} + u} =
+a_{3}\sec\varphi\)</span>），即得</p>
+<p><span class="math display">\[
+I = 2\pi a_{1}a_{2}a_{3}\int_{0}^{\infty} \frac{\mathrm{d}u}{\Delta}.
+\]</span></p>
+<p>对 <span class="math inline">\(I\)</span> 关于半轴长 <span
+class="math inline">\(a_{i}\)</span>
+求偏导或直接利用相同换元，即可得到其余分量积分 <span
+class="math inline">\(I_{i}\)</span>、<span
+class="math inline">\(I_{ii}\)</span> 与 <span
+class="math inline">\(I_{ij}\)</span> 的椭圆积分表达式。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/Eshelby-%E5%BC%A0%E9%87%8F/" rel="tag"># Eshelby 张量</a>
+              <a href="/tags/Papkovich-Neuber-%E9%80%9A%E8%A7%A3/" rel="tag"># Papkovich--Neuber 通解</a>
+              <a href="/tags/Kelvin-%E8%A7%A3/" rel="tag"># Kelvin 解</a>
+              <a href="/tags/%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82/" rel="tag"># 椭球夹杂</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/" rel="prev" title="简介">
+                  <i class="fa fa-angle-left"></i> 简介
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/inelas/%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7%E6%9D%90%E6%96%99%E5%A4%B1%E6%95%88%E5%87%86%E5%88%99/" rel="next" title="各向同性材料失效准则">
+                  各向同性材料失效准则 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

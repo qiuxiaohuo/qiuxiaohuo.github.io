@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文应用 Fourier 变换表示的 Green 函数，给出一般各向异性弹性介质内椭球夹杂 Eshelby 张量的一般的积分形式，并以各向同性介质为例给出 Green 函数的解析结果；随后通过球面参数变换，将单位球面积分转化为适用于 Gauss 数值积分的标准格式。 椭球夹杂问题 考虑三维空间中的线弹性介质，弹性刚度张量为 \(L_{ijkl}\)，其内部包含一个椭球形状的夹杂区域。不失一般性，将">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Eshelby 张量的数值计算">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文应用 Fourier 变换表示的 Green 函数，给出一般各向异性弹性介质内椭球夹杂 Eshelby 张量的一般的积分形式，并以各向同性介质为例给出 Green 函数的解析结果；随后通过球面参数变换，将单位球面积分转化为适用于 Gauss 数值积分的标准格式。 椭球夹杂问题 考虑三维空间中的线弹性介质，弹性刚度张量为 \(L_{ijkl}\)，其内部包含一个椭球形状的夹杂区域。不失一般性，将">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-07-24T07:13:05.000Z">
+<meta property="article:modified_time" content="2026-12-11T12:47:02.491Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Eshelby 张量">
+<meta property="article:tag" content="Fourier 变换">
+<meta property="article:tag" content="Gauss 数值积分">
+<meta property="article:tag" content="Green 函数">
+<meta property="article:tag" content="细观力学">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/","path":"mech/mmech/Eshelby-张量的计算方法/Eshelby-张量的数值计算/","title":"Eshelby 张量的数值计算"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Eshelby 张量的数值计算 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">椭球夹杂问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-fourier-%E5%8F%98%E6%8D%A2%E8%A1%A8%E7%A4%BA-green-%E5%87%BD%E6%95%B0"><span class="nav-number">2.</span> <span class="nav-text">使用 Fourier 变换表示 Green
+函数</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E4%BE%8B%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7%E6%9D%90%E6%96%99%E7%9A%84-green-%E5%87%BD%E6%95%B0"><span class="nav-number">2.1.</span> <span class="nav-text">特例：各向同性材料的 Green
+函数</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E5%86%85%E7%9A%84%E5%BA%94%E5%8F%98%E5%9C%BA"><span class="nav-number">3.</span> <span class="nav-text">椭球夹杂内的应变场</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86%E6%A0%BC%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">Eshelby 张量的数值积分格式</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Eshelby 张量的数值计算 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Eshelby 张量的数值计算
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:13:05" itemprop="dateCreated datePublished" datetime="2026-07-24T15:13:05+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 20:47:02" itemprop="dateModified" datetime="2026-12-11T20:47:02+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">Eshelby 张量的计算方法</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文应用 Fourier 变换表示的 Green
+函数，给出一般各向异性弹性介质内椭球夹杂 Eshelby
+张量的一般的积分形式，并以各向同性介质为例给出 Green
+函数的解析结果；随后通过球面参数变换，将单位球面积分转化为适用于 Gauss
+数值积分的标准格式。</p>
+<h2 id="椭球夹杂问题">椭球夹杂问题</h2>
+<p>考虑三维空间中的线弹性介质，弹性刚度张量为 <span
+class="math inline">\(L_{ijkl}\)</span>，其内部包含一个椭球形状的夹杂区域。不失一般性，将椭球夹杂的中心放置在坐标原点，并使椭球的主轴与全局坐标系重合，则夹杂区域
+<span class="math inline">\(\Omega\)</span> 可以表示为</p>
+<p><span class="math display">\[
+\Omega : \frac{x_{1}^{2}}{a_{1}^{2}} + \frac{x_{2}^{2}}{a_{2}^{2}} +
+\frac{x_{3}^{2}}{a_{3}^{2}} \leq 1,
+\]</span></p>
+<p>在夹杂内施加大小为 <span
+class="math inline">\(\boldsymbol{\mu}\)</span>
+的均匀本征应变，远场处应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0} \to
+\boldsymbol{0}\)</span>。在整个空间 <span
+class="math inline">\(V\)</span> 内满足无体力的平衡方程：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:eigen}
+  \big( L_{ijkl}(\varepsilon_{kl} - \mu_{kl}) \big)_{,j} = 0.
+\end{equation}
+\]</span></p>
+<p>将本征应变引入的本征应力 <span
+class="math inline">\(\boldsymbol{\lambda} = -\mathbb{L} :
+\boldsymbol{\mu}\)</span>
+视作等效体力项，并利用均质材料弹性力学方程的基本解（Green 函数）：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:sln_fdmt}
+  L_{ijkl} G_{k,lj}^{m}(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{x}}^{\prime}) +
+\delta_{im}\delta(\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}^{\prime}) = 0,
+\end{equation}
+\]</span></p>
+<p>就可以将方程 <span class="math inline">\(\eqref{eq:eigen}\)</span>
+的解表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:disp_rep}
+  \begin{gathered}
+    \varepsilon_{mn}(\boldsymbol{\mathsf{x}}) =
+S_{mnkl}(\boldsymbol{\mathsf{x}})\mu_{kl}
+    = -P_{mnkl}(\boldsymbol{\mathsf{x}})\lambda_{kl}, \\
+    S_{ijkl}(\boldsymbol{\mathsf{x}}) =
+P_{ijmn}(\boldsymbol{\mathsf{x}}) L_{mnkl}, \quad
+    P_{ijkl}(\boldsymbol{\mathsf{x}}) = \int_{\Omega}
+\Gamma_{ijkl}(\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{x}}^{\prime}.
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>式中出现的四阶张量算子 <span
+class="math inline">\(\Gamma_{ijkl}\)</span> 是考虑指标对称性后 Green
+函数 <span class="math inline">\(G_{i}^{j}\)</span>
+<strong>二阶导数的线性组合</strong>：</p>
+<p><span class="math display">\[
+\Gamma_{ijkl}
+= -\frac{1}{4}\big( G_{k,jl}^{i} + G_{l,jk}^{i} + G_{k,il}^{j} +
+G_{l,ik}^{j} \big),
+\]</span></p>
+<p>因此，只要能确定 Green 函数二阶导数在夹杂区域 <span
+class="math inline">\(\Omega\)</span> 内的积分值，就能得到 Eshelby
+张量各个分量的取值。</p>
+<h2 id="使用-fourier-变换表示-green-函数">使用 Fourier 变换表示 Green
+函数</h2>
+<p>三维空间中 Fourier 变换和逆变换定义如下：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \mathscr{F}[f] &amp;= \hat{f}(\boldsymbol{\mathsf{\xi}}) =
+b\int_{\mathbb{R}^{3}} f(\boldsymbol{\mathsf{x}}) e^{-i 2\pi a
+\boldsymbol{\mathsf{x}} \cdot \boldsymbol{\mathsf{\xi}}}
+\,\mathrm{d}\boldsymbol{\mathsf{x}}, \\
+  \mathscr{F}^{-1}[\hat{f}] &amp;= f(\boldsymbol{\mathsf{x}}) =
+\frac{a^{3}}{b}\int_{\mathbb{R}^{3}} \hat{f}(\boldsymbol{\mathsf{\xi}})
+e^{i 2\pi a \boldsymbol{\mathsf{x}} \cdot \boldsymbol{\mathsf{\xi}}}
+\,\mathrm{d}\boldsymbol{\mathsf{\xi}},
+\end{aligned}
+\]</span></p>
+<p>式中，<span class="math inline">\(a, b\)</span>
+可选取为不同的常数。本文选取 <span class="math inline">\(a =
+1\)</span>，<span class="math inline">\(b = 1\)</span>，所以有</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \hat{f}(\boldsymbol{\mathsf{\xi}}) &amp;= \int_{\mathbb{R}^{3}}
+f(\boldsymbol{\mathsf{x}}) e^{-i 2\pi \boldsymbol{\mathsf{x}} \cdot
+\boldsymbol{\mathsf{\xi}}} \,\mathrm{d}\boldsymbol{\mathsf{x}}, \\
+  f(\boldsymbol{\mathsf{x}}) &amp;= \int_{\mathbb{R}^{3}}
+\hat{f}(\boldsymbol{\mathsf{\xi}}) e^{i 2\pi \boldsymbol{\mathsf{x}}
+\cdot \boldsymbol{\mathsf{\xi}}} \,\mathrm{d}\boldsymbol{\mathsf{\xi}},
+\end{aligned}
+\]</span></p>
+<p>以及关于偏导数的变换公式：</p>
+<p><span class="math display">\[
+\mathscr{F}[\partial f / \partial x_{i}] = i 2\pi\xi_{i}\hat{f}.
+\]</span></p>
+<p>对方程 <span class="math inline">\(\eqref{eq:sln_fdmt}\)</span> 进行
+Fourier 变换，得到</p>
+<p><span class="math display">\[
+L_{ijkl}\xi_{l}\xi_{j}\hat{G}_{k}^{m}
+= \frac{1}{4\pi^{2}} e^{-i 2\pi \boldsymbol{\mathsf{x}}^{\prime} \cdot
+\boldsymbol{\mathsf{\xi}}}\delta_{im}.
+\]</span></p>
+<p>记矩阵 <span
+class="math inline">\(\hat{K}_{ik}(\boldsymbol{\mathsf{\xi}}) =
+L_{ijkl}\xi_{l}\xi_{j}\)</span>，注意到根据 <span
+class="math inline">\(L_{ijkl}\)</span> 的主对称性，<span
+class="math inline">\(\hat{\mathbf{K}}\)</span>
+是<strong>对称矩阵</strong>。Green 函数在频域空间可以通过对 <span
+class="math inline">\(\hat{\mathbf{K}}\)</span> 求逆得到：</p>
+<p><span class="math display">\[
+\hat{G}_{k}^{m}(\boldsymbol{\mathsf{\xi}}) = \frac{1}{4\pi^{2}} e^{-i
+2\pi \boldsymbol{\mathsf{x}}^{\prime} \cdot \boldsymbol{\mathsf{\xi}}}
+\hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{\xi}}),
+\]</span></p>
+<p>再应用 Fourier 逆变换公式得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:green_fourier}
+  G_{k}^{m}(\boldsymbol{\mathsf{x}}, \boldsymbol{\mathsf{x}}^{\prime})
+  = \frac{1}{4\pi^{2}}\int_{\mathbb{R}^{3}}
+\hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{\xi}}) e^{i 2\pi
+(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}^{\prime}) \cdot
+\boldsymbol{\mathsf{\xi}}} \,\mathrm{d}\boldsymbol{\mathsf{\xi}}.
+\end{equation}
+\]</span></p>
+<h3 id="特例各向同性材料的-green-函数">特例：各向同性材料的 Green
+函数</h3>
+<p>相比通过 Papkovich–Neuber 通解推导 Kelvin 解，利用式 <span
+class="math inline">\(\eqref{eq:green_fourier}\)</span>
+在频域直接求逆是获取各向同性均质材料 Green 函数最简洁的方式。取 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}^{\prime} =
+\boldsymbol{\mathsf{0}}\)</span> 并作波矢代换 <span
+class="math inline">\(\boldsymbol{\mathsf{k}} =
+2\pi\boldsymbol{\mathsf{\xi}}\)</span>（从而 <span
+class="math inline">\(\hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{\xi}}) =
+4\pi^{2}\hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{k}})\)</span> 且 <span
+class="math inline">\(\mathrm{d}\boldsymbol{\mathsf{\xi}} =
+(2\pi)^{-3}\,\mathrm{d}\boldsymbol{\mathsf{k}}\)</span>），各向同性介质在频域中的系数矩阵为</p>
+<p><span class="math display">\[
+\hat{\mathbf{K}}(\boldsymbol{\mathsf{k}})
+\triangleq \mu |\boldsymbol{\mathsf{k}}|^{2}\mathbf{I} + (\lambda +
+\mu)\boldsymbol{\mathsf{k}}\boldsymbol{\mathsf{k}}^{\top}
+= \mu |\boldsymbol{\mathsf{k}}|^{2}\mathbf{I} + (\lambda + \mu)
+\begin{pmatrix}
+  k_{1}k_{1} &amp; k_{1}k_{2} &amp; k_{1}k_{3} \\
+  k_{2}k_{1} &amp; k_{2}k_{2} &amp; k_{2}k_{3} \\
+  k_{3}k_{1} &amp; k_{3}k_{2} &amp; k_{3}k_{3}
+\end{pmatrix},
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbf{I}\)</span> 为 <span
+class="math inline">\(3\)</span> 阶单位矩阵，<span
+class="math inline">\(|\boldsymbol{\mathsf{k}}|^{2} = k_{1}^{2} +
+k_{2}^{2} + k_{3}^{2}\)</span>。利用 Sherman–Morrison 公式，形如 <span
+class="math inline">\(\mathbf{I} +
+\alpha\boldsymbol{\mathsf{v}}\boldsymbol{\mathsf{v}}^{\top}\)</span>
+的矩阵其逆仍为 <span class="math inline">\(\mathbf{I} +
+\beta\boldsymbol{\mathsf{v}}\boldsymbol{\mathsf{v}}^{\top}\)</span>，因此矩阵
+<span class="math inline">\(\hat{\mathbf{K}}\)</span>
+的逆及行列式分别为</p>
+<p><span class="math display">\[
+\hat{\mathbf{K}}^{-1}(\boldsymbol{\mathsf{k}})
+= \frac{1}{\mu}\frac{1}{|\boldsymbol{\mathsf{k}}|^{2}}\mathbf{I}
+- \frac{\lambda + \mu}{\mu(\lambda +
+2\mu)}\frac{1}{|\boldsymbol{\mathsf{k}}|^{4}}\boldsymbol{\mathsf{k}}\boldsymbol{\mathsf{k}}^{\top},
+\quad
+\det(\hat{\mathbf{K}}) = (\lambda +
+2\mu)\mu^{2}|\boldsymbol{\mathsf{k}}|^{6}.
+\]</span></p>
+<p>代入式 <span class="math inline">\(\eqref{eq:green_fourier}\)</span>
+得各向同性材料的 Green 函数积分表示：</p>
+<p><span class="math display">\[
+\mathbf{G}(\boldsymbol{\mathsf{x}})
+= \frac{1}{(2\pi)^{3}\mu}\int_{\mathbb{R}^{3}}
+\frac{e^{i\boldsymbol{\mathsf{k}} \cdot
+\boldsymbol{\mathsf{x}}}}{|\boldsymbol{\mathsf{k}}|^{2}}\mathbf{I}
+\,\mathrm{d}\boldsymbol{\mathsf{k}}
+- \frac{1}{(2\pi)^{3}}\frac{\lambda + \mu}{\mu(\lambda + 2\mu)}
+\int_{\mathbb{R}^{3}}
+\frac{\boldsymbol{\mathsf{k}}\boldsymbol{\mathsf{k}}^{\top}}{|\boldsymbol{\mathsf{k}}|^{4}}
+e^{i\boldsymbol{\mathsf{k}} \cdot \boldsymbol{\mathsf{x}}}
+\,\mathrm{d}\boldsymbol{\mathsf{k}}.
+\]</span></p>
+<p>将上述积分拆为两部分计算：</p>
+<p><span class="math display">\[
+I_{0}(\boldsymbol{\mathsf{x}})
+= \int_{\mathbb{R}^{3}} \frac{e^{i\boldsymbol{\mathsf{k}} \cdot
+\boldsymbol{\mathsf{x}}}}{|\boldsymbol{\mathsf{k}}|^{2}}
+\,\mathrm{d}\boldsymbol{\mathsf{k}}, \quad
+I_{ij}(\boldsymbol{\mathsf{x}})
+= \int_{\mathbb{R}^{3}} \frac{k_{i}k_{j}}{|\boldsymbol{\mathsf{k}}|^{4}}
+e^{i\boldsymbol{\mathsf{k}} \cdot \boldsymbol{\mathsf{x}}}
+\,\mathrm{d}\boldsymbol{\mathsf{k}}
+= -\frac{\partial^{2}}{\partial x_{i}\partial
+x_{j}}\int_{\mathbb{R}^{3}} \frac{e^{i\boldsymbol{\mathsf{k}} \cdot
+\boldsymbol{\mathsf{x}}}}{|\boldsymbol{\mathsf{k}}|^{4}}
+\,\mathrm{d}\boldsymbol{\mathsf{k}}.
+\]</span></p>
+<p>计算上述两个三维 Fourier 逆变换可得</p>
+<p><span class="math display">\[
+I_{0}(\boldsymbol{\mathsf{x}}) =
+\frac{2\pi^{2}}{|\boldsymbol{\mathsf{x}}|}, \quad
+I_{ij}(\boldsymbol{\mathsf{x}}) =
+\pi^{2}\frac{\partial^{2}|\boldsymbol{\mathsf{x}}|}{\partial
+x_{i}\partial x_{j}},
+\]</span></p>
+<p>代回即得各向同性弹性介质的解析 Green 函数（Kelvin 解）：</p>
+<p><span class="math display">\[
+G_{ij}(\boldsymbol{\mathsf{x}})
+= \frac{1}{4\pi\mu}\frac{\delta_{ij}}{|\boldsymbol{\mathsf{x}}|}
+- \frac{\lambda + \mu}{8\pi\mu(\lambda +
+2\mu)}\frac{\partial^{2}|\boldsymbol{\mathsf{x}}|}{\partial
+x_{i}\partial x_{j}}.
+\]</span></p>
+<div class="note info"><p><strong>关于 <span
+class="math inline">\(I_{ij}(\boldsymbol{\mathsf{x}})\)</span>
+积分收敛性的说明</strong></p>
+<p>在 <span class="math inline">\(d\)</span>
+维空间中，对于径向对称幂函数 <span
+class="math inline">\(|\boldsymbol{\mathsf{k}}|^{-a}\)</span>，当 <span
+class="math inline">\(0 &lt; a &lt; d\)</span> 时，Fourier 逆变换 <span
+class="math inline">\(\int_{\mathbb{R}^{d}}
+|\boldsymbol{\mathsf{k}}|^{-a} e^{i\boldsymbol{\mathsf{k}} \cdot
+\boldsymbol{\mathsf{x}}} \,\mathrm{d}\boldsymbol{\mathsf{k}}\)</span>
+绝对或条件收敛，结果为径向对称幂函数 <span
+class="math inline">\(C_{a}/|\boldsymbol{\mathsf{x}}|^{d -
+a}\)</span>，其中常数为</p>
+<p><span class="math display">\[
+C_{a} = (2\pi)^{d/2}\frac{2^{(d - a)/2}\Gamma\big(\tfrac{d -
+a}{2}\big)}{2^{a/2}\Gamma\big(\tfrac{a}{2}\big)}
+\cdot (2\pi)^{d/2}\text{（对应无 }(2\pi)^{-d}\text{ 归一化的逆变换）}.
+\]</span></p>
+<p>当 <span class="math inline">\(a = 4 &gt; d = 3\)</span> 时，裸积分
+<span class="math inline">\(\int_{\mathbb{R}^{3}}
+|\boldsymbol{\mathsf{k}}|^{-4} e^{i\boldsymbol{\mathsf{k}} \cdot
+\boldsymbol{\mathsf{x}}} \,\mathrm{d}\boldsymbol{\mathsf{k}}\)</span>
+在原点 <span class="math inline">\(|\boldsymbol{\mathsf{k}}| \to
+0\)</span> 处发散（在球坐标下化为 <span
+class="math inline">\(\frac{4\pi}{|\boldsymbol{\mathsf{x}}|}\int_{0}^{\infty}
+\frac{\sin(k|\boldsymbol{\mathsf{x}}|)}{k^{3}}
+\,\mathrm{d}k\)</span>，被积函数在 <span class="math inline">\(k \to
+0\)</span> 时呈 <span class="math inline">\(k^{-2}\)</span>
+奇异）。然而，在 <span
+class="math inline">\(I_{ij}(\boldsymbol{\mathsf{x}})\)</span>
+中存在二阶偏导数 <span class="math inline">\(\partial^{2}/\partial
+x_{i}\partial x_{j}\)</span>，相当于在频域乘上了 <span
+class="math inline">\(k_{i}k_{j} \sim
+\mathcal{O}(k^{2})\)</span>，恰好抵消了原点处的 <span
+class="math inline">\(k^{-2}\)</span> 奇异性。 计算 <span
+class="math inline">\(I_{11}(x)\)</span>，并令 <span
+class="math inline">\(x=(0,0,1)\)</span>，最终得到</p>
+<p><span class="math display">\[
+C_{4} = 4\pi \int_{0}^{\infty} \frac{1}{r^3} \sin r - \frac{1}{r^2} \cos
+r ~\mathrm{d}r
+= \pi^{2}.
+\]</span></p>
+<p>有意思的是，如果直接通过计算积分 <span
+class="math inline">\(\int_{\mathbb{R}^3} \frac{1}{|\xi|^4} e^{i\xi
+\cdot x} \mathrm{d} \xi\)</span> 求解常数 <span
+class="math inline">\(C_4\)</span>，最终会得到上式积分项中关于 <span
+class="math inline">\(\sin r\)</span> 部分</p>
+<p><span class="math display">\[
+C_4 = 4\pi \int_{0}^{\infty} \frac{1}{r^3} \sin r ~\mathrm{d}r
+\]</span></p>
+<p>而这个积分是不收敛的。</p>
+</div>
+<h2 id="椭球夹杂内的应变场">椭球夹杂内的应变场</h2>
+<p>以下考虑 Green 函数二阶导数在椭球夹杂 <span
+class="math inline">\(\Omega\)</span> 内的积分：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  g_{mnkl}(\boldsymbol{\mathsf{x}})
+  &amp;= \int_{\Omega} G_{k,nl}^{m}(\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}^{\prime})
+\,\mathrm{d}\boldsymbol{\mathsf{x}}^{\prime} \\
+  &amp;= \frac{1}{4\pi^{2}}\frac{\partial^{2}}{\partial x_{n}\partial
+x_{l}}
+  \int_{\Omega} \mathrm{d}\boldsymbol{\mathsf{x}}^{\prime}
+  \int_{\mathbb{R}^{3}} \hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{\xi}})
+  e^{i 2\pi(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}^{\prime})
+\cdot \boldsymbol{\mathsf{\xi}}}
+  \,\mathrm{d}\boldsymbol{\mathsf{\xi}}.
+\end{aligned}
+\]</span></p>
+<p>取积分项的实数部分 <span class="math inline">\(\cos\big(
+2\pi\boldsymbol{\mathsf{x}} \cdot \boldsymbol{\mathsf{\xi}}
+\big)\)</span>，并将体积微元用立体角表示：</p>
+<p><span class="math display">\[
+\mathrm{d}\boldsymbol{\mathsf{\xi}} =
+\rho^{2}\,\mathrm{d}\rho\,\mathrm{d}\omega(\boldsymbol{\mathsf{n}}),
+\quad
+\rho = \|\boldsymbol{\mathsf{\xi}}\|, \quad
+\boldsymbol{\mathsf{n}} =
+\frac{\boldsymbol{\mathsf{\xi}}}{\|\boldsymbol{\mathsf{\xi}}\|},
+\]</span></p>
+<p>那么内部的积分项可以简化为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \int_{\mathbb{R}^{3}} \hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{\xi}})
+  e^{i 2\pi(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}^{\prime})
+\cdot \boldsymbol{\mathsf{\xi}}} \,\mathrm{d}\boldsymbol{\mathsf{\xi}}
+  &amp;= \int_{S} \hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{n}})
+  \underbrace{\int_{0}^{\infty} \cos\big(
+2\pi\rho(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}^{\prime})
+\cdot \boldsymbol{\mathsf{n}} \big)
+\,\mathrm{d}\rho}_{\frac{1}{2}\delta\big( (\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}^{\prime}) \cdot \boldsymbol{\mathsf{n}} \big)}
+  \,\mathrm{d}\omega \\
+  &amp;= \frac{1}{2}\int_{S}
+\hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{n}})\delta\big(
+(\boldsymbol{\mathsf{x}} - \boldsymbol{\mathsf{x}}^{\prime}) \cdot
+\boldsymbol{\mathsf{n}} \big) \,\mathrm{d}\omega,
+\end{aligned}
+\]</span></p>
+<p>式中，<span class="math inline">\(S\)</span>
+是三维空间中的单位球面。将上述简化后的积分项代入 <span
+class="math inline">\(g_{mnkl}\)</span> 中，交换积分顺序后得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:A}
+  g_{mnkl}(\boldsymbol{\mathsf{x}})
+  = \frac{1}{8\pi^{2}}\frac{\partial^{2}}{\partial x_{n}\partial x_{l}}
+  \int_{S} \hat{K}_{mk}^{-1}(\boldsymbol{\mathsf{n}})
+  \underbrace{\int_{\Omega} \delta\big( (\boldsymbol{\mathsf{x}} -
+\boldsymbol{\mathsf{x}}^{\prime}) \cdot \boldsymbol{\mathsf{n}} \big)
+\,\mathrm{d}\boldsymbol{\mathsf{x}}^{\prime}}_{\triangleq
+\psi(\boldsymbol{\mathsf{x}}, \boldsymbol{\mathsf{n}})}
+  \,\mathrm{d}\omega.
+\end{equation}
+\]</span></p>
+<p>函数 <span class="math inline">\(\psi(\boldsymbol{\mathsf{x}},
+\boldsymbol{\mathsf{n}})\)</span> 的物理意义是经过点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>、法方向为 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span> 的平面截过椭球
+<span class="math inline">\(\Omega\)</span> 的截面面积。当点 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+在椭球内部时，函数 <span class="math inline">\(\psi\)</span>
+总是良定义的，并且可以给出解析的表达式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:area_ellip}
+  \psi(\boldsymbol{\mathsf{x}}, \boldsymbol{\mathsf{n}})
+  = \frac{\pi a_{1}a_{2}a_{3}}{l^{3}(\boldsymbol{\mathsf{n}})}\big\{
+l^{2}(\boldsymbol{\mathsf{n}}) - (\boldsymbol{\mathsf{x}} \cdot
+\boldsymbol{\mathsf{n}})^{2} \big\}, \quad
+  l(\boldsymbol{\mathsf{n}}) = \sqrt{a_{1}^{2}n_{1}^{2} +
+a_{2}^{2}n_{2}^{2} + a_{3}^{2}n_{3}^{2}}.
+\end{equation}
+\]</span></p>
+<p>注意到函数 <span class="math inline">\(\psi\)</span> 是关于 <span
+class="math inline">\(x_{i}\)</span>
+的<strong>二次函数</strong>，在代入式 <span
+class="math inline">\(\eqref{eq:A}\)</span> 并对 <span
+class="math inline">\(x_{i}\)</span> 求二次偏导数之后，<span
+class="math inline">\(g_{mnkl}\)</span> 将与坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+无关。因此，<strong>椭球夹杂内</strong>的应变场是<strong>均匀的</strong>，式
+<span class="math inline">\(\eqref{eq:disp_rep}\)</span> 中 Eshelby 张量
+<span class="math inline">\(S_{ijkl}\)</span> 和 Hill
+张量在夹杂内是常值：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:eshelby}
+  \boxed{
+    \begin{gathered}
+      S_{ijkl} = P_{ijmn}L_{mnkl}, \quad
+      P_{ijkl} = -\frac{1}{4}(g_{ijkl} + g_{ijlk} + g_{jikl} +
+g_{jilk}), \\
+      g_{ijkl} = -\frac{a_{1}a_{2}a_{3}}{4\pi}
+      \int_{S}
+\frac{n_{j}n_{l}\hat{K}_{ik}^{-1}(\boldsymbol{\mathsf{n}})}{\big(
+a_{1}^{2}n_{1}^{2} + a_{2}^{2}n_{2}^{2} + a_{3}^{2}n_{3}^{2}
+\big)^{3/2}} \,\mathrm{d}\omega.
+    \end{gathered}
+  }
+\end{equation}
+\]</span></p>
+<h2 id="eshelby-张量的数值积分格式">Eshelby 张量的数值积分格式</h2>
+<p>仅在弹性介质的刚度张量 <span class="math inline">\(L_{ijkl}\)</span>
+具有特殊的对称性时，才能给出式 <span
+class="math inline">\(\eqref{eq:eshelby}\)</span>
+中积分结果的解析表达式，这将在之后的文档中给出。此处希望能给出数值计算方法，这需要将积分域从单位球面变换为更方便数值积分的区域。考虑式
+<span class="math inline">\(\eqref{eq:eshelby}\)</span> 中的积分 <span
+class="math inline">\(g_{ijkl}\)</span>：</p>
+<p><span class="math display">\[
+g_{ijkl} = -\frac{a_{1}a_{2}a_{3}}{4\pi}
+\int_{S}
+\frac{n_{j}n_{l}\hat{K}_{ik}^{-1}(\boldsymbol{\mathsf{n}})}{l^{3}(\boldsymbol{\mathsf{n}})}
+\,\mathrm{d}\omega(\boldsymbol{\mathsf{n}}),
+\]</span></p>
+<p>式中，分母项 <span class="math inline">\(l\)</span> 是法向量 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span> 经过仿射变换
+<span class="math inline">\(\mathbf{A}\)</span> 后得到的向量长度：</p>
+<p><span class="math display">\[
+l(\boldsymbol{\mathsf{n}}) = \|\mathbf{A}\boldsymbol{\mathsf{n}}\|,
+\quad
+\mathbf{A} = \operatorname{diag}(a_{1}, a_{2}, a_{3}).
+\]</span></p>
+<p>考虑如下参数变换：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:para}
+  \boldsymbol{\mathsf{m}} =
+\frac{1}{l(\boldsymbol{\mathsf{n}})}\mathbf{A}\boldsymbol{\mathsf{n}},
+\end{equation}
+\]</span></p>
+<p>向量 <span class="math inline">\(\boldsymbol{\mathsf{m}}\)</span>
+同样在单位球面上，而面积微元转变为</p>
+<p><span class="math display">\[
+\frac{a_{1}a_{2}a_{3}}{l^{3}}\,\mathrm{d}\omega(\boldsymbol{\mathsf{n}})
+= \mathrm{d}\omega(\boldsymbol{\mathsf{m}})
+= \mathrm{d}m_{3}\big|_{-1}^{1}\,\mathrm{d}\theta\big|_{0}^{2\pi},
+\]</span></p>
+<p>于是，积分式 <span class="math inline">\(g_{ijkl}\)</span>
+可以简化为</p>
+<p><span class="math display">\[
+g_{ijkl} = -\frac{1}{4\pi}
+\int_{-1}^{1}\int_{0}^{2\pi}
+n_{j}n_{l}\hat{K}_{ik}^{-1}(\boldsymbol{\mathsf{n}})
+\,\mathrm{d}m_{3}\,\mathrm{d}\theta.
+\]</span></p>
+<p>另一方面，积分项中关于向量 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span> 的函数需要用
+<span class="math inline">\(m_{i}\)</span> 进行表示。参数变换 <span
+class="math inline">\(\eqref{eq:para}\)</span>
+是非线性变换，然而这里可以利用积分项 <span
+class="math inline">\(n_{j}n_{l}\hat{K}_{ik}^{-1}(\boldsymbol{\mathsf{n}})\)</span>
+是关于向量 <span class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+的 <span class="math inline">\(0\)</span> 阶齐次函数的性质：</p>
+<p><span class="math display">\[
+n_{j}n_{l}\hat{K}_{ik}^{-1}(\boldsymbol{\mathsf{n}})
+= \hat{G}_{ijkl}(\boldsymbol{\mathsf{n}})
+= \hat{G}_{ijkl}(\boldsymbol{\mathsf{n}}/l)
+= \hat{G}_{ijkl}(\mathbf{A}^{-1}\boldsymbol{\mathsf{m}}),
+\]</span></p>
+<p>就得到在区间 <span class="math inline">\(m_{3} \times \theta = [-1,
+1] \times [0, 2\pi]\)</span> 内的积分：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:g}
+  \boxed{
+    g_{ijkl} = -\frac{1}{4\pi}
+    \int_{-1}^{1}\int_{0}^{2\pi}
+    \hat{G}_{ijkl}\Big(\frac{m_{1}}{a_{1}}, \frac{m_{2}}{a_{2}},
+\frac{m_{3}}{a_{3}}\Big) \,\mathrm{d}m_{3}\,\mathrm{d}\theta,
+  }
+\end{equation}
+\]</span></p>
+<p>其中，向量 <span
+class="math inline">\(\boldsymbol{\mathsf{m}}\)</span> 的 <span
+class="math inline">\(1, 2\)</span> 方向分量等于</p>
+<p><span class="math display">\[
+m_{1} = \sqrt{1 - m_{3}^{2}}\cos\theta, \quad
+m_{2} = \sqrt{1 - m_{3}^{2}}\sin\theta.
+\]</span></p>
+<p>式 <span class="math inline">\(\eqref{eq:g}\)</span> 可进一步使用
+Gauss 积分公式数值求解。为达到 <span class="math inline">\(6\)</span>
+位有效数字的精度，不同椭球长轴比 <span
+class="math inline">\(a_{1}/a_{2}\)</span> 所需要的 Gauss
+积分点数（<span class="math inline">\(m_{3}\)</span> 方向点数 <span
+class="math inline">\(M\)</span> 与 <span
+class="math inline">\(\theta\)</span> 方向点数 <span
+class="math inline">\(N\)</span>）如下表所示：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><span
+class="math inline">\(a_{1}/a_{2}\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(1\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(2\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(5\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(10\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(20\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(50\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(M\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span
+class="math inline">\(N\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(100\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(100\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(160\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(300\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(600\)</span></td>
+<td style="text-align: center;"><span
+class="math inline">\(1000\)</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="post-series-card" style="margin: 2em 0 1em; padding: 1em 1.25em; border-radius: 6px; border: 1px solid rgba(128, 128, 128, 0.22); border-left: 4px solid #49b1f5; background: rgba(128, 128, 128, 0.05);">
+  <div class="post-series-header" style="font-weight: 600; font-size: 1.02em; margin-bottom: 0.6em;">
+    系列目录：细观力学：Eshelby 张量的计算方法 <span style="font-weight: 400; font-size: 0.9em; opacity: 0.75;">（第 3 / 3 篇）</span>
+  </div>
+  <ol class="post-series-list" style="margin: 0; padding-left: 1.4em; line-height: 1.8;">
+      <li class="post-series-item"><a href="/mech/mmech/Eshelby-张量的计算方法/Eshelby-张量的表示方法/">Eshelby 张量的表示方法</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/Eshelby-张量的计算方法/Eshelby-张量的解析公式/">Eshelby 张量的解析公式</a></li>
+      <li class="post-series-item is-current"><strong>Eshelby 张量的数值计算</strong><span class="post-series-badge">当前</span></li>
+  </ol>
+  <style>
+    .post-series-item.is-current { color: #49b1f5; }
+    .post-series-badge { margin-left: 0.5em; padding: 0.1em 0.45em; font-size: 0.78em; border-radius: 3px; background: rgba(73, 177, 245, 0.15); color: #49b1f5; }
+  </style>
+</div>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/Green-%E5%87%BD%E6%95%B0/" rel="tag"># Green 函数</a>
+              <a href="/tags/Fourier-%E5%8F%98%E6%8D%A2/" rel="tag"># Fourier 变换</a>
+              <a href="/tags/Eshelby-%E5%BC%A0%E9%87%8F/" rel="tag"># Eshelby 张量</a>
+              <a href="/tags/Gauss-%E6%95%B0%E5%80%BC%E7%A7%AF%E5%88%86/" rel="tag"># Gauss 数值积分</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A7%A3%E6%9E%90%E5%85%AC%E5%BC%8F/" rel="prev" title="Eshelby 张量的解析公式">
+                  <i class="fa fa-angle-left"></i> Eshelby 张量的解析公式
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/" rel="next" title="各向同性">
+                  各向同性 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

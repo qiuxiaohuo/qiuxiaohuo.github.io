@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文从宏细观多尺度边值问题的设置出发，通过双尺度渐进展开系统推导非均质材料弹性问题的渐进控制方程、微尺度单胞问题及宏观等效本构关系。 多尺度边值问题 本文考虑的多尺度问题具有宏观和细观两个尺度。在宏观尺度下，考虑三维空间中的复合材料区域 \(\Omega\)，其边界为 \(\partial \Omega\)。区域 \(\Omega\) 的点记作 \(\boldsymbol{\mathsf{x}}\">
+<meta property="og:type" content="article">
+<meta property="og:title" content="双尺度渐进展开">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文从宏细观多尺度边值问题的设置出发，通过双尺度渐进展开系统推导非均质材料弹性问题的渐进控制方程、微尺度单胞问题及宏观等效本构关系。 多尺度边值问题 本文考虑的多尺度问题具有宏观和细观两个尺度。在宏观尺度下，考虑三维空间中的复合材料区域 \(\Omega\)，其边界为 \(\partial \Omega\)。区域 \(\Omega\) 的点记作 \(\boldsymbol{\mathsf{x}}\">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260731155229438.png">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260801133047917.png">
+<meta property="article:published_time" content="2026-08-06T08:05:27.000Z">
+<meta property="article:modified_time" content="2026-12-11T10:34:38.661Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="双尺度渐进展开">
+<meta property="article:tag" content="尺度分离">
+<meta property="article:tag" content="渐进均质化">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qiuxiaohuo.github.io/assets/image-20260731155229438.png">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/","path":"mech/roh/双尺度渐进展开/","title":"双尺度渐进展开"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>双尺度渐进展开 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%9A%E5%B0%BA%E5%BA%A6%E8%BE%B9%E5%80%BC%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">多尺度边值问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80"><span class="nav-number">2.</span> <span class="nav-text">双尺度渐进展开</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%90%E8%BF%9B%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E9%80%82%E5%AE%9A%E6%80%A7%E6%9D%A1%E4%BB%B6"><span class="nav-number">3.</span> <span class="nav-text">渐进方程组的适定性条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8F%E7%BB%86%E8%A7%82%E5%B0%BA%E5%BA%A6%E5%88%86%E7%A6%BB"><span class="nav-number">4.</span> <span class="nav-text">宏细观尺度分离</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/roh/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="双尺度渐进展开 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          双尺度渐进展开
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-06 16:05:27" itemprop="dateCreated datePublished" datetime="2026-08-06T16:05:27+08:00">2026-08-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 18:34:38" itemprop="dateModified" datetime="2026-12-11T18:34:38+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" itemprop="url" rel="index"><span itemprop="name">降阶多尺度</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文从宏细观多尺度边值问题的设置出发，通过双尺度渐进展开系统推导非均质材料弹性问题的渐进控制方程、微尺度单胞问题及宏观等效本构关系。</p>
+<h2 id="多尺度边值问题">多尺度边值问题</h2>
+<p>本文考虑的多尺度问题具有<strong>宏观和细观两个尺度</strong>。在宏观尺度下，考虑三维空间中的复合材料区域
+<span class="math inline">\(\Omega\)</span>，其边界为 <span
+class="math inline">\(\partial \Omega\)</span>。区域 <span
+class="math inline">\(\Omega\)</span> 的点记作 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>，表示宏观尺度的坐标。复合材料在宏观尺度下的特征尺寸记作
+<span
+class="math inline">\(\ell_{\mathtt{c}}\)</span>，同时具有周期性的微结构，记作单胞区域
+<span class="math inline">\(\Theta\)</span>，其特征尺寸记作 <span
+class="math inline">\(\ell_{\mathtt{f}}\)</span>。定义无量纲小量 <span
+class="math inline">\(\zeta\triangleq
+\ell_{\mathtt{f}}/\ell_{\mathtt{c}}\)</span>，那么细观尺度坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span> 与宏观尺度坐标
+<span class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+通过如下坐标缩放变换得到：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:coarse_fine_scale_trans}
+\boldsymbol{\mathsf{y}} = \boldsymbol{\mathsf{x}}/\zeta.
+\end{equation}
+\]</span></p>
+<p>宏细观坐标变换和复合材料与单胞区域的关系如图所示：</p>
+<figure>
+<img data-src="/assets/image-20260731155229438.png"
+alt="具有周期性微结构的复合材料宏观与细观尺度示意图" />
+<figcaption
+aria-hidden="true">具有周期性微结构的复合材料宏观与细观尺度示意图</figcaption>
+</figure>
+<p>单胞 <span class="math inline">\(\Theta\)</span> 由 <span
+class="math inline">\(N_{\mathtt{phs}}\)</span>
+相不同的材料组成，每一相材料占据单胞内的空间为 <span
+class="math inline">\(\Theta^{(\alpha)}\)</span>，其中 <span
+class="math inline">\(\alpha=1,2,\ldots,N_{\mathtt{phs}}\)</span>
+为材料相指标，材料组分之间互不相交，共同组成单胞区域，也即</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\Theta^{(\alpha)} \,{\Large \cap}\, \Theta^{(\beta)} =
+{\large\varnothing},\, \alpha\neq \beta;\quad
+\bigcup_{\alpha=1}^{N_{\mathtt{phs}}} \Theta^{(\alpha)} = \Theta.
+\end{equation}
+\]</span></p>
+<p>记每一相材料的弹性刚度张量为 <span
+class="math inline">\(\mathbb{L}^{(\alpha)}\)</span>，那么单胞区域的弹性刚度张量的分布函数
+<span class="math inline">\(\mathbb{L}\)</span> 可通过组分的特征函数
+<span class="math inline">\(\chi^{(\alpha)}\)</span> 表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_stiffness}
+\mathbb{L}(\boldsymbol{\mathsf{y}}) \triangleq
+\sum_{\alpha=1}^{N_{\mathtt{phs}}}
+\chi^{(\alpha)}(\boldsymbol{\mathsf{y}}) \mathbb{L}^{(\alpha)}, \quad
+\chi^{(\alpha)}(\boldsymbol{\mathsf{y}}) \triangleq \begin{cases}
+1, &amp; \boldsymbol{\mathsf{y}}\in \Theta^{(\alpha)}, \\
+0, &amp; \boldsymbol{\mathsf{y}}\notin \Theta^{(\alpha)},
+\end{cases}\quad
+\chi(\boldsymbol{\mathsf{y}}) \triangleq
+\sum_{\alpha=1}^{N_{\mathtt{phs}}}\chi^{(\alpha)}(\boldsymbol{\mathsf{y}}).
+\end{equation}
+\]</span></p>
+<p>定义体积平均运算</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_volume_avg}
+\langle \bullet \rangle \triangleq \frac{1}{|\Theta|} \int_{\Theta}
+(\bullet)\,\mathrm{d}\boldsymbol{\mathsf{y}}, \quad
+\langle \bullet \rangle^{(\alpha)} \triangleq
+\frac{1}{|\Theta^{(\alpha)}|} \int_{\Theta^{(\alpha)}}
+(\bullet)\,\mathrm{d}\boldsymbol{\mathsf{y}},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(|\Theta|\)</span> 和 <span
+class="math inline">\(|\Theta^{(\alpha)}|\)</span> 分别表示区域 <span
+class="math inline">\(\Theta\)</span> 和 <span
+class="math inline">\(\Theta^{(\alpha)}\)</span>
+的体积。由上述定义可以得到，对任意物理量 <span
+class="math inline">\(f\)</span>，均有</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\langle f \rangle
+= \frac{1}{|\Theta|} \int_{\Theta} f \,\mathrm{d}\boldsymbol{\mathsf{y}}
+= \sum_{\alpha=1}^{N_{\mathtt{phs}}}\Big(  
+\frac{|\Theta^{(\alpha)}|}{|\Theta|} \frac{1}{|\Theta^{(\alpha)}|}
+\int_{\Theta^{(\alpha)}} f \,\mathrm{d}\boldsymbol{\mathsf{y}} \Big)
+= \sum_{\alpha=1}^{N_{\mathtt{phs}}} c^{(\alpha)} \langle f
+\rangle^{(\alpha)},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(c^{(\alpha)} \triangleq
+|\Theta^{(\alpha)}|/|\Theta|\)</span> 为材料相 <span
+class="math inline">\(\alpha\)</span> 的体积分数。</p>
+<p>通过式 <span
+class="math inline">\(\eqref{eq:coarse_fine_scale_trans}\)</span>
+给出的坐标变换，弹性刚度张量在宏观坐标下的分布函数为 <span
+class="math inline">\(\mathbb{L}^{\zeta}(\boldsymbol{\mathsf{x}})\triangleq\mathbb{L}(\boldsymbol{\mathsf{x}}/\zeta)\)</span>，这是一个快速振荡的周期函数。材料
+<span class="math inline">\(\mathbb{L}^{\zeta}\)</span>
+的非均质一般将导致定解在复合材料区域 <span
+class="math inline">\(\Omega\)</span> 的物理场也含有快速振荡项，使用上标
+<span class="math inline">\(\square^{\zeta}\)</span> 标记，例如位移场
+<span class="math inline">\(\boldsymbol{\mathsf{u}}^{\zeta}\)</span>
+和应力场 <span
+class="math inline">\(\boldsymbol{\sigma}^{\zeta}\)</span>。关于应力场的平衡方程和边界条件为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:govern}
+\begin{alignedat}{2}
+\nabla \cdot \boldsymbol{\sigma}^{\zeta} + \boldsymbol{\mathsf{f}}
+&amp;= \boldsymbol{\mathsf{0}}, \quad
+&amp;&amp;\boldsymbol{\mathsf{x}} \in \Omega, \\
+\boldsymbol{\mathsf{u}}^{\zeta}
+&amp;= \bar{\boldsymbol{\mathsf{u}}}, \quad
+&amp;&amp;\boldsymbol{\mathsf{x}} \in
+\partial_{\boldsymbol{\mathsf{u}}}\Omega, \\
+\boldsymbol{\sigma}^{\zeta}\cdot \boldsymbol{\mathsf{n}}
+&amp;= \bar{\boldsymbol{\mathsf{t}}}, \quad
+&amp;&amp;\boldsymbol{\mathsf{x}} \in
+\partial_{\boldsymbol{\sigma}}\Omega,
+\end{alignedat}
+\end{equation}
+\]</span></p>
+<p>式中，算子 <span class="math inline">\(\nabla\)</span> 表示关于坐标
+<span class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>
+的偏导数；<span
+class="math inline">\(\bar{\boldsymbol{\mathsf{u}}}\)</span> 和 <span
+class="math inline">\(\bar{\boldsymbol{\mathsf{t}}}\)</span>
+分别是施加在本质边界 <span
+class="math inline">\(\partial_{\boldsymbol{\mathsf{u}}}\Omega\)</span>
+和自然边界 <span
+class="math inline">\(\partial_{\boldsymbol{\sigma}}\Omega\)</span>
+的位移与力，边界满足 <span
+class="math inline">\(\partial\Omega=\partial_{\boldsymbol{\mathsf{u}}}\Omega
+\cup \partial_{\boldsymbol{\sigma}}\Omega\)</span>，<span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+是边界的外法向；向量场 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+是体力项。需要注意的是，方程中指定的体力项 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span> 和边界条件 <span
+class="math inline">\(\bar{\boldsymbol{\mathsf{u}}}\)</span> 与 <span
+class="math inline">\(\bar{\boldsymbol{\mathsf{t}}}\)</span>
+都<strong>不包含快速振荡项</strong>，因此未使用上标 <span
+class="math inline">\(\square^{\zeta}\)</span>
+标记。在小变形假设下，应变场 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\zeta}\)</span> 和位移场
+<span class="math inline">\(\boldsymbol{\mathsf{u}}^{\zeta}\)</span>
+通过如下几何方程关联：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:geom}
+\boldsymbol{\varepsilon}^{\zeta}
+= \frac{1}{2} \big( \nabla \boldsymbol{\mathsf{u}}^{\zeta}
++ \boldsymbol{\mathsf{u}}^{\zeta} \nabla \big) \triangleq
+\nabla^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{\zeta},
+\end{equation}
+\]</span></p>
+<p>式中定义的算子 <span
+class="math inline">\(\nabla^{\mathtt{s}}\)</span>
+是指标具有对称性的偏导运算。应力和应变之间的本构关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cstt_eigenstrain}
+\boldsymbol{\sigma}^{\zeta} = \mathbb{L}^{\zeta } : \big(
+\boldsymbol{\varepsilon}^{\zeta}
+- \boldsymbol{\mu}^{\zeta} \big),
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{L}^{\zeta}\)</span>
+是非均质的四阶弹性刚度张量，<span
+class="math inline">\(\boldsymbol{\mu}^{\zeta}\)</span>
+是二阶本征应变张量，表示由热膨胀、相变、塑性流动或损伤引起的非弹性变形。至此，平衡方程
+<span class="math inline">\(\eqref{eq:govern}\)</span>、几何方程 <span
+class="math inline">\(\eqref{eq:geom}\)</span>、本构方程 <span
+class="math inline">\(\eqref{eq:cstt_eigenstrain}\)</span>
+共同组成完整的边值问题（材料非线性一般还要求补充关于 <span
+class="math inline">\(\boldsymbol{\mu}^{\zeta}\)</span>
+的演化方程，这里暂时略去）。下面通过双尺度渐进展开方法处理边值问题 <span
+class="math inline">\(\eqref{eq:govern}\)</span>—<span
+class="math inline">\(\eqref{eq:cstt_eigenstrain}\)</span>
+中出现的小量与非弹性变形。</p>
+<h2 id="双尺度渐进展开">双尺度渐进展开</h2>
+<p>设位移场 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\zeta}\)</span>
+和本征应变场 <span
+class="math inline">\(\boldsymbol{\mu}^{\zeta}\)</span>
+可展开成如下形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:asymptotic_expansion}
+\begin{aligned}
+\boldsymbol{\mathsf{u}}^{\zeta}(\boldsymbol{\mathsf{x}})
+&amp;= \boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \zeta \boldsymbol{\mathsf{u}}^{(1)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \zeta^{2} \boldsymbol{\mathsf{u}}^{(2)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \cdots, \\
+\boldsymbol{\mu}^{\zeta}(\boldsymbol{\mathsf{x}})
+&amp;= \boldsymbol{\mu}^{(0)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \zeta \boldsymbol{\mu}^{(1)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \zeta^{2} \boldsymbol{\mu}^{(2)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)
++ \cdots,
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(k)}\)</span> 和 <span
+class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span> 是定义在 <span
+class="math inline">\(\Omega\times\Theta\)</span> 的双尺度函数，<span
+class="math inline">\(k=0,1,\ldots\)</span>
+是渐进展开式的阶数。对双尺度函数 <span
+class="math inline">\(f\)</span>，当固定宏观尺度的坐标 <span
+class="math inline">\(\boldsymbol{\mathsf{x}}_{\mathtt{fix}}\)</span>
+时，<span class="math inline">\(\tilde{f}: \boldsymbol{\mathsf{y}}
+\mapsto
+f(\boldsymbol{\mathsf{x}}_{\mathtt{fix}},\,  \boldsymbol{\mathsf{y}})\)</span>
+是以单胞 <span class="math inline">\(\Theta\)</span>
+为周期的函数，与定义式 <span
+class="math inline">\(\eqref{eq:fine_scale_stiffness}\)</span>
+给出的弹性刚度张量 <span class="math inline">\(\mathbb{L}\)</span>
+类似。将坐标变换式 <span
+class="math inline">\(\eqref{eq:coarse_fine_scale_trans}\)</span>
+代入到双尺度函数中，也即 <span
+class="math inline">\(f^{\zeta}(\boldsymbol{\mathsf{x}})\triangleq
+f(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{x}}/\zeta)\)</span>，再应用链式法则，函数 <span
+class="math inline">\(f^{\zeta}\)</span> 的偏导数等于</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\frac{\partial f^{\zeta}}{\partial x_{i}}
+= \frac{\partial f}{\partial x_{i}} + \frac{1}{\zeta} \frac{\partial
+f}{\partial y_{i}}.
+\end{equation}
+\]</span></p>
+<p>记关于双尺度函数宏观和细观坐标的偏导数算子分别为 <span
+class="math inline">\(\nabla_{\mathtt{x}}\)</span> 和 <span
+class="math inline">\(\nabla_{\mathtt{y}}\)</span>，那么上式可写成如下算子的形式，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:two_scale_diff}
+\nabla f^{\zeta}
+= \nabla_{\mathtt{x}} f + \zeta^{-1} \nabla_{\mathtt{y}} f.
+\end{equation}
+\]</span></p>
+<p>将位移和本征应变的渐进展开式代入到几何方程 <span
+class="math inline">\(\eqref{eq:geom}\)</span> 和本构关系 <span
+class="math inline">\(\eqref{eq:cstt_eigenstrain}\)</span>
+中，得到应变和应力场的表达式为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:asymp_strain_stress}
+\begin{aligned}
+\boldsymbol{\varepsilon}^{\zeta}(\boldsymbol{\mathsf{x}})
+&amp;= \zeta^{-1} \underbrace{\nabla_{\mathtt{y}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(0)}}_{\triangleq
+\boldsymbol{\varepsilon}^{(-1)}}
++ \zeta^{0}\underbrace{\big( \nabla_{\mathtt{x}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(0)} + \nabla_{\mathtt{y}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(1)}
+\big)}_{\triangleq\boldsymbol{\varepsilon}^{(0)}}
++ \zeta\underbrace{\big( \nabla_{\mathtt{x}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(1)} + \nabla_{\mathtt{y}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(2)}
+\big)}_{\triangleq\boldsymbol{\varepsilon}^{(1)}}
++ \cdots,\\
+\boldsymbol{\sigma}^{\zeta}(\boldsymbol{\mathsf{x}})
+&amp;= \zeta^{-1} \underbrace{\mathbb{L} :
+\nabla_{\mathtt{y}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(0)}}_{\triangleq\boldsymbol{\sigma}^{(-1)}}
++ \zeta^{0}\underbrace{\mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(0)} +
+\nabla_{\mathtt{y}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(1)} -
+\boldsymbol{\mu}^{(0)} \big)}_{\triangleq\boldsymbol{\sigma}^{(0)}} \\
+&amp;+ \zeta \underbrace{\mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(1)} +
+\nabla_{\mathtt{y}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(2)} -
+\boldsymbol{\mu}^{(1)} \big)}_{\triangleq\boldsymbol{\sigma}^{(1)}} +
+\cdots,
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>继续把渐进展开式 <span
+class="math inline">\(\eqref{eq:asymptotic_expansion}\)</span>
+代入到平衡方程 <span class="math inline">\(\eqref{eq:govern}\)</span>
+当中，然后匹配关于 <span class="math inline">\(\zeta\)</span>
+不同阶次的方程项，由此给出一系列定解在单胞区域 <span
+class="math inline">\(\Theta\)</span>
+内的平衡方程。这一过程繁琐且容易出错，因此本文定义如下微分算子，将渐进展开的过程抽象化：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_op}
+\begin{aligned}
+\mathcal{A}^{\zeta} (\bullet) &amp;\triangleq - \nabla\cdot\big[
+\mathbb{L}^{\zeta} : \nabla(\bullet) \big]
+= - \nabla\cdot\big[ \mathbb{L}^{\zeta} : \nabla^{\mathtt{s}}(\bullet)
+\big], \\
+\mathcal{B}^{\zeta} (\bullet) &amp;\triangleq - \nabla\cdot\big[
+\mathbb{L}^{\zeta} : (\bullet) \big],
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，关于算子 <span
+class="math inline">\(\mathcal{A}^{\zeta}\)</span>
+定义式中第二个等号应用到四阶弹性刚度张量的次对称性，也即 <span
+class="math inline">\(L_{ijkl}^{\zeta}=L_{ijlk}^{\zeta}=L_{jikl}^{\zeta}\)</span>。将式
+<span class="math inline">\(\eqref{eq:cstt_eigenstrain}\)</span>
+代入到平衡方程 <span class="math inline">\(\eqref{eq:govern}\)</span>
+中，并应用式 <span class="math inline">\(\eqref{eq:def_op}\)</span>
+定义的算子，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:govern_op}
+\mathcal{A}^{\zeta}\boldsymbol{\mathsf{u}}^{\zeta} =
+\mathcal{B}^{\zeta}\boldsymbol{\mu}^{\zeta} + \boldsymbol{\mathsf{f}},
+\end{equation}
+\]</span></p>
+<p>当上述算子作用在双尺度函数上时，将微分法则 <span
+class="math inline">\(\eqref{eq:two_scale_diff}\)</span>
+代入上式中，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:op_two_scale}
+\mathcal{A}^{\zeta}
+= \zeta^{-2} \mathcal{A}_{\mathtt{yy}}
++ \zeta^{-1} \big( \mathcal{A}_{\mathtt{xy}} + \mathcal{A}_{\mathtt{yx}}
+\big)
++ \mathcal{A}_{\mathtt{xx}}, \quad
+\mathcal{B}^{\zeta}
+= \zeta^{-1} \mathcal{B}_{\mathtt{y}}
++ \mathcal{B}_{\mathtt{x}},
+\end{equation}
+\]</span></p>
+<p>式中，</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\begin{cases}
+\mathcal{A}_{\mathtt{yy}} (\bullet)
+\triangleq - \nabla_{\mathtt{y}} \cdot
+\big[ \mathbb{L} : \nabla_{\mathtt{y}} (\bullet) \big], \\
+\mathcal{A}_{\mathtt{xy}} (\bullet)
+\triangleq - \nabla_{\mathtt{x}} \cdot
+\big[ \mathbb{L} : \nabla_{\mathtt{y}} (\bullet) \big], \\
+\mathcal{A}_{\mathtt{yx}} (\bullet)
+\triangleq - \nabla_{\mathtt{y}} \cdot
+\big[ \mathbb{L} : \nabla_{\mathtt{x}} (\bullet) \big], \\
+\mathcal{A}_{\mathtt{xx}} (\bullet)
+\triangleq - \nabla_{\mathtt{x}} \cdot
+\big[ \mathbb{L} : \nabla_{\mathtt{x}} (\bullet) \big],
+\end{cases} \quad\quad
+\begin{cases}
+\mathcal{B}_{\mathtt{y}} (\bullet)  
+\triangleq - \nabla_{\mathtt{y}} \cdot \big[ \mathbb{L} : (\bullet)
+\big], \\
+\mathcal{B}_{\mathtt{x}} (\bullet)  
+\triangleq - \nabla_{\mathtt{x}} \cdot \big[ \mathbb{L} : (\bullet)
+\big].
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>记 <span
+class="math inline">\(\mathcal{A}_{\mathtt{xy}}^{\mathtt{s}}\triangleq
+\mathcal{A}_{\mathtt{xy}} +
+\mathcal{A}_{\mathtt{yx}}\)</span>，将渐进展开式 <span
+class="math inline">\(\eqref{eq:asymptotic_expansion}\)</span>
+代入到算子形式的控制方程 <span
+class="math inline">\(\eqref{eq:govern_op}\)</span> 中，应用式 <span
+class="math inline">\(\eqref{eq:op_two_scale}\)</span>，得到</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\begin{aligned}
+\big[ \zeta^{-2} \mathcal{A}_{\mathtt{yy}}
++ \zeta^{-1} \mathcal{A}_{\mathtt{xy}}^{\mathtt{s}}
++ \mathcal{A}_{\mathtt{xx}} \big]
+&amp;\big( \boldsymbol{\mathsf{u}}^{(0)} +
+\zeta\boldsymbol{\mathsf{u}}^{(1)} +
+\zeta^{2}\boldsymbol{\mathsf{u}}^{(2)} + \cdots \big) \\
+= \big[ \zeta^{-1} \mathcal{B}_{\mathtt{y}}
++ \mathcal{B}_{\mathtt{x}} \big]
+&amp;\big( \boldsymbol{\mu}^{(0)} + \zeta\boldsymbol{\mu}^{(1)} +
+\zeta^{2}\boldsymbol{\mu}^{(2)} + \cdots \big)  +
+\boldsymbol{\mathsf{f}},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>展开后，整理成类似于乘法表的形式为：</p>
+<figure>
+<img data-src="/assets/image-20260801133047917.png"
+alt="双尺度微分算子展开项阶次乘法表" />
+<figcaption
+aria-hidden="true">双尺度微分算子展开项阶次乘法表</figcaption>
+</figure>
+<p>可以看到，在上式给出的矩阵中，从右上到左下对角线方程项的阶次是一样的。按照关于
+<span class="math inline">\(\zeta\)</span> 的阶次 <span
+class="math inline">\(q\)</span> 整理方程，得到每一阶方程如下：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:asymptotic_eqs}
+\begin{aligned}
+\mathcal{O}(\zeta^{q}):\quad\mathcal{A}_{\mathtt{yy}}\boldsymbol{\mathsf{u}}^{(q+2)}
+&amp;= \boldsymbol{\mathsf{f}}^{(q+1)},\\
+\boldsymbol{\mathsf{f}}^{(q+1)}
+&amp;\triangleq -
+\mathcal{A}_{\mathtt{xy}}^{\mathtt{s}}\boldsymbol{\mathsf{u}}^{(q+1)}
+- \mathcal{A}_{\mathtt{xx}}\boldsymbol{\mathsf{u}}^{(q)} \\
+&amp;+ \mathcal{B}_{\mathtt{y}}\boldsymbol{\mu}^{(q+1)}
++ \mathcal{B}_{\mathtt{x}}\boldsymbol{\mu}^{(q)}
++ \delta_{0q} \boldsymbol{\mathsf{f}},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，整数 <span class="math inline">\(q\geq -2\)</span>，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(k)}\)</span> 和 <span
+class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span> 在 <span
+class="math inline">\(k&lt;0\)</span> 时置为零。<span
+class="math inline">\(\delta_{0q}\)</span> 只在 <span
+class="math inline">\(q=0\)</span> 时等于 1，其它情况等于 0。</p>
+<h2 id="渐进方程组的适定性条件">渐进方程组的适定性条件</h2>
+<p>式 <span class="math inline">\(\eqref{eq:asymptotic_eqs}\)</span>
+中待求解的未知量是满足周期性边界条件的位移场 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(q+2)}\)</span>，由低阶的信息组成方程的右端项
+<span
+class="math inline">\(\boldsymbol{\mathsf{f}}^{(q+1)}\)</span>（此处假设本征应变场是已知项），其中就包含低阶位移场
+<span class="math inline">\(\boldsymbol{\mathsf{u}}^{(q)}\)</span> 和
+<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(q+1)}\)</span>，因此应按照阶次由低到高的顺序依次求解。在实际求解这一组方程之前，本文将引入方程解存在且唯一的条件。这不仅是为了理论推导的严谨，更是之后求解渐进方程组
+<span class="math inline">\(\eqref{eq:asymptotic_eqs}\)</span>
+的重要工具。</p>
+<p>为刻画方程解存在且唯一条件，需要引入恰当的函数空间。定义 <span
+class="math inline">\(L^{2}(\Theta)\)</span>
+为单胞域内平方可积函数组成的空间，<span
+class="math inline">\(H^{1}(\Theta)\)</span>
+为一阶弱导数平方可积函数组成的空间。之后默认给出的函数空间定义在单胞区域
+<span class="math inline">\(\Theta\)</span>
+内，因此在函数空间记号中略去定义域。<span
+class="math inline">\(H^{1}\)</span>
+空间中满足周期性条件的函数组成的子空间为 <span
+class="math inline">\(H_{\mathtt{per}}^{1}\)</span>，也即运动学允许的位移场，定义为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:kinematic_disp_space}
+H_{\mathtt{per}}^{1} \triangleq \big\{ \boldsymbol{\mathsf{u}}\in H^{1}
+\mid
+\langle \boldsymbol{\mathsf{u}} \rangle=\boldsymbol{\mathsf{0}},\,
+\boldsymbol{\mathsf{u}}|_{\partial\Theta^{-}} =
+\boldsymbol{\mathsf{u}}|_{\partial\Theta^{+}}  \big\}
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}|_{\partial\Theta^{-}} =
+\boldsymbol{\mathsf{u}}|_{\partial\Theta^{+}}\)</span> 表示位移场 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}\)</span>
+在相对边界点处取值相同，条件 <span class="math inline">\(\langle
+\boldsymbol{\mathsf{u}} \rangle=\boldsymbol{\mathsf{0}}\)</span>
+排除了刚体平移。记 <span
+class="math inline">\((H_{\mathtt{per}}^{1})&#39;\)</span> 为 <span
+class="math inline">\(H_{\mathtt{per}}^{1}\)</span> 的对偶空间，由定义在
+<span class="math inline">\(H_{\mathtt{per}}^{1}\)</span>
+上的所有连续线性泛函组成。方程 <span
+class="math inline">\(\eqref{eq:asymptotic_eqs}\)</span>
+对应的弱形式可表述为：寻找函数 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(q+2)}\in
+H_{\mathtt{per}}^{1}\)</span>，使得对任意的测试函数 <span
+class="math inline">\(\delta\boldsymbol{\mathsf{v}}\in
+H_{\mathtt{per}}^{1}\)</span>，有如下等式恒成立：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:asymptotic_eq_weak}
+\int_{\Theta} \nabla_{\mathtt{y}} \delta\boldsymbol{\mathsf{v}}
+: \big( \mathbb{L}: \nabla_{\mathtt{y}}\boldsymbol{\mathsf{u}}^{(q+2)}
+\big) \,\mathrm{d}\boldsymbol{\mathsf{y}}
+= \int_{\Theta} \delta\boldsymbol{\mathsf{v}} \cdot
+\boldsymbol{\mathsf{f}}^{(q+1)} \,\mathrm{d}\boldsymbol{\mathsf{y}}.
+\end{equation}
+\]</span></p>
+<p>现在不加证明地给出方程解存在且唯一的条件：设函数 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}^{(q+1)}\in
+(H_{\mathtt{per}}^{1})&#39;\)</span>， 那么弱形式 <span
+class="math inline">\(\eqref{eq:asymptotic_eq_weak}\)</span>
+解存在且唯一的充分必要条件是：对任意定义在单胞域 <span
+class="math inline">\(\Theta\)</span> 的常值函数 <span
+class="math inline">\(\boldsymbol{\mathsf{c}}\)</span>，总有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:theorem_exist_unique}
+\int_{\Theta} \boldsymbol{\mathsf{c}} \cdot
+\boldsymbol{\mathsf{f}}^{(q+1)} \,\mathrm{d} \boldsymbol{\mathsf{y}} =
+0.
+\end{equation}
+\]</span></p>
+<h2 id="宏细观尺度分离">宏细观尺度分离</h2>
+<p>接下来本文将逐阶次分析渐进展开方程组 <span
+class="math inline">\(\eqref{eq:asymptotic_eqs}\)</span>
+的适定性。渐进展开方程组中 <span
+class="math inline">\(\mathcal{O}(\zeta^{-2})\)</span> 阶方程为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:o-2}
+\mathcal{A}_{\mathtt{yy}} \boldsymbol{\mathsf{u}}^{(0)} =
+\boldsymbol{\mathsf{0}},
+\end{equation}
+\]</span></p>
+<p>方程右端项显然满足适定性条件 <span
+class="math inline">\(\eqref{eq:theorem_exist_unique}\)</span>，并且常值函数是该方程的解，因此记方程的零阶位移解
+<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}},\,
+\boldsymbol{\mathsf{y}}) =
+\boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}})\)</span>。<span
+class="math inline">\(\mathcal{O}(\zeta^{-2})\)</span>
+阶方程组的解总结如下：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:o-2_sln}
+\boldsymbol{\mathsf{u}}^{(0)} =
+\boldsymbol{\mathsf{u}}^{(0)}(\boldsymbol{\mathsf{x}}), \quad
+\boldsymbol{\varepsilon}^{(-1)} = \boldsymbol{0}, \quad
+\boldsymbol{\sigma}^{(-1)} = \boldsymbol{0}.
+\end{equation}
+\]</span></p>
+<p>渐进展开方程组中 <span
+class="math inline">\(\mathcal{O}(\zeta^{-1})\)</span> 阶方程为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:o-1}
+\begin{aligned}
+\mathcal{A}_{\mathtt{yy}} \boldsymbol{\mathsf{u}}^{(1)}
+&amp;= -\mathcal{A}_{\mathtt{xy}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(0)}
++ \mathcal{B}_{\mathtt{y}} \boldsymbol{\mu}^{(0)} \\
+&amp;= \nabla_{\mathtt{y}}\cdot \big[ \mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(0)}
+- \boldsymbol{\mu}^{(0)}\big) \big],
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>需要注意的是，式中的散度运算是定义在分布意义下的，因为方程右端项的极化应力场
+<span class="math inline">\(\boldsymbol{\lambda}\triangleq\mathbb{L} :
+\big( \nabla_{\mathtt{x}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(0)} -
+\boldsymbol{\mu}^{(0)}\big)\in L^{2}\)</span>
+在不同材料相的界面处一般不连续，求偏导之后得到集中于材料界面上的 Dirac
+型分布。分布意义下的散度运算满足，对任意的满足周期性条件的无穷次可微测试函数
+<span class="math inline">\(\delta\boldsymbol{\mathsf{v}}^{\infty}\in
+C_{\mathtt{per}}^{\infty}\)</span>，有</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\int_{\Theta} \big( \nabla_{\mathtt{y}}\cdot\boldsymbol{\lambda} \big)
+\cdot \delta\boldsymbol{\mathsf{v}}^{\infty}
+\,\mathrm{d} \boldsymbol{\mathsf{y}}
+= -\int_{\Theta}\boldsymbol{\lambda} :
+\nabla_{\mathtt{y}}\delta\boldsymbol{\mathsf{v}}^{\infty} \,\mathrm{d}
+\boldsymbol{\mathsf{y}}
+\end{equation}
+\]</span></p>
+<p>恒成立。选取测试函数 <span
+class="math inline">\(\delta\boldsymbol{\mathsf{v}}^{\infty}\)</span>
+为常值函数，可看到方程 <span
+class="math inline">\(\eqref{eq:o-1}\)</span> 右端项满足适定性条件 <span
+class="math inline">\(\eqref{eq:theorem_exist_unique}\)</span>。该方程的解可通过线弹性方程的
+Green 函数表示，在 <a href="./均匀场变换分析.md">均匀场变换分析</a>
+中给出。</p>
+<p>渐进展开方程组中 <span
+class="math inline">\(\mathcal{O}(\zeta^{0})\)</span> 阶方程为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:o-0}
+\begin{aligned}
+\mathcal{A}_{\mathtt{yy}} \boldsymbol{\mathsf{u}}^{(2)}
+=&amp; -\mathcal{A}_{\mathtt{xy}}^{\mathtt{s}}
+\boldsymbol{\mathsf{u}}^{(1)}
+-\mathcal{A}_{\mathtt{xx}} \boldsymbol{\mathsf{u}}^{(0)}
++ \mathcal{B}_{\mathtt{y}} \boldsymbol{\mu}^{(1)}
++ \mathcal{B}_{\mathtt{x}} \boldsymbol{\mu}^{(0)}
++ \boldsymbol{\mathsf{f}}\\
+=&amp; \nabla_{\mathtt{y}} \cdot \big[ \mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}} \boldsymbol{\mathsf{u}}^{(1)}
+- \boldsymbol{\mu}^{(1)} \big)\big]\\
+&amp;+ \nabla_{\mathtt{x}} \cdot \big[ \mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(0)} +
+\nabla_{\mathtt{y}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(1)}
+- \boldsymbol{\mu}^{(0)} \big)\big]
++ \boldsymbol{\mathsf{f}}.
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>将上式右端项代入到适定性条件中，交换单胞域内的积分与对宏观坐标的微分运算顺序，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:temp1}
+\nabla_{\mathtt{x}} \cdot \big\langle \mathbb{L} : \big(
+\nabla_{\mathtt{x}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(0)} +
+\nabla_{\mathtt{y}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(1)}
+- \boldsymbol{\mu}^{(0)} \big) \big\rangle
++ \big\langle \boldsymbol{\mathsf{f}} \big\rangle
+= \boldsymbol{\mathsf{0}},
+\end{equation}
+\]</span></p>
+<p>式中的 <span class="math inline">\(\langle \bullet \rangle\)</span>
+是公式 <span class="math inline">\(\eqref{eq:def_volume_avg}\)</span>
+定义的体积平均运算。注意到在陈述控制方程 <span
+class="math inline">\(\eqref{eq:govern}\)</span>
+时已经假设外力项不包含快速振荡项，因此 <span
+class="math inline">\(\langle \boldsymbol{\mathsf{f}}
+\rangle=\boldsymbol{\mathsf{f}}\)</span>。此时定义宏观应力</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_macro_stress}
+\boldsymbol{\sigma}^{\mathtt{c}} \triangleq \big\langle \mathbb{L} :
+\big( \nabla_{\mathtt{x}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(0)} +
+\nabla_{\mathtt{y}}^{\mathtt{s}}  \boldsymbol{\mathsf{u}}^{(1)}
+- \boldsymbol{\mu}^{(0)} \big) \big\rangle,
+\end{equation}
+\]</span></p>
+<p>再代入到方程 <span class="math inline">\(\eqref{eq:temp1}\)</span>
+中，形式上就得到了宏观尺度下的平衡方程：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_equilibrium}
+\nabla_{\mathtt{x}} \cdot \boldsymbol{\sigma}^{\mathtt{c}} +
+\boldsymbol{\mathsf{f}} = \boldsymbol{\mathsf{0}}.
+\end{equation}
+\]</span></p>
+<p>数学上可以严格证明，当单胞特征长度 <span
+class="math inline">\(l\)</span> 与宏观问题特征长度 <span
+class="math inline">\(L\)</span> 的比值 <span
+class="math inline">\(\zeta = l/L \to 0\)</span>
+时，考虑微结构分布的真实解 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\zeta}\)</span>
+与经等效模量均匀化后的方程解 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}_{0}\)</span>
+满足如下误差估计：</p>
+<p><span class="math display">\[
+\| \boldsymbol{\mathsf{u}}^{\zeta} - \boldsymbol{\mathsf{u}}_{0}
+\|_{L^{2}} = \mathcal{O}(\sqrt{\zeta}).
+\]</span></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" rel="tag"># 降阶多尺度</a>
+              <a href="/tags/%E6%B8%90%E8%BF%9B%E5%9D%87%E8%B4%A8%E5%8C%96/" rel="tag"># 渐进均质化</a>
+              <a href="/tags/%E5%8F%8C%E5%B0%BA%E5%BA%A6%E6%B8%90%E8%BF%9B%E5%B1%95%E5%BC%80/" rel="tag"># 双尺度渐进展开</a>
+              <a href="/tags/%E5%B0%BA%E5%BA%A6%E5%88%86%E7%A6%BB/" rel="tag"># 尺度分离</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/roh/Levin-%E5%85%AC%E5%BC%8F%E7%9A%84%E6%8E%A8%E5%AF%BC/" rel="prev" title="Levin 公式的推导">
+                  <i class="fa fa-angle-left"></i> Levin 公式的推导
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/roh/%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/" rel="next" title="均匀场变换分析">
+                  均匀场变换分析 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+<meta property="og:type" content="website">
+<meta property="og:title" content="邱小伙的博客">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/page/3/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="力学">
+<meta property="article:tag" content="应用数学">
+<meta property="article:tag" content="计算固体力学">
+<meta property="article:tag" content="计算均质化">
+<meta property="article:tag" content="读书和观影笔记">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/page/3/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":true,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"page/3/index.html","title":""}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/page/3/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">邱小伙的博客</h1>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%A8%80%E7%96%8F%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%A8%80%E7%96%8F%E6%B3%95/" class="post-title-link" itemprop="url">稀疏法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:59:14" itemprop="dateCreated datePublished" datetime="2026-07-24T15:59:14+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:07:07" itemprop="dateModified" datetime="2026-12-12T11:07:07+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">等效模量的估计方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文先给出稀疏法一般的张量形式；然后在特殊材料对称性和夹杂形状设置下，给出简化公式；最后按照<a href="简介.md">简介</a>给出的分析角度评估该估计方法。</p>
+<h2 id="张量形式">张量形式</h2>
+<p>稀疏法认为，当夹杂相整体的体积分数很小时（<span class="math inline">\(\sum_{\alpha=2}^{N} c^{(\alpha)} \leq
+5\%\)</span>），<strong>远场应变 <span class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span> 近似等于 RVE
+<span class="math inline">\(V\)</span> 内的平均应变 <span class="math inline">\(\langle \boldsymbol{\varepsilon}
+\rangle\)</span></strong>，此时<strong>影响张量等于集中张量</strong>：</p>
+<p><span class="math display">\[
+\mathbb{E}^{(\alpha)} = \mathbb{T}^{(\alpha)}, \quad
+\mathbb{F}^{(\alpha)} = \mathbb{W}^{(\alpha)}.
+\]</span></p>
+<p>而基体相的集中张量可通过影响张量恒等式获得：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%A8%80%E7%96%8F%E6%B3%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%BE%AE%E5%88%86%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%BE%AE%E5%88%86%E6%B3%95/" class="post-title-link" itemprop="url">微分法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:57:51" itemprop="dateCreated datePublished" datetime="2026-07-24T15:57:51+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:10:21" itemprop="dateModified" datetime="2026-12-12T11:10:21+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">等效模量的估计方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文先给出微分法一般的张量形式；然后在特殊材料对称性和夹杂形状设置下，给出简化公式；最后按照<a href="简介.md">简介</a>给出的分析角度评估该估计方法。</p>
+<h2 id="张量形式">张量形式</h2>
+<p>在微分法中，材料的等效弹性刚度张量 <span class="math inline">\(\mathcal{L} = \mathbb{L}^{\mathtt{c}}\)</span>
+随夹杂的体积增加而改变。考虑材料基体相的体积<strong>固定</strong>为
+<span class="math inline">\(v^{(0)}\)</span>，其它夹杂相的体积 <span class="math inline">\(v^{(\alpha)}(t)\)</span> 随时间 <span class="math inline">\(t\)</span> 单调递增，在每一时刻的总体积 <span class="math inline">\(V(t)\)</span> 和体积分数为</p>
+<p><span class="math display">\[
+V(t) = v^{(0)} + \sum_{\alpha=1}^{N} v^{(\alpha)}(t), \quad
+c^{(0)}(t) = 1 - \sum_{\alpha=1}^{N} c^{(\alpha)}(t), \quad
+c^{(\alpha)}(t) = \frac{v^{(\alpha)}(t)}{V(t)}.
+\]</span></p>
+<p>在每一时刻 <span class="math inline">\(t + \Delta
+t\)</span>，使用<strong>稀疏法</strong>估计等效模量 <span class="math inline">\(\mathcal{L}(t + \Delta t)\)</span>：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E5%BE%AE%E5%88%86%E6%B3%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/howto/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%92%8C%E8%BE%93%E5%85%A5%E6%96%87%E4%BB%B6%E5%85%B3%E9%94%AE%E8%AF%8D/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/howto/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%92%8C%E8%BE%93%E5%85%A5%E6%96%87%E4%BB%B6%E5%85%B3%E9%94%AE%E8%AF%8D/" class="post-title-link" itemprop="url">ABAQUS 命令行和输入文件关键词</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:56:00" itemprop="dateCreated datePublished" datetime="2026-07-24T15:56:00+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:01" itemprop="dateModified" datetime="2026-12-12T12:24:01+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E8%AF%8D%E5%85%B8/" itemprop="url" rel="index"><span itemprop="name">技术词典</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文整理了常用的 ABAQUS
+命令行操作与输入文件关键词，方便日常查阅。</p>
+<h2 id="abaqus-命令行">ABAQUS 命令行</h2>
+<p>以下列举常用的 ABAQUS 命令行操作。</p>
+<h3 id="提交作业">提交作业</h3>
+
+<h3 id="编译子程序">编译子程序</h3>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/howto/ABAQUS-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%92%8C%E8%BE%93%E5%85%A5%E6%96%87%E4%BB%B6%E5%85%B3%E9%94%AE%E8%AF%8D/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/Mori--Tanaka-%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/Mori--Tanaka-%E6%B3%95/" class="post-title-link" itemprop="url">Mori--Tanaka 法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:52:23" itemprop="dateCreated datePublished" datetime="2026-07-24T15:52:23+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:12:09" itemprop="dateModified" datetime="2026-12-12T11:12:09+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">等效模量的估计方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文先给出 Mori–Tanaka
+法一般的张量形式；然后在特殊材料对称性和夹杂形状设置下，给出简化公式；最后按照<a href="简介.md">简介</a>给出的分析角度评估该估计方法。</p>
+<h2 id="张量形式">张量形式</h2>
+<p>Mori–Tanaka
+方法认为，远场应变（应力）等于基体相的应变（应力），<strong>基体相的应变集中张量等于单位张量</strong>：</p>
+<p><span class="math display">\[
+\mathbb{T}^{(1)} = \mathbb{I}.
+\]</span></p>
+<p>而等效刚度张量表达式为</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/Mori--Tanaka-%E6%B3%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/" class="post-title-link" itemprop="url">各向同性</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:50:55" itemprop="dateCreated datePublished" datetime="2026-07-24T15:50:55+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:23:15" itemprop="dateModified" datetime="2026-12-12T11:23:15+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/" itemprop="url" rel="index"><span itemprop="name">材料和几何的对称性</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文基于体积与偏量正交投影四阶张量基，推导各向同性材料四阶弹性张量的标准表示与同构运算法则。</p>
+<h2 id="四阶各向同性张量的表示">四阶各向同性张量的表示</h2>
+<p>记如下具有次对称性的四阶单位张量为</p>
+<p><span class="math display">\[
+(\boldsymbol{I} \otimes \boldsymbol{I})_{ijkl} = \delta_{ij}\delta_{kl},
+\quad
+(\mathbb{I})_{ijkl} = \frac{1}{2}(\delta_{ik}\delta_{jl} +
+\delta_{il}\delta_{jk}).
+\]</span></p>
+<p>一般为了区分体积和剪切部分的作用，更常使用如下定义的四阶张量：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/" class="post-title-link" itemprop="url">Eshelby 张量的数值计算</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:13:05" itemprop="dateCreated datePublished" datetime="2026-07-24T15:13:05+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 20:47:02" itemprop="dateModified" datetime="2026-12-11T20:47:02+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">Eshelby 张量的计算方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文应用 Fourier 变换表示的 Green
+函数，给出一般各向异性弹性介质内椭球夹杂 Eshelby
+张量的一般的积分形式，并以各向同性介质为例给出 Green
+函数的解析结果；随后通过球面参数变换，将单位球面积分转化为适用于 Gauss
+数值积分的标准格式。</p>
+<h2 id="椭球夹杂问题">椭球夹杂问题</h2>
+<p>考虑三维空间中的线弹性介质，弹性刚度张量为 <span class="math inline">\(L_{ijkl}\)</span>，其内部包含一个椭球形状的夹杂区域。不失一般性，将椭球夹杂的中心放置在坐标原点，并使椭球的主轴与全局坐标系重合，则夹杂区域
+<span class="math inline">\(\Omega\)</span> 可以表示为</p>
+<p><span class="math display">\[
+\Omega : \frac{x_{1}^{2}}{a_{1}^{2}} + \frac{x_{2}^{2}}{a_{2}^{2}} +
+\frac{x_{3}^{2}}{a_{3}^{2}} \leq 1,
+\]</span></p>
+<p>在夹杂内施加大小为 <span class="math inline">\(\boldsymbol{\mu}\)</span>
+的均匀本征应变，远场处应变 <span class="math inline">\(\boldsymbol{\varepsilon}_{0} \to
+\boldsymbol{0}\)</span>。在整个空间 <span class="math inline">\(V\)</span> 内满足无体力的平衡方程：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E6%95%B0%E5%80%BC%E8%AE%A1%E7%AE%97/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A7%A3%E6%9E%90%E5%85%AC%E5%BC%8F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A7%A3%E6%9E%90%E5%85%AC%E5%BC%8F/" class="post-title-link" itemprop="url">Eshelby 张量的解析公式</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:09:30" itemprop="dateCreated datePublished" datetime="2026-07-24T15:09:30+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:18:48" itemprop="dateModified" datetime="2026-12-12T11:18:48+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">Eshelby 张量的计算方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这里整理了（1）各向同性、（2）横观各向同性和（3）正交各向异性弹性介质内
+Eshelby 张量的<strong>解析公式</strong>。</p>
+<ol type="1">
+<li><p>本文<strong>直接给出 Eshelby
+张量的解析公式，不包含推导过程</strong>。各向同性 Eshelby
+张量的推导过程可见王敏中《高等弹性力学》，各向异性 Eshelby
+张量的推导可见 Mura (1987)。</p></li>
+<li><p>本文<strong>仅考虑弹性介质材料坐标系与椭球主轴重合的情景</strong>。Eshelby
+张量的对称性由（1）弹性介质的<strong>材料对称性</strong>和（2）夹杂的<strong>几何对称性</strong>共同决定，这导致：</p>
+<ol type="1">
+<li>即使在各向同性弹性介质内，Eshelby
+张量也可以因非球形的夹杂形状而具有各向异性；</li>
+<li>当弹性介质的材料坐标系与夹杂椭圆主轴不重合时，此时 Eshelby
+张量具有高度的各向异性，夹杂也可能产生有限旋转。</li>
+</ol></li>
+<li><p>随着弹性介质各向异性的增加，Eshelby
+张量的解析公式将限制在一些特殊形状的夹杂。对具有不同材料对称性的弹性介质，本文整理的夹杂形状有：</p>
+<ol type="1">
+<li><strong>各向同性</strong>：任意形状的椭球体；</li>
+<li><strong>正交各向异性</strong>：椭圆柱体、细长裂纹形和圆盘形；</li>
+<li><strong>横观各向同性</strong>：椭圆柱体、细长裂纹形和圆盘形。</li>
+</ol>
+<p>对具有各向异性且任意形状的椭球夹杂的 Eshelby 张量，可通过<a href="Eshelby-张量的数值计算.md">数值方法</a>求解。</p></li>
+</ol>
+<h2 id="eshelby-张量的性质">Eshelby 张量的性质</h2>
+<p>在无穷大<strong>各向异性</strong>弹性介质中的椭球夹杂内的应变场总是均匀的，可通过四阶张量
+<span class="math inline">\(\mathbb{S}\)</span>
+将夹杂内的应变场与施加在夹杂内的本征应变关联：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{x}}) \equiv \mathbb{S} :
+\boldsymbol{\mu}, \quad \boldsymbol{\mathsf{x}} \in \Omega.
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A7%A3%E6%9E%90%E5%85%AC%E5%BC%8F/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95/" class="post-title-link" itemprop="url">Eshelby 张量的表示方法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 15:07:33" itemprop="dateCreated datePublished" datetime="2026-07-24T15:07:33+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:19:44" itemprop="dateModified" datetime="2026-12-12T11:19:44+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">Eshelby 张量的计算方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文将给出弹性介质内 Green 函数的定义，并用于表示 Eshelby
+张量。需注意，此处只给出<strong>形式上</strong>的 Green
+函数，弹性介质可以是<strong>任意的各向异性</strong>，夹杂也可以是<strong>任意形状</strong>。</p>
+<h2 id="green-函数的定义与性质">Green 函数的定义与性质</h2>
+<p>考虑三维空间 <span class="math inline">\(\mathbb{R}^{3}\)</span>
+内的弹性力学方程：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{\mathsf{f}} =
+\boldsymbol{\mathsf{0}}, \quad
+\boldsymbol{\sigma} = \mathbb{L} : \boldsymbol{\varepsilon}, \quad
+\boldsymbol{\varepsilon} = \frac{1}{2}(\nabla\boldsymbol{\mathsf{u}} +
+\boldsymbol{\mathsf{u}}\nabla),
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{L}\)</span>
+是弹性刚度张量，<span class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+是体力项。上式又可以写成分量形式为</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E6%B3%95/Eshelby-%E5%BC%A0%E9%87%8F%E7%9A%84%E8%A1%A8%E7%A4%BA%E6%96%B9%E6%B3%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E4%B8%80%E8%88%AC%E5%90%84%E5%90%91%E5%BC%82%E6%80%A7/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E4%B8%80%E8%88%AC%E5%90%84%E5%90%91%E5%BC%82%E6%80%A7/" class="post-title-link" itemprop="url">一般各向异性</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 14:54:47" itemprop="dateCreated datePublished" datetime="2026-07-24T14:54:47+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:20:46" itemprop="dateModified" datetime="2026-12-12T11:20:46+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/" itemprop="url" rel="index"><span itemprop="name">材料和几何的对称性</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>一般各向异性又称为三斜对称性。本文介绍其典型几何构型、Voigt
+矩阵表示及应变能密度泛函。</p>
+<h2 id="几何构型">几何构型</h2>
+<p>三斜对称性无任何的对称平面，对应的几何构型有：</p>
+<p><strong>三斜晶系 UC</strong></p>
+<p>其中，<span class="math inline">\(a \neq b \neq c\)</span>，<span class="math inline">\(\alpha \neq \beta \neq \gamma\)</span>。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E4%B8%80%E8%88%AC%E5%90%84%E5%90%91%E5%BC%82%E6%80%A7/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E6%A8%AA%E8%A7%82%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E6%A8%AA%E8%A7%82%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/" class="post-title-link" itemprop="url">横观各向同性</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 14:50:30" itemprop="dateCreated datePublished" datetime="2026-07-24T14:50:30+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:23:06" itemprop="dateModified" datetime="2026-12-12T11:23:06+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/" itemprop="url" rel="index"><span itemprop="name">材料和几何的对称性</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文介绍横观各向同性材料的对称轴与几何特征，并基于张量基构造推导其四阶张量的同构运算与显式表示。</p>
+<h2 id="四阶张量同构运算法则">四阶张量同构运算法则</h2>
+<h3 id="张量基的选取">张量基的选取</h3>
+<p>考虑横观各向同性对称主轴的单位方向矢量为 <span class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>，构造如下二阶对称张量：</p>
+<p><span class="math display">\[
+\boldsymbol{\eta} = \boldsymbol{\mathsf{n}} \otimes
+\boldsymbol{\mathsf{n}}, \quad
+\boldsymbol{\xi} = \boldsymbol{I} - \boldsymbol{\eta},
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E6%A8%AA%E8%A7%82%E5%90%84%E5%90%91%E5%90%8C%E6%80%A7/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E6%8E%A7%E5%88%B6%E6%96%B9%E7%A8%8B%E7%9A%84%E7%B1%BB%E5%9E%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/continuum/%E6%8E%A7%E5%88%B6%E6%96%B9%E7%A8%8B%E7%9A%84%E7%B1%BB%E5%9E%8B/" class="post-title-link" itemprop="url">控制方程的类型</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 14:01:35" itemprop="dateCreated datePublished" datetime="2026-07-24T14:01:35+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这篇文档根据守恒律，并在引入线性本构关系之后，给出（1）热传导和（2）弹性力学问题的控制方程，以及可设置的边界条件（详细推导过程可参考
+Panasenko 2022
+第一章）。对于稳态问题，控制方程与边界条件共同定义了一个完整的边值问题（Boundary
+Value Problem, BVP）。</p>
+<h2 id="热传导问题">热传导问题</h2>
+<p><strong>守恒律</strong> 考虑空间 <span class="math inline">\(\mathbb{R}^{3}\)</span> 中任意体积元 <span class="math inline">\(V\)</span>，其边界为 <span class="math inline">\(\partial V\)</span>，外法向为 <span class="math inline">\(\boldsymbol{\mathsf{n}
+}\)</span>，其内能的变化与温度变化量正相关：</p>
+<p><span class="math display">\[
+\Delta Q = c \rho \Delta T,
+\]</span></p>
+<p>式中，<span class="math inline">\(c\)</span> 是热容，<span class="math inline">\(\rho\)</span> 是密度，<span class="math inline">\(\Delta T\)</span> 是温度变化量，<span class="math inline">\(\Delta Q\)</span>
+是内能变化量。该体积元内能的变化与输入到该体积元中的热源项 <span class="math inline">\(f\)</span> 和输出到体积元外部的热流项 <span class="math inline">\(\boldsymbol{\mathsf{J} }\)</span>
+相关。体积元处的能量守恒方程可以写为 <strong>变化量 = 输入量 -
+输出量</strong>：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/continuum/%E6%8E%A7%E5%88%B6%E6%96%B9%E7%A8%8B%E7%9A%84%E7%B1%BB%E5%9E%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mfe_trans/index/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mfe_trans/index/" class="post-title-link" itemprop="url">动机</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 14:01:35" itemprop="dateCreated datePublished" datetime="2026-07-24T14:01:35+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:24:04" itemprop="dateModified" datetime="2026-12-12T11:24:04+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E5%BC%B9%E6%80%A7%E5%8A%9B%E5%AD%A6%E7%9A%84%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/" itemprop="url" rel="index"><span itemprop="name">弹性力学的数学基础</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>我决定翻译 J. E. Marsden 和 J. R. Hughes 合著的 Mathematical
+Foundations of Elasticity (MFE)
+书中关于运动学描述的一、二、三章。我在过去的几年中断断续续推导过好几次有限变形相关的理论，但从来都是“被动地”理解，机械地遵循形式化的推导，每过一段时间后就全部忘记了。我认为这多次的失败缘于几何语言的欠缺，因此总希望能找一个机会，补充一下这方面的知识。MFE
+恰好在两方面给出我理想中的完美教材：处理的问题背景是力学相关的，以及从最一般的流形刻画弹性体的变形。</p>
+<p>然而，MFE
+着实可读性不强：整本书的写作风格是偏数学的，字里行间充斥着“定义”“引理”“定理”等等，令人头皮发麻。我知道学习数学类似于学习一门外语，明确的语法规则虽然枯燥，但就日后能够流畅地使用这一语言，确实是必要的。所以，我希望能够通过翻译这一方式，一点点把这一部分的知识啃下来。</p>
+<p>以下是我想要确立的翻译的规则：</p>
+<ol type="1">
+<li>不允许机翻。我想要通过翻译来学习，那么应该用中文自行体会英文原意</li>
+<li>重新绘制图片。我认为画图的过程也有助于理解</li>
+</ol>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E5%85%B6%E5%AE%83/%E4%BB%A3%E8%A1%A8%E4%BD%93%E7%A7%AF%E5%85%83%E5%92%8C%E5%8D%95%E8%83%9E%E7%9A%84%E5%8C%BA%E5%88%86%E4%B8%8E%E8%81%94%E7%B3%BB/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/mmech/%E5%85%B6%E5%AE%83/%E4%BB%A3%E8%A1%A8%E4%BD%93%E7%A7%AF%E5%85%83%E5%92%8C%E5%8D%95%E8%83%9E%E7%9A%84%E5%8C%BA%E5%88%86%E4%B8%8E%E8%81%94%E7%B3%BB/" class="post-title-link" itemprop="url">代表体积元和单胞的区分与联系</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 14:00:00" itemprop="dateCreated datePublished" datetime="2026-07-24T14:00:00+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 11:42:19" itemprop="dateModified" datetime="2026-12-12T11:42:19+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E5%85%B6%E5%AE%83/" itemprop="url" rel="index"><span itemprop="name">其它</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>如果某一非均质材料在统计意义上是均匀的，它的等效属性应与统计区域的选取或边界条件的设置无关。然而在试验或计算中，经常选取有限尺寸的<strong>代表体积元</strong>（RVE），并固定选取（1）<strong>线性位移</strong>或（2）<strong>均匀应力</strong>两种类型边界条件中的某一种，通过计算应力或应变场的平均，得到等效模量。而在数学渐进均质化计算框架下，则需要选取可以在空间中密铺的<strong>单胞</strong>（Unit
+Cell,
+UC），并设置为<strong>周期性边界条件</strong>，求解单胞问题得到等效模量。本文旨在指出，无论是
+RVE 还是 UC，都是对统计均匀的非均质材料的近似：RVE
+是用有限体积的平均结果近似表示非均质材料全空间内的平均；UC
+则假设非均质材料的细观结构周期性分布。而固定选取上述的三种边界条件类型，是为了满足
+Hill–Mandel 条件。</p>
+<h2 id="统计均匀性和遍历性假设">统计均匀性和遍历性假设</h2>
+<p>针对于特定细观构型 <span class="math inline">\(\omega\)</span>，定义材料相 <span class="math inline">\(\Theta^{(\alpha)}\)</span> 的指示函数（indicator
+function）为</p>
+<p><span class="math display">\[
+\mathcal{I}^{(\alpha)}(\boldsymbol{\mathsf{x}};\omega) = \begin{cases}
+1, &amp; \boldsymbol{\mathsf{x}} \in \Theta^{(\alpha)}, \\
+0, &amp; \boldsymbol{\mathsf{x}} \notin \Theta^{(\alpha)}.
+\end{cases}
+\]</span></p>
+<p>对于给定的空间点 <span class="math inline">\(\boldsymbol{\mathsf{x}}\)</span>，其属于材料相
+<span class="math inline">\(\Theta^{(\alpha)}\)</span>
+的概率定义为单点概率函数：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/mmech/%E5%85%B6%E5%AE%83/%E4%BB%A3%E8%A1%A8%E4%BD%93%E7%A7%AF%E5%85%83%E5%92%8C%E5%8D%95%E8%83%9E%E7%9A%84%E5%8C%BA%E5%88%86%E4%B8%8E%E8%81%94%E7%B3%BB/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/functional/Lipschitz-%E5%8C%BA%E5%9F%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/functional/Lipschitz-%E5%8C%BA%E5%9F%9F/" class="post-title-link" itemprop="url">Lipschitz 区域</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-06-28 15:30:00" itemprop="dateCreated datePublished" datetime="2026-06-28T15:30:00+08:00">2026-06-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:05:25" itemprop="dateModified" datetime="2026-12-12T12:05:25+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E5%92%8C%E5%8F%98%E5%88%86/" itemprop="url" rel="index"><span itemprop="name">泛函分析和变分</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这篇文档首先给出局部 Lipschitz
+边界的数学解释，并提供尽可能多的几何图像理解该定义。局部 Lipschitz
+边界可以陈述为：对区域 <span class="math inline">\(\Omega\)</span>
+边界处任意一点 <span class="math inline">\(x\)</span>，它的某个邻域和边界 <span class="math inline">\(\partial \Omega\)</span> 的交集，是某一个
+Lipschitz 连续函数的图像（见 Adams (2003), <em>Sobolev Spaces</em>,
+p. 83）。边界满足 Lipschitz 条件的区域 <span class="math inline">\(\Omega\)</span> 又称为 Lipschitz 区域，参考
+Wikipedia，Lipschitz 区域的数学定义如下：</p>
+<p>令 <span class="math inline">\(\Omega\)</span> 是 <span class="math inline">\(\mathbb{R}^{n}\)</span> 中的一个区域，并令 <span class="math inline">\(\partial \Omega\)</span> 表示 <span class="math inline">\(\Omega\)</span> 的边界。那么，如果对每一个边界点
+<span class="math inline">\(p \in \partial
+\Omega\)</span>，都存在一个经过 <span class="math inline">\(p\)</span>
+的 <span class="math inline">\((n - 1)\)</span> 维超平面 <span class="math inline">\(H\)</span>，一个定义在该超平面上的 Lipschitz
+连续函数 <span class="math inline">\(g: H \to
+\mathbb{R}\)</span>，以及实数 <span class="math inline">\(r &gt;
+0\)</span> 和 <span class="math inline">\(h &gt; 0\)</span>，使得</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \Omega \cap C = \{ x + y \boldsymbol{\mathsf{n} } \mid x \in B_{r}(p)
+\cap H,\ -h &lt; y &lt; g(x) \}, \\
+  (\partial \Omega) \cap C = \{ x + y \boldsymbol{\mathsf{n} } \mid x
+\in B_{r}(p) \cap H,\ g(x) = y \},
+\end{gathered}
+\]</span></p>
+<p>则称 <span class="math inline">\(\Omega\)</span> 为一个
+<strong>Lipschitz 区域</strong>。其中，<span class="math inline">\(\boldsymbol{\mathsf{n} }\)</span> 是垂直于 <span class="math inline">\(H\)</span> 的两个单位法向量之一；<span class="math inline">\(B_{r}(p)\)</span> 是以 <span class="math inline">\(p\)</span> 为中心、半径为 <span class="math inline">\(r\)</span> 的开球；<span class="math inline">\(C
+:= \{ x + y \boldsymbol{\mathsf{n} } \mid x \in B_{r}(p) \cap H,\ -h
+&lt; y &lt; h \}\)</span>。下图给出 Lipschitz 区域定义的二维示意图。</p>
+<figure>
+
+<figcaption aria-hidden="true">Lipschitz
+区域局部边界定义的二维示意图</figcaption>
+</figure>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/functional/Lipschitz-%E5%8C%BA%E5%9F%9F/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/howto/GMSH-%E7%94%9F%E6%88%90%E9%9A%8F%E6%9C%BA%E7%90%83%E5%A1%AB%E5%85%85-RVE-%E5%87%A0%E4%BD%95%E5%92%8C%E7%BD%91%E6%A0%BC/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/howto/GMSH-%E7%94%9F%E6%88%90%E9%9A%8F%E6%9C%BA%E7%90%83%E5%A1%AB%E5%85%85-RVE-%E5%87%A0%E4%BD%95%E5%92%8C%E7%BD%91%E6%A0%BC/" class="post-title-link" itemprop="url">GMSH 生成随机球填充 RVE 几何和网格</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-03-10 12:00:00" itemprop="dateCreated datePublished" datetime="2026-03-10T12:00:00+08:00">2026-03-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:26:00" itemprop="dateModified" datetime="2026-12-12T12:26:00+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%99%E4%BD%A0%E5%81%9A%E4%BA%8B/" itemprop="url" rel="index"><span itemprop="name">教你做事</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p><code>genParticlePackPeri.py</code>
+在二维或三维空间的单位区域内生成随机分布颗粒的球心和半径，用于构建均质化问题中随机球填充或随机纤维增强型单胞的细观结构。其特点如下：</p>
+<ol type="1">
+<li>RVE 内的颗粒满足周期性条件；</li>
+<li>颗粒半径可设置的分布方式有：
+<ol type="1">
+<li>多组不同的粒径；</li>
+<li>颗粒半径均匀分布；</li>
+</ol></li>
+<li>有多种可选的颗粒生成算法，可达到较高的填充密度；</li>
+<li>可设置颗粒之间的最小间隙，方便网格划分。</li>
+</ol>
+<h2 id="理论说明">理论说明</h2>
+<h3 id="rve-周期性边界">RVE 周期性边界</h3>
+<p>考虑 RVE 区域为长方形或长方体，边长向量在二维和三维情况下分别等于
+<span class="math inline">\(\boldsymbol{l} = (l_{1}, l_{2})\)</span> 和
+<span class="math inline">\(\boldsymbol{l} = (l_{1}, l_{2},
+l_{3})\)</span>。颗粒 <span class="math inline">\(a\)</span> 和 <span class="math inline">\(b\)</span> 中心的矢径分别为 <span class="math inline">\(\boldsymbol{r}^{a}\)</span> 和 <span class="math inline">\(\boldsymbol{r}^{b}\)</span>。考虑周期性边界的颗粒之间距离定义为</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/howto/GMSH-%E7%94%9F%E6%88%90%E9%9A%8F%E6%9C%BA%E7%90%83%E5%A1%AB%E5%85%85-RVE-%E5%87%A0%E4%BD%95%E5%92%8C%E7%BD%91%E6%A0%BC/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/functional/G%C3%A2teaux-%E5%AF%BC%E6%95%B0%E4%B8%8E-Fr%C3%A9chet-%E5%AF%BC%E6%95%B0%E7%9A%84%E7%AE%80%E4%BB%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/functional/G%C3%A2teaux-%E5%AF%BC%E6%95%B0%E4%B8%8E-Fr%C3%A9chet-%E5%AF%BC%E6%95%B0%E7%9A%84%E7%AE%80%E4%BB%8B/" class="post-title-link" itemprop="url">Gâteaux 导数与 Fréchet 导数的简介</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-11-10 20:00:00" itemprop="dateCreated datePublished" datetime="2025-11-10T20:00:00+08:00">2025-11-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:05:25" itemprop="dateModified" datetime="2026-12-12T12:05:25+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E5%92%8C%E5%8F%98%E5%88%86/" itemprop="url" rel="index"><span itemprop="name">泛函分析和变分</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这篇文章首先给出 Gâteaux 导数与 Fréchet
+导数的定义和符号，然后提供三个简单算例：（1）一维空间中的导数；（2）二维空间的方向导数，并给出
+Fréchet 导数的图像解释；（3）无穷维空间中泛函的变分。</p>
+<h2 id="gâteaux-导数与-fréchet-导数的定义">Gâteaux 导数与 Fréchet
+导数的定义</h2>
+<p>Gâteaux 导数的定义为</p>
+<p><span class="math display">\[
+D_{g} F(y; \eta) \triangleq \lim_{\epsilon \to 0} \frac{F(y + \epsilon
+\eta) - F(y)}{\epsilon}
+= \left. \frac{\mathrm{d} }{\mathrm{d} \epsilon} F(y + \epsilon \eta)
+\right|_{\epsilon = 0}.
+\]</span></p>
+<p>由定义式可看到，如果将给定点处函数 <span class="math inline">\(F\)</span> 的 Gâteaux 导数看作是关于 <span class="math inline">\(\eta\)</span> 的新函数，那么 <span class="math inline">\(D_{g} F\)</span> 与 <span class="math inline">\(F\)</span>
+属于同一个函数空间。当涉及到定义在无穷维函数空间中的泛函时，需要严格界定泛函定义域所属的函数空间，以及测试函数
+<span class="math inline">\(\eta\)</span>
+所在的函数空间。此外，根据定义式，Gâteaux 导数是关于函数 <span class="math inline">\(\eta\)</span>
+的<strong>一阶齐次函数</strong>，也即</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/functional/G%C3%A2teaux-%E5%AF%BC%E6%95%B0%E4%B8%8E-Fr%C3%A9chet-%E5%AF%BC%E6%95%B0%E7%9A%84%E7%AE%80%E4%BB%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+  <nav class="pagination">
+    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/2/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><span class="page-number current">3</span><a class="page-number" href="/page/4/">4</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/4/"><i class="fa fa-angle-right"></i></a>
+  </nav>
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

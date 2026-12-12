@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文主要讨论以下三部分内容：如何用影响张量（influence tensors）或集中张量（concentrated tensors）表示等效模量；如何使用 Eshelby 张量表示椭球夹杂的集中张量；以及如何评估一个估计方法。 使用影响张量表示等效模量 考虑 RVE 区域 \(V\)，在此区域内施加线性位移或均匀应力边界条件，如图所示。   线性位移边界条件与均匀应力边界条件示意图  施加的应变">
+<meta property="og:type" content="article">
+<meta property="og:title" content="简介">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文主要讨论以下三部分内容：如何用影响张量（influence tensors）或集中张量（concentrated tensors）表示等效模量；如何使用 Eshelby 张量表示椭球夹杂的集中张量；以及如何评估一个估计方法。 使用影响张量表示等效模量 考虑 RVE 区域 \(V\)，在此区域内施加线性位移或均匀应力边界条件，如图所示。   线性位移边界条件与均匀应力边界条件示意图  施加的应变">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260222103321898.png">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260222112610987.png">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/image-20260222151239647.png">
+<meta property="article:published_time" content="2026-07-24T11:51:11.000Z">
+<meta property="article:modified_time" content="2026-12-12T02:44:44.937Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Eshelby 张量">
+<meta property="article:tag" content="影响张量">
+<meta property="article:tag" content="等效模量">
+<meta property="article:tag" content="细观力学">
+<meta property="article:tag" content="集中张量">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qiuxiaohuo.github.io/assets/image-20260222103321898.png">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/","path":"mech/mmech/等效模量的估计方法/简介/","title":"简介"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>简介 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E5%BD%B1%E5%93%8D%E5%BC%A0%E9%87%8F%E8%A1%A8%E7%A4%BA%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F"><span class="nav-number">1.</span> <span class="nav-text">使用影响张量表示等效模量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E9%9B%86%E4%B8%AD%E5%BC%A0%E9%87%8F%E8%A1%A8%E7%A4%BA%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">使用集中张量表示等效模量</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-eshelby-%E5%BC%A0%E9%87%8F%E8%A1%A8%E7%A4%BA%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%9B%86%E4%B8%AD%E5%BC%A0%E9%87%8F"><span class="nav-number">2.1.</span> <span class="nav-text">使用 Eshelby
+张量表示椭球夹杂集中张量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%90%83%E6%A0%B8%E5%86%85%E6%9E%81%E5%8C%96%E5%BA%94%E5%8A%9B%E4%B8%8E%E5%BA%94%E5%8F%98%E9%9B%86%E4%B8%AD%E5%9B%A0%E5%AD%90"><span class="nav-number">2.2.</span> <span class="nav-text">球核内极化应力与应变集中因子</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AF%84%E4%BC%B0%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95%E7%9A%84%E8%A7%92%E5%BA%A6"><span class="nav-number">3.</span> <span class="nav-text">评估等效模量估计方法的角度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E8%87%B4%E6%80%A7"><span class="nav-number">4.</span> <span class="nav-text">一致性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BB%E5%AF%B9%E7%A7%B0%E6%80%A7"><span class="nav-number">5.</span> <span class="nav-text">主对称性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E7%95%8C"><span class="nav-number">6.</span> <span class="nav-text">上下界</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/%E7%AE%80%E4%BB%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="简介 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          简介
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-24 19:51:11" itemprop="dateCreated datePublished" datetime="2026-07-24T19:51:11+08:00">2026-07-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 10:44:44" itemprop="dateModified" datetime="2026-12-12T10:44:44+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">细观力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%BC%B0%E8%AE%A1%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">等效模量的估计方法</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文主要讨论以下三部分内容：如何用影响张量（influence
+tensors）或集中张量（concentrated tensors）表示等效模量；如何使用
+Eshelby 张量表示椭球夹杂的集中张量；以及如何评估一个估计方法。</p>
+<h2 id="使用影响张量表示等效模量">使用影响张量表示等效模量</h2>
+<p>考虑 RVE 区域 <span
+class="math inline">\(V\)</span>，在此区域内施加线性位移或均匀应力边界条件，如图所示。</p>
+<figure>
+<img data-src="/assets/image-20260222103321898.png"
+alt="线性位移边界条件与均匀应力边界条件示意图" />
+<figcaption
+aria-hidden="true">线性位移边界条件与均匀应力边界条件示意图</figcaption>
+</figure>
+<p>施加的应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span> 或应力 <span
+class="math inline">\(\boldsymbol{\sigma}_{0}\)</span> 等于 RVE
+内的平均应变或平均应力：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}_{0} = \langle \boldsymbol{\varepsilon} \rangle,
+\quad \text{or} \quad
+\boldsymbol{\sigma}_{0} = \langle \boldsymbol{\sigma} \rangle, \quad
+\text{where }
+\langle \cdot \rangle = \frac{1}{|V|}\int_{V} \cdot
+\,\mathrm{d}\boldsymbol{\mathsf{x}}.
+\]</span></p>
+<p>此时若已知 RVE 的弹性应变影响函数 <span
+class="math inline">\(\mathbb{E}(\boldsymbol{\mathsf{x}})\)</span>
+或弹性应力影响函数 <span
+class="math inline">\(\mathbb{F}(\boldsymbol{\mathsf{x}})\)</span>，那么就可以通过施加的应变或应力得到
+RVE 内部应变或应力场的分布：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{x}}) =
+\mathbb{E}(\boldsymbol{\mathsf{x}}) : \langle \boldsymbol{\varepsilon}
+\rangle, \quad \text{or} \quad
+\boldsymbol{\sigma}(\boldsymbol{\mathsf{x}}) =
+\mathbb{F}(\boldsymbol{\mathsf{x}}) : \langle \boldsymbol{\sigma}
+\rangle.
+\]</span></p>
+<p>在各个材料相 <span class="math inline">\(\alpha\)</span>
+取平均之后得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:infl}
+  \boldsymbol{\varepsilon}^{(\alpha)} = \mathbb{E}^{(\alpha)} : \langle
+\boldsymbol{\varepsilon} \rangle, \quad \text{or} \quad
+  \boldsymbol{\sigma}^{(\alpha)} = \mathbb{F}^{(\alpha)} : \langle
+\boldsymbol{\sigma} \rangle.
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{E}^{(\alpha)}\)</span> 和
+<span class="math inline">\(\mathbb{F}^{(\alpha)}\)</span>
+是<strong>弹性应变和应力影响张量</strong>，是对应影响函数在材料相 <span
+class="math inline">\(\alpha\)</span> 所占空间区域 <span
+class="math inline">\(V^{(\alpha)}\)</span> 的体积平均：</p>
+<p><span class="math display">\[
+\mathbb{E}^{(\alpha)} = \frac{1}{|V^{(\alpha)}|}\int_{V^{(\alpha)}}
+\mathbb{E}(\boldsymbol{\mathsf{x}}) \,\mathrm{d}\boldsymbol{\mathsf{x}},
+\quad
+\mathbb{F}^{(\alpha)} = \frac{1}{|V^{(\alpha)}|}\int_{V^{(\alpha)}}
+\mathbb{F}(\boldsymbol{\mathsf{x}}) \,\mathrm{d}\boldsymbol{\mathsf{x}}.
+\]</span></p>
+<p>进而可以通过宏观应变与应力的关系</p>
+<p><span class="math display">\[
+\langle \boldsymbol{\sigma} \rangle = \mathbb{L}^{\mathtt{c}} : \langle
+\boldsymbol{\varepsilon} \rangle = \langle \mathbb{L} : \mathbb{E}
+\rangle : \langle \boldsymbol{\varepsilon} \rangle, \quad \text{or}
+\quad
+\langle \boldsymbol{\varepsilon} \rangle = \mathbb{M}^{\mathtt{c}} :
+\langle \boldsymbol{\sigma} \rangle = \langle \mathbb{M} : \mathbb{F}
+\rangle : \langle \boldsymbol{\sigma} \rangle,
+\]</span></p>
+<p>确定等效弹性刚度张量 <span
+class="math inline">\(\mathbb{L}^{\mathtt{c}}\)</span> 或柔度张量 <span
+class="math inline">\(\mathbb{M}^{\mathtt{c}}\)</span>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:lm_eff}
+  \mathbb{L}^{\mathtt{c}} = \langle \mathbb{L} : \mathbb{E} \rangle
+  = \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{L}^{(\alpha)} :
+\mathbb{E}^{(\alpha)}, \quad \text{or} \quad
+  \mathbb{M}^{\mathtt{c}} = \langle \mathbb{M} : \mathbb{F} \rangle
+  = \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{M}^{(\alpha)} :
+\mathbb{F}^{(\alpha)}.
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{L}^{(\alpha)}\)</span> 和
+<span class="math inline">\(\mathbb{M}^{(\alpha)}\)</span> 分别是材料相
+<span class="math inline">\(\alpha\)</span> 的弹性刚度和柔度张量，<span
+class="math inline">\(c^{(\alpha)}\)</span> 是材料相 <span
+class="math inline">\(\alpha\)</span> 的体积分数。需要指出的是，式 <span
+class="math inline">\(\eqref{eq:lm_eff}\)</span> <strong>没有固定 RVE
+<span class="math inline">\(V\)</span>
+的组分形状，因此是一般成立的</strong>。若 RVE
+是均质的，那么等效弹性刚度和柔度张量与各组分相同，因此有关于影响张量的恒等式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:sum_identity}
+  \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{E}^{(\alpha)} = \mathbb{I},
+\quad
+  \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{F}^{(\alpha)} = \mathbb{I}.
+\end{equation}
+\]</span></p>
+<p>弹性应变和应力影响张量之间的联系可以通过对应材料相的本构关系获得：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ef}
+  \begin{aligned}
+    \boldsymbol{\sigma}^{(\alpha)} = \mathbb{L}^{(\alpha)} :
+\boldsymbol{\varepsilon}^{(\alpha)}
+    &amp;\implies \mathbb{L}^{(\alpha)} : \mathbb{E}^{(\alpha)} :
+\langle \boldsymbol{\varepsilon} \rangle
+    = \mathbb{F}^{(\alpha)} : \mathbb{L}^{\mathtt{c}} : \langle
+\boldsymbol{\varepsilon} \rangle
+    \implies \mathbb{L}^{(\alpha)} : \mathbb{E}^{(\alpha)} =
+\mathbb{F}^{(\alpha)} : \mathbb{L}^{\mathtt{c}}, \\
+    \boldsymbol{\varepsilon}^{(\alpha)} = \mathbb{M}^{(\alpha)} :
+\boldsymbol{\sigma}^{(\alpha)}
+    &amp;\implies \mathbb{M}^{(\alpha)} : \mathbb{F}^{(\alpha)} :
+\langle \boldsymbol{\sigma} \rangle
+    = \mathbb{E}^{(\alpha)} : \mathbb{M}^{\mathtt{c}} : \langle
+\boldsymbol{\sigma} \rangle
+    \implies \mathbb{M}^{(\alpha)} : \mathbb{F}^{(\alpha)} =
+\mathbb{E}^{(\alpha)} : \mathbb{M}^{\mathtt{c}}.
+  \end{aligned}
+\end{equation}
+\]</span></p>
+<h2 id="使用集中张量表示等效模量">使用集中张量表示等效模量</h2>
+<p>通过上文的推导可以知道，只要知道 RVE 内各组分的影响张量，就能直接确定
+RVE 的等效模量。而现在的问题在于：如何确定影响张量？一般地，只要能求解
+RVE
+内定义完备的弹性力学方程，得到应变和应力场的分布，就能通过后处理的方式获得各组分的影响张量，这就是计算均质化方法。另一种更加优雅的方式是利用
+Eshelby
+问题的结论，直接获得影响张量的解析公式，这就是细观力学方法。然而，细观力学方法继承了一些来自
+Eshelby 问题的限制：</p>
+<ol type="1">
+<li><strong>夹杂形状必须是椭球</strong>。这一几何形状的限制确保夹杂内的应变场是均匀的；</li>
+<li>RVE 必须嵌入到一个<strong>无穷大弹性介质内</strong>。Eshelby
+问题是在无穷大弹性介质内求解的，施加的是<strong>远场边界条件</strong>，相当于提供一个背景应变或应力场，因此不必考虑边界条件对内部应变场的扰动。</li>
+</ol>
+<figure>
+<img data-src="/assets/image-20260222112610987.png"
+alt="无穷大弹性介质中的 RVE 与远场边界条件示意图" />
+<figcaption aria-hidden="true">无穷大弹性介质中的 RVE
+与远场边界条件示意图</figcaption>
+</figure>
+<p>现在定义<strong>应变和应力集中张量</strong> <span
+class="math inline">\(\mathbb{T}^{(\alpha)}\)</span> 和 <span
+class="math inline">\(\mathbb{W}^{(\alpha)}\)</span>，关联<strong>远场和材料相内的应力与应变</strong>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cct}
+  \boldsymbol{\varepsilon}^{(\alpha)} = \mathbb{T}^{(\alpha)} :
+\boldsymbol{\varepsilon}_{0}, \quad
+  \boldsymbol{\sigma}^{(\alpha)} = \mathbb{W}^{(\alpha)} :
+\boldsymbol{\sigma}_{0}.
+\end{equation}
+\]</span></p>
+<p>此时根据定义，RVE 内的平均应变和应力等于</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:tw}
+  \langle \boldsymbol{\varepsilon} \rangle = \sum_{\alpha=1}^{N}
+c^{(\alpha)}\boldsymbol{\varepsilon}^{(\alpha)}
+  = \langle \mathbb{T} \rangle : \boldsymbol{\varepsilon}_{0}, \quad
+  \langle \boldsymbol{\sigma} \rangle = \sum_{\alpha=1}^{N}
+c^{(\alpha)}\boldsymbol{\sigma}^{(\alpha)}
+  = \langle \mathbb{W} \rangle : \boldsymbol{\sigma}_{0},
+\end{equation}
+\]</span></p>
+<p>式中，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:twavg}
+  \langle \mathbb{T} \rangle \triangleq \sum_{\alpha=1}^{N}
+c^{(\alpha)}\mathbb{T}^{(\alpha)}, \quad
+  \langle \mathbb{W} \rangle \triangleq \sum_{\alpha=1}^{N}
+c^{(\alpha)}\mathbb{W}^{(\alpha)}.
+\end{equation}
+\]</span></p>
+<p>与式 <span class="math inline">\(\eqref{eq:sum_identity}\)</span>
+的影响张量恒等式不同，一般式 <span
+class="math inline">\(\eqref{eq:twavg}\)</span>
+中<strong>集中张量的体积平均并不等于单位张量</strong>，这是集中张量和影响张量的不同之处。将式
+<span class="math inline">\(\eqref{eq:tw}\)</span> 代入式 <span
+class="math inline">\(\eqref{eq:cct}\)</span> 中，并与式 <span
+class="math inline">\(\eqref{eq:infl}\)</span>
+对比，就可以得到影响张量和集中张量之间的关联：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cct_infl}
+  \begin{gathered}
+    \mathbb{T}^{(\alpha)} = \mathbb{E}^{(\alpha)} : \langle \mathbb{T}
+\rangle, \quad
+    \mathbb{W}^{(\alpha)} = \mathbb{F}^{(\alpha)} : \langle \mathbb{W}
+\rangle, \\
+    \mathbb{E}^{(\alpha)} = \mathbb{T}^{(\alpha)} : \langle \mathbb{T}
+\rangle^{-1}, \quad
+    \mathbb{F}^{(\alpha)} = \mathbb{W}^{(\alpha)} : \langle \mathbb{W}
+\rangle^{-1}.
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>代入到等效刚度和柔度张量的表达式中，就能得到如下一组等价的公式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:leff_cct}
+  \begin{cases}
+    \begin{aligned}
+      \mathbb{L}^{\mathtt{c}}
+      &amp;= \Big( \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{L}^{(\alpha)}
+: \mathbb{T}^{(\alpha)} \Big)
+      : \langle \mathbb{T} \rangle^{-1}, \\
+      \mathbb{O}
+      &amp;= \sum_{\alpha=1}^{N} c^{(\alpha)}\big(
+\mathbb{L}^{\mathtt{c}} - \mathbb{L}^{(\alpha)} \big) :
+\mathbb{T}^{(\alpha)}, \\
+      \mathbb{L}^{\mathtt{c}}
+      &amp;= \mathbb{L}^{(1)}
+      + \Big( \sum_{\alpha=2}^{N} c^{(\alpha)}\big(
+\mathbb{L}^{(\alpha)} - \mathbb{L}^{(1)} \big) : \mathbb{T}^{(\alpha)}
+\Big) : \langle \mathbb{T} \rangle^{-1}.
+    \end{aligned}
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>以上表达式的特定变形在某些具体的场景下更加方便使用。例如在考虑的非均质材料由
+1 个连续相和多个离散相组成，连续相称为基体，此时基体的形状一般不符合
+Eshelby 问题的要求，所以式 <span
+class="math inline">\(\eqref{eq:leff_cct}\)</span>
+中最后一个表达式不需要直接给出基体相集中张量 <span
+class="math inline">\(\mathbb{T}^{(1)}\)</span>（以下如无特别说明，总是默认第
+1 相材料是基体相）。类似地，等效柔度张量的估计式为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:eff_cmpl}
+  \begin{cases}
+    \begin{aligned}
+      \mathbb{M}^{\mathtt{c}}
+      &amp;= \Big( \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{M}^{(\alpha)}
+: \mathbb{W}^{(\alpha)} \Big)
+      : \langle \mathbb{W} \rangle^{-1}, \\
+      \mathbb{O}
+      &amp;= \sum_{\alpha=1}^{N} c^{(\alpha)}\big(
+\mathbb{M}^{\mathtt{c}} - \mathbb{M}^{(\alpha)} \big) :
+\mathbb{W}^{(\alpha)}, \\
+      \mathbb{M}^{\mathtt{c}}
+      &amp;= \mathbb{M}^{(1)}
+      + \Big( \sum_{\alpha=2}^{N} c^{(\alpha)}\big(
+\mathbb{M}^{(\alpha)} - \mathbb{M}^{(1)} \big) : \mathbb{W}^{(\alpha)}
+\Big) : \langle \mathbb{W} \rangle^{-1}.
+    \end{aligned}
+  \end{cases}
+\end{equation}
+\]</span></p>
+<p>将集中张量与影响张量的关系式 <span
+class="math inline">\(\eqref{eq:cct_infl}\)</span> 代入到式 <span
+class="math inline">\(\eqref{eq:ef}\)</span>
+中，就可以得到集中张量之间的关系为：</p>
+<p><span class="math display">\[
+\mathbb{L}^{(\alpha)} : \mathbb{T}^{(\alpha)} : \langle \mathbb{T}
+\rangle^{-1}
+= \mathbb{W}^{(\alpha)} : \langle \mathbb{W} \rangle^{-1} :
+\mathbb{L}^{\mathtt{c}}.
+\]</span></p>
+<h3 id="使用-eshelby-张量表示椭球夹杂集中张量">使用 Eshelby
+张量表示椭球夹杂集中张量</h3>
+<p>此处讨论怎样使用 Eshelby
+问题的结论，给出材料相的集中张量。原本的异质问题如图所示，红色区域是模量为
+<span class="math inline">\(\mathbb{L}^{(\alpha)}\)</span> 的异质区域
+<span class="math inline">\(V^{(\alpha)}\)</span>，嵌入在模量为 <span
+class="math inline">\(\mathbb{L}_{0}\)</span>
+的无穷大弹性介质内，远场施加应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span> 或应力 <span
+class="math inline">\(\boldsymbol{\sigma}_{0}\)</span>。等价的 Eshelby
+夹杂问题是用和弹性介质相同的材料取代原来的异质 <span
+class="math inline">\(V^{(\alpha)}\)</span>，然而在这一区域内施加一个不等于零的本征应变
+<span
+class="math inline">\(\boldsymbol{\mu}_{\mathtt{eq}}\)</span>。</p>
+<figure>
+<img data-src="/assets/image-20260222151239647.png"
+alt="异质问题与等效 Eshelby 夹杂问题示意图" />
+<figcaption aria-hidden="true">异质问题与等效 Eshelby
+夹杂问题示意图</figcaption>
+</figure>
+<p>问题等价要求在异质/夹杂内的应力应变相同：</p>
+<p><span class="math display">\[
+\underbrace{\mathbb{L}^{(\alpha)} :
+\boldsymbol{\varepsilon}^{(\alpha)}}_{\text{inhomogeneity}}
+= \underbrace{\mathbb{L}_{0} : (\boldsymbol{\varepsilon}^{(\alpha)} -
+\boldsymbol{\mu}_{\mathtt{eq}})}_{\text{inclusion}},
+\]</span></p>
+<p>这就得到等效本征应变与异质/夹杂内的应变关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:A}
+  -\mathbb{L}_{0} : \boldsymbol{\mu}_{\mathtt{eq}}
+  = \big( \mathbb{L}^{(\alpha)} - \mathbb{L}_{0} \big) :
+\boldsymbol{\varepsilon}^{(\alpha)}
+  = \boldsymbol{\lambda}_{\mathtt{eq}},
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\lambda}_{\mathtt{eq}}\)</span>
+为本征应力，又称极化应力。在夹杂问题中，夹杂内的应变可通过 Hill 极化张量
+<span class="math inline">\(\mathbb{P}\)</span> 和极化应力获得：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}^{(\alpha)} = \boldsymbol{\varepsilon}_{0} -
+\mathbb{P} : \boldsymbol{\lambda}_{\mathtt{eq}}.
+\]</span></p>
+<p>将极化应力的表达式 <span class="math inline">\(\eqref{eq:A}\)</span>
+代入到上式中得到</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}_{0}
+= \big[ \mathbb{I} + \mathbb{P} : \big( \mathbb{L}^{(\alpha)} -
+\mathbb{L}_{0} \big) \big] : \boldsymbol{\varepsilon}^{(\alpha)}
+\implies
+\mathbb{T}^{(\alpha)} = \big[ \mathbb{I} + \mathbb{P} : \big(
+\mathbb{L}^{(\alpha)} - \mathbb{L}_{0} \big) \big]^{-1}.
+\]</span></p>
+<p>上式便是使用 Eshelby 张量表示的材料相 <span
+class="math inline">\(\alpha\)</span>
+的集中张量。集中张量有多种表示方法，这是因为极化张量 <span
+class="math inline">\(\mathbb{P}\)</span> 可以等价地写成如下形式：</p>
+<p><span class="math display">\[
+\mathbb{P} = \mathbb{S} : \mathbb{L}_{0}^{-1}
+= \big( \mathbb{L}_{0} + \mathring{\mathbb{L}} \big)^{-1},
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{S}\)</span> 是 Eshelby
+张量，<span class="math inline">\(\mathring{\mathbb{L}}\)</span> 是区域
+<span class="math inline">\(V^{(\alpha)}\)</span>
+为孔洞时的约束模量（Hill
+约束张量）。由此应变集中张量可以有如下表示：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ts}
+  \boxed{
+    \begin{aligned}
+      \mathbb{T}^{(\alpha)}
+      &amp;= \big[ \mathbb{I} + \mathbb{P} : \big( \mathbb{L}^{(\alpha)}
+- \mathbb{L}_{0} \big) \big]^{-1} \\
+      &amp;= \big[ \mathbb{I} + \mathbb{S} : \mathbb{L}_{0}^{-1} : \big(
+\mathbb{L}^{(\alpha)} - \mathbb{L}_{0} \big) \big]^{-1} \\
+      &amp;= \big( \mathbb{L}^{(\alpha)} + \mathring{\mathbb{L}}
+\big)^{-1} : \big( \mathbb{L}_{0} + \mathring{\mathbb{L}} \big)
+      = \big( \mathbb{L}^{(\alpha)} + \mathring{\mathbb{L}} \big)^{-1} :
+\mathbb{P}^{-1}.
+    \end{aligned}
+  }
+\end{equation}
+\]</span></p>
+<p>类似地，可以得到应力集中张量为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ws}
+  \boxed{
+    \begin{aligned}
+      \mathbb{W}^{(\alpha)}
+      &amp;= \big[ \mathbb{I} + \mathbb{Q} : \big( \mathbb{M}^{(\alpha)}
+- \mathbb{M}_{0} \big) \big]^{-1} \\
+      &amp;= \big[ \mathbb{I} + \mathbb{L}_{0} : (\mathbb{I} -
+\mathbb{S}) : \big( \mathbb{M}^{(\alpha)} - \mathbb{M}_{0} \big)
+\big]^{-1} \\
+      &amp;= \big( \mathbb{M}^{(\alpha)} + \mathring{\mathbb{M}}
+\big)^{-1} : \big( \mathbb{M}_{0} + \mathring{\mathbb{M}} \big)
+      = \big( \mathbb{M}^{(\alpha)} + \mathring{\mathbb{M}} \big)^{-1} :
+\mathbb{Q}^{-1}.
+    \end{aligned}
+  }
+\end{equation}
+\]</span></p>
+<p>式中，四阶张量 <span class="math inline">\(\mathbb{Q}\)</span> 和
+<span class="math inline">\(\mathring{\mathbb{M}}\)</span>
+满足如下关系：</p>
+<p><span class="math display">\[
+\mathbb{P} : \mathbb{L}_{0} + \mathbb{M}_{0} : \mathbb{Q} = \mathbb{I},
+\quad
+\mathring{\mathbb{L}} : \mathring{\mathbb{M}} = \mathbb{I}.
+\]</span></p>
+<p>Eshelby 张量 <span class="math inline">\(\mathbb{S}\)</span> / Hill
+极化张量 <span class="math inline">\(\mathbb{P}\)</span> / Hill 约束张量
+<span class="math inline">\(\mathring{\mathbb{L}}\)</span>
+又称为<strong>细观结构描述子</strong>（microstructure
+descriptors），<strong>同时与弹性介质的模量 <span
+class="math inline">\(\mathbb{L}_{0}\)</span> 和夹杂形状 <span
+class="math inline">\(V^{(\alpha)}\)</span>
+相关</strong>，因此完整的写法应该是</p>
+<p><span class="math display">\[
+\mathbb{S}^{(\alpha)}(\mathbb{L}_{0}), \quad
+\mathbb{P}^{(\alpha)}(\mathbb{L}_{0}), \quad
+\mathring{\mathbb{L}}^{(\alpha)}(\mathbb{L}_{0}),
+\]</span></p>
+<p>显式地表示这些张量与弹性介质和夹杂形状的相关性。之后的推导如无特别说明，将不显式写出关联的弹性介质，而是在上下文中说明。此外，当所有夹杂的<strong>形状相似且朝向相同时</strong>，在同一个弹性介质中所有夹杂分享相同的
+Eshelby 张量：</p>
+<p><span class="math display">\[
+\mathbb{S}^{(\alpha)} = \mathbb{S}^{(\beta)} = \mathbb{S}.
+\]</span></p>
+<p>在之后的推导中，如果细观描述子不加上标 <span
+class="math inline">\(^{(\alpha)}\)</span>
+区分不同夹杂，则意味着复合材料内所有夹杂的形状均相似。</p>
+<h3 id="球核内极化应力与应变集中因子">球核内极化应力与应变集中因子</h3>
+<p>椭球核内的极化应力定义如下：</p>
+<p><span class="math display">\[
+\boldsymbol{p} \triangleq (\mathbb{L} - \mathbb{L}_{0}) :
+\boldsymbol{\varepsilon}, \quad
+\boldsymbol{\mathsf{x}} \in \Omega.
+\]</span></p>
+<p>为获取与远场应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span>
+之间的关系，需要确定应变集中因子 <span
+class="math inline">\(\mathbb{T}\)</span>，满足</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon} = \mathbb{T} : \boldsymbol{\varepsilon}_{0}.
+\]</span></p>
+<p>球核内的应变场可看作等效 Eshelby 解与均匀应变场的叠加：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon} = \mathbb{S} : \boldsymbol{\mu}_{\mathtt{eq}} +
+\boldsymbol{\varepsilon}_{0},
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\mu}_{\mathtt{eq}}\)</span>
+是与原异质问题等效的 Eshelby
+问题本征应变，可通过球核内的应力相关联：</p>
+<p><span class="math display">\[
+\mathbb{L} : \boldsymbol{\varepsilon} = \mathbb{L}_{0} :
+(\boldsymbol{\varepsilon} - \boldsymbol{\mu}_{\mathtt{eq}}).
+\]</span></p>
+<p>因此得到等效的本征应变为</p>
+<p><span class="math display">\[
+\boldsymbol{p} = -\mathbb{L}_{0} : \boldsymbol{\mu}_{\mathtt{eq}}.
+\]</span></p>
+<p>可以看到，极化应力的物理含义是本征应力，也即固定含本征应变的材料无应变时得到的应力场。代入后得到</p>
+<p><span class="math display">\[
+\mathbb{T} = \big( \mathbb{I} + \mathbb{S} : \mathbb{L}_{0}^{-1} :
+(\mathbb{L} - \mathbb{L}_{0}) \big)^{-1}.
+\]</span></p>
+<p>如果此时椭球内材料的刚度等于零，也即内部的椭球核是孔洞，那么远场应变与椭球核内部的应变之间的关系为</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon} = (\mathbb{I} - \mathbb{S}) :
+\boldsymbol{\varepsilon}_{0}.
+\]</span></p>
+<p>如果孔洞的形状是球形，并且施加的远场应变是 <span
+class="math inline">\(\frac{1}{3}\varepsilon_{0}\boldsymbol{I}\)</span>（<span
+class="math inline">\(\varepsilon_{0} &gt;
+0\)</span>），那么孔洞内部的应变大小为</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon} = \frac{2}{9}\frac{1 - 2\nu}{1 -
+\nu}\varepsilon_{0}\boldsymbol{I}
+\preceq \frac{1}{3}\varepsilon_{0}\boldsymbol{I}.
+\]</span></p>
+<p>因此，在施加体积膨胀的应变场时，孔洞的体积反而会缩小。另一方面，如果在孔洞内部施加大小为
+<span class="math inline">\(\boldsymbol{\sigma}^{*}\)</span>
+的应力，孔洞产生变形 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{*}\)</span>，两者之间通过孔洞的约束模量
+<span class="math inline">\(\mathring{\mathbb{L}}\)</span> 关联：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma}^{*} = -\mathring{\mathbb{L}} :
+\boldsymbol{\varepsilon}^{*}.
+\]</span></p>
+<p>而 Eshelby 解给出椭球形夹杂内的应力场同样是均匀的，大小为</p>
+<p><span class="math display">\[
+-\boldsymbol{\sigma}^{*} = \mathbb{L}_{0} : (\boldsymbol{\varepsilon} -
+\boldsymbol{\mu}).
+\]</span></p>
+<p>联立后得到</p>
+<p><span class="math display">\[
+\mathring{\mathbb{L}} = \mathbb{L}_{0} : (\mathbb{I} - \mathbb{S}) :
+\mathbb{S}^{-1}.
+\]</span></p>
+<p>注意到与 Hill 张量 <span class="math inline">\(\mathbb{P}\)</span>
+之间的关联</p>
+<p><span class="math display">\[
+\mathbb{L}_{0} + \mathring{\mathbb{L}} = \mathbb{L}_{0} :
+\mathbb{S}^{-1} = \mathbb{P}^{-1},
+\]</span></p>
+<p>这一表达式在证明估计方法得到等效模量的主对称性或一致性时很好用。</p>
+<h2 id="评估等效模量估计方法的角度">评估等效模量估计方法的角度</h2>
+<p>一般从如下角度评估一种等效模量的估计方法（见 Dvorak,
+<em>Micromechanics of Composite Materials</em>, 2013, p. 51）：</p>
+<ol type="1">
+<li><strong>一致性</strong>：等效刚度和柔度张量 <span
+class="math inline">\(\mathbb{L}^{\mathtt{c}}\)</span> 和 <span
+class="math inline">\(\mathbb{M}^{\mathtt{c}}\)</span> 必须互逆，也即
+<span class="math inline">\(\mathbb{L}^{\mathtt{c}} :
+\mathbb{M}^{\mathtt{c}} = \mathbb{I}\)</span>，其中 <span
+class="math inline">\(\mathbb{I}\)</span> 是四阶单位张量；</li>
+<li><strong>主对称性</strong>：等效刚度和柔度张量必须具有四阶张量的主对称性，也即
+<span class="math inline">\(L_{ijkl}^{\mathtt{c}} =
+L_{klij}^{\mathtt{c}}\)</span>，<span
+class="math inline">\(M_{ijkl}^{\mathtt{c}} =
+M_{klij}^{\mathtt{c}}\)</span>；</li>
+<li><strong>上下界</strong>：等效刚度和柔度张量必须在上下界估计范围内。</li>
+</ol>
+<p>以下将给出具体说明。</p>
+<h2 id="一致性">一致性</h2>
+<p>结合等效模量定义式 <span
+class="math inline">\(\eqref{eq:lm_eff}\)</span>、<span
+class="math inline">\(\eqref{eq:sum_identity}\)</span> 和 <span
+class="math inline">\(\eqref{eq:ef}\)</span>，再根据各相张量的互逆关系
+<span class="math inline">\(\mathbb{L}^{(\alpha)} :
+\mathbb{M}^{(\alpha)} =
+\mathbb{I}\)</span>，可以得到等效刚度和柔度张量之间的互逆关系：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \mathbb{L}^{\mathtt{c}} : \mathbb{M}^{\mathtt{c}}
+  &amp;= \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{L}^{(\alpha)} :
+\underbrace{\mathbb{E}^{(\alpha)} : \mathbb{M}^{\mathtt{c}}}_{\text{由
+}\eqref{eq:ef}} \\
+  &amp;= \sum_{\alpha=1}^{N}
+c^{(\alpha)}\underbrace{\mathbb{L}^{(\alpha)} :
+\mathbb{M}^{(\alpha)}}_{= \mathbb{I}} : \mathbb{F}^{(\alpha)}
+  = \sum_{\alpha=1}^{N} c^{(\alpha)}\mathbb{F}^{(\alpha)} = \mathbb{I}.
+\end{aligned}
+\]</span></p>
+<p>因此，只要影响张量满足式 <span
+class="math inline">\(\eqref{eq:sum_identity}\)</span> 和 <span
+class="math inline">\(\eqref{eq:ef}\)</span>，由此估计得到的等效模量总满足一致性条件。同样地，只要集中张量能够按照式
+<span class="math inline">\(\eqref{eq:cct_infl}\)</span>
+与影响张量关联，那么估计得到的等效模量同样满足一致性条件。</p>
+<h2 id="主对称性">主对称性</h2>
+<p>这里很难对所有的方法下一致的结论。不过，当<strong>夹杂的形状相同且朝向一致时</strong>，此时得到的宏观刚度或柔度张量总是有主对称性。首先，应变影响张量可以写成如下形式：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \mathbb{E}^{(\alpha)}
+  = \underbrace{\big( \mathbb{L}^{(\alpha)} + \mathring{\mathbb{L}}
+\big)^{-1} : \mathbb{P}^{-1}}_{\mathbb{T}^{(\alpha)}}
+  : \Big( \sum_{\beta=1}^{N} c^{(\beta)}\mathbb{T}^{(\beta)} \Big)^{-1}
+\\
+  = \big( \mathbb{L}^{(\alpha)} + \mathring{\mathbb{L}} \big)^{-1}
+  : \Big( \sum_{\beta=1}^{N} c^{(\beta)}\big( \mathbb{L}^{(\beta)} +
+\mathring{\mathbb{L}} \big)^{-1} \Big)^{-1},
+\end{gathered}
+\]</span></p>
+<p>因此，等效刚度张量可以写成</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \mathbb{L}^{\mathtt{c}}
+  &amp;= \Big( \sum_{\alpha=1}^{N} c^{(\alpha)}\big(
+\mathbb{L}^{(\alpha)} + \mathring{\mathbb{L}} \big) :
+\mathbb{E}^{(\alpha)} \Big)
+  - \mathring{\mathbb{L}} \\
+  &amp;= \Big( \sum_{\beta=1}^{N} c^{(\beta)}\big( \mathbb{L}^{(\beta)}
++ \mathring{\mathbb{L}} \big)^{-1} \Big)^{-1}
+  - \mathring{\mathbb{L}} = \big( \mathbb{L}^{\mathtt{c}} \big)^{\top}.
+\end{aligned}
+\]</span></p>
+<h2 id="上下界">上下界</h2>
+<p>对给定的等效模量估计方法，如果存在某一种细观结构，使得该估计方法恰好是这一种细观结构模量的准确估计，那么称这种估计方法是<strong>可获得的</strong>（attainable）。可获得的估计方法总在上下界的范围内。</p>
+
+<div class="post-series-card" style="margin: 2em 0 1em; padding: 1em 1.25em; border-radius: 6px; border: 1px solid rgba(128, 128, 128, 0.22); border-left: 4px solid #49b1f5; background: rgba(128, 128, 128, 0.05);">
+  <div class="post-series-header" style="font-weight: 600; font-size: 1.02em; margin-bottom: 0.6em;">
+    系列目录：细观力学：等效模量的估计方法 <span style="font-weight: 400; font-size: 0.9em; opacity: 0.75;">（第 1 / 5 篇）</span>
+  </div>
+  <ol class="post-series-list" style="margin: 0; padding-left: 1.4em; line-height: 1.8;">
+      <li class="post-series-item is-current"><strong>简介</strong><span class="post-series-badge">当前</span></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的估计方法/稀疏法/">稀疏法</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的估计方法/Mori--Tanaka-法/">Mori--Tanaka 法</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的估计方法/自洽法/">自洽法</a></li>
+      <li class="post-series-item"><a href="/mech/mmech/等效模量的估计方法/微分法/">微分法</a></li>
+  </ol>
+  <style>
+    .post-series-item.is-current { color: #49b1f5; }
+    .post-series-badge { margin-left: 0.5em; padding: 0.1em 0.45em; font-size: 0.78em; border-radius: 3px; background: rgba(73, 177, 245, 0.15); color: #49b1f5; }
+  </style>
+</div>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/Eshelby-%E5%BC%A0%E9%87%8F/" rel="tag"># Eshelby 张量</a>
+              <a href="/tags/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F/" rel="tag"># 等效模量</a>
+              <a href="/tags/%E5%BD%B1%E5%93%8D%E5%BC%A0%E9%87%8F/" rel="tag"># 影响张量</a>
+              <a href="/tags/%E9%9B%86%E4%B8%AD%E5%BC%A0%E9%87%8F/" rel="tag"># 集中张量</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%89%B9%E6%AE%8A%E5%87%A0%E4%BD%95%E5%9F%9F%E7%9A%84%E8%A7%A3%E6%9E%90%E8%A7%A3/%E5%B1%82%E5%90%88%E6%9D%BF/" rel="prev" title="层合板">
+                  <i class="fa fa-angle-left"></i> 层合板
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E5%85%B6%E5%AE%83/Papkovich--Neuber-%E9%80%9A%E8%A7%A3%E6%B1%82%E8%A7%A3%E6%A4%AD%E7%90%83%E5%A4%B9%E6%9D%82%E9%97%AE%E9%A2%98/" rel="next" title="Papkovich--Neuber 通解求解椭球夹杂问题">
+                  Papkovich--Neuber 通解求解椭球夹杂问题 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

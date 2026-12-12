@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="有时我觉得这就像一张铺展开的世界地图，你舒展四肢横卧在上面。于是我觉得，只有在你没盖住或鞭长莫及的地方，才可能有我的生活。根据我对你的身躯之高大的想象，这样的领地寥寥无几，不能给我多大慰藉，而婚姻尤其不在此列。 结婚绝对能保障最大限度的自我解放和独立。我要是有一个家——成家在我看来是一个人所能达到的极限，也就是你所达到的极限——，那我就跟你平起平坐了，所有耻辱与暴戾，不管是过去的还是新出现的，就都">
+<meta property="og:type" content="website">
+<meta property="og:title" content="读书和观影笔记 · 2024 年 06 月">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/douban/202406.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="有时我觉得这就像一张铺展开的世界地图，你舒展四肢横卧在上面。于是我觉得，只有在你没盖住或鞭长莫及的地方，才可能有我的生活。根据我对你的身躯之高大的想象，这样的领地寥寥无几，不能给我多大慰藉，而婚姻尤其不在此列。 结婚绝对能保障最大限度的自我解放和独立。我要是有一个家——成家在我看来是一个人所能达到的极限，也就是你所达到的极限——，那我就跟你平起平坐了，所有耻辱与暴戾，不管是过去的还是新出现的，就都">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2024-05-31T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T08:05:29.806Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="力学">
+<meta property="article:tag" content="应用数学">
+<meta property="article:tag" content="计算固体力学">
+<meta property="article:tag" content="计算均质化">
+<meta property="article:tag" content="读书和观影笔记">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/douban/202406">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"https://qiuxiaohuo.github.io/douban/202406.html","path":"douban/202406.html","title":"读书和观影笔记 · 2024 年 06 月"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>读书和观影笔记 · 2024 年 06 月 | 邱小伙的博客
+</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/douban/202406.html"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner page posts-expand">
+
+
+    
+    
+    
+    <div class="post-block" lang="zh-CN"><header class="post-header">
+
+<h1 class="post-title" itemprop="name headline">读书和观影笔记 · 2024 年 06 月
+</h1>
+
+<div class="post-meta-container">
+</div>
+
+</header>
+
+      
+      
+      
+      <div class="post-body">
+          <p>有时我觉得这就像一张铺展开的世界地图，你舒展四肢横卧在上面。于是我觉得，只有在你没盖住或鞭长莫及的地方，才可能有我的生活。根据我对你的身躯之高大的想象，这样的领地寥寥无几，不能给我多大慰藉，而婚姻尤其不在此列。</p>
+<p>结婚绝对能保障最大限度的自我解放和独立。我要是有一个家——成家在我看来是一个人所能达到的极限，也就是你所达到的极限——，那我就跟你平起平坐了，所有耻辱与暴戾，不管是过去的还是新出现的，就都成了历史。这简直恍若童话，然而问题也就在这儿。这个童话太美了，这么美是不可能的。这就像一个被囚禁的人，他不仅想逃出去——这还可能实现——而且想同时把牢笼改建为一座供自己居住的逍遥宫。而他逃掉的话就不能改建，改建的话就不能逃掉。我若想在与你所处的这种特殊的不幸关系中变得独立，就必须做一些与你尽可能无关的事；结婚虽是最了不起的事，它会带来最体面的独立，但它同时也与你有着最密切的联系。因此，想从这里逃出去就成了痴人说梦，几乎任何努力都会随即受到惩罚。</p>
+<p>我不由得认为，倘若世界仅由你我组成，那么，世间的纯洁便随你而终，而依照你的建议，世间的龌龊便因我而生。你这样判定我，着实让我费解，对此我只能用古老的罪愆以及你对我最深的鄙视来解释。这种解释使我内心最深处又受了一记重创。</p>
+<p>这可能也最清楚地表明了我们双方的无辜。甲按照自己的生活观念给了乙一个赤裸裸的建议，这个建议不太文雅，不过在当今的城市中已司空见惯，也许还能使健康免受损害。它在道德上没怎么给乙鼓气，但乙随着时间的流逝为什么就不能从这泥潭自拔呢？况且，他并不是非得听从这个建议不可，不管怎样，单单这个建议并不会导致乙的整个未来世界崩溃。而这种事真的发生了，仅仅因为你就是甲，我就是乙。</p>
+<p>而现在，你一想到这，可能只会更鄙视我，因为这个当时就要起跑的少年一直停留在起跑线上，你觉得他没有增长任何经验，这二十年越过越糟了。对你来说，我对女孩的选择完全是扯淡。你一向（无意识地）压制我的决断力，现在却（无意识地）认为知道了决断力对于我多么重要。你对我在别的方向上所做的解脱努力一无所知，因此也根本不了解我为什么想结婚，只能揣测，于是按照你对我的总体评价，往最恶心、最粗俗、最可笑的地方猜。你毫不犹豫就这样对我讲了。在你看来，我的结婚将会辱没你的名声，与此相比，这话给我带来的耻辱根本算不了什么。</p>
+<p>两次结婚打算的基本想法都很正当：我想成家，想变得独立。这个想法你很赞同，但它在现实中破灭了，就像在儿童游戏里，一个人一边抓着甚至紧按着另一个人的手，一边喊道：「你走啊，走啊，你干吗不走？」而我俩的情景复杂就复杂在，你从来都是真心实意地说着「你走啊」，但你以你的性格从来都是阻止我，或者说得确切些，从来都是抑制我这样做。</p>
+<p>——《致父亲的信》，卡夫卡</p>
+<hr />
+<p>如果教师感到，他的职责是介入世界观（Weltanschauungen）和政治意见的斗争，他大可以到外面去，到生活的市场上去这样做，在报章上，集会上，或者无论他喜欢的什么地方。但是，在学生可能有不同看法，却被责令保持沉默的地方，让他来炫耀自己信仰的勇气，这未免太容易些了。</p>
+<p>——《以学术为业》，韦伯</p>
+<hr />
+<p>在韦伯看来，精神医学上有价值但仍不精确的一些慧见，和一套庸俗地以「健康的神经」为尚的伦理，混淆在一起了；对于这种混淆，韦伯的反应很强烈。他不愿意把健康的神经当成一种绝对的价值，也不愿意以压抑对神经造成的伤害为单位，来计算压抑有多少道德上的价值。韦伯认为弗洛伊德的治疗方法，是新装之下的旧日告解式，不过临床医师取代了昔日的精神导师。他觉得，在精神病医师的科学性讨论的外表底下，隐藏了一套伦理；而就这一点来说，应该只管手段的专业科学家，实际上却在篡夺普通人自己作价值判断的权利。韦伯因此相信，在这种他觉得并没有基础的临床理论的外表包装之下，实际存在的是一套「放荡」的生活方式。我们很容易看出，韦伯不能接受这样的一套理论，因为这种理论在原则上便攻击禁欲主义，只从实用角度来设想目的，从而解除了英雄伦理对个人的要求。韦伯本人的良知极端地严肃，他常常以宽容的心去原谅别人，但对自己的要求却十分严格。他相信，许多追随弗洛伊德的人，一心不过是想替在他看来不过是道德沦丧的行为找理由罢了。</p>
+<p>——《韦伯小传》</p>
+<hr />
+<p>真正能让人无限感动的，是一个成熟的人（无论年纪大小），真诚而全心地对后果感到责任，按照责任伦理行事，然后在某一情况来临时说：「我再无旁顾；这就是我的立场。」这才是人性的极致表现，使人为之动容。</p>
+<p>——《政治作为一种志业》，韦伯</p>
+<hr />
+<p>希望不是对于未来的期望，希望是关于现在。希望不是乐观，觉得情况会变好；希望是在不知道情况会不会变好的时候，让一个信念继续活下来。知其不可为而为之，这是对希望非常好的定义。</p>
+<p>其实我们每一刻都在做事。沉默也是一种做，你是因为拒绝服从、拒绝跟风而沉默，还是出于害怕沉默，还是因为选择无感而沉默，其含义和后果都不一样，这是实实在在的行动。</p>
+<p>我的观点是，因为关注附近而就把远方的问题回避了几乎是不可能的，更大的危险是情况相反，<strong>也就是，只关注远方而曲解了远方、逃避自己的具体责任</strong>。比如说我自己，如果我没有一个附近的位置性（positionality），那么我眼里的远方就跟新闻媒体上说的一样，我不会有行动感。看看新闻，我可能会很愤怒，但是止于愤怒，我不会跟自己说：深吸一口气，想想下一步要做什么。只有通过对附近的观察，我才开始想，我跟这个让我愤怒的事情之间究竟是什么关系，究竟可以是什么关系，在我可及的范围里我应该怎么回应？</p>
+<p>在这样的运动中，如果了解一下其他地方的同龄人如何做出勇敢的决定、如何处理恐惧、如何想象悬置状态下的人生，应该是有帮助的。这样，大家也许可以加入我前面提到的「希望的回响」——从别处的行动看到自己的希望，让自己的反应带回给他们希望。要这样做，只是在远处做抽象的评论意义不大，要把话题带入自己的附近，和自己的挣扎联系起来，和身边的人一起讨论。</p>
+<p>同时，中国的青年也在进行一场内心的运动，他们要重新思考生活的意义，重新理解自我，重新界定自己和社会的关系。尽管不少人在考公考研，一心想着上岸，但是大家在思想上好像也有「民间指向」的动向，就是大家希望在正式机构、制度化的规范之外寻找意义。换句话说，要在四野而不是在庙堂寻找家园。</p>
+<p>——项飙</p>
+<hr />
+<p>Ich frage mich immer, womit das eigentlich zu tun hat, woher diese
+eigentümliche Verachtung alles dessen herrührt, was mit dem Kind zu tun
+hat.</p>
+<p>—— Michael Ende</p>
+<hr />
+<p><a href="/douban/">← 返回书影笔记目录</a></p>
+
+      </div>
+      
+      
+      
+    </div>
+
+    
+    
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

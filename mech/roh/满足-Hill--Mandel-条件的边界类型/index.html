@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文从宏细观自由能一致性出发导出 Hill–Mandel 条件及其等价的边界扰动积分形式，并逐一验证线性位移、均匀应力、周期性以及混合边界条件如何满足该条件，同时给出周期性边界条件下宏观应变的施加公式与证明。 为求解非均质材料的等效属性（以下以弹性力学问题为例），一般要在 RVE 或 UC 区域 \(V\) 内求解无体力项的控制方程，并设置域内的应力或应变场的体积平均等于指定值： \[ (\mat">
+<meta property="og:type" content="article">
+<meta property="og:title" content="满足 Hill--Mandel 条件的边界类型">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/roh/%E6%BB%A1%E8%B6%B3-Hill--Mandel-%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%BE%B9%E7%95%8C%E7%B1%BB%E5%9E%8B/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文从宏细观自由能一致性出发导出 Hill–Mandel 条件及其等价的边界扰动积分形式，并逐一验证线性位移、均匀应力、周期性以及混合边界条件如何满足该条件，同时给出周期性边界条件下宏观应变的施加公式与证明。 为求解非均质材料的等效属性（以下以弹性力学问题为例），一般要在 RVE 或 UC 区域 \(V\) 内求解无体力项的控制方程，并设置域内的应力或应变场的体积平均等于指定值： \[ (\mat">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-05T11:58:15.000Z">
+<meta property="article:modified_time" content="2026-12-11T10:50:15.743Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Hill--Mandel 条件">
+<meta property="article:tag" content="周期性边界条件">
+<meta property="article:tag" content="均匀应力边界条件">
+<meta property="article:tag" content="混合边界条件">
+<meta property="article:tag" content="线性位移边界条件">
+<meta property="article:tag" content="细观力学">
+<meta property="article:tag" content="计算均质化">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/roh/%E6%BB%A1%E8%B6%B3-Hill--Mandel-%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%BE%B9%E7%95%8C%E7%B1%BB%E5%9E%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/roh/%E6%BB%A1%E8%B6%B3-Hill--Mandel-%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%BE%B9%E7%95%8C%E7%B1%BB%E5%9E%8B/","path":"mech/roh/满足-Hill--Mandel-条件的边界类型/","title":"满足 Hill--Mandel 条件的边界类型"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>满足 Hill--Mandel 条件的边界类型 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/roh/%E6%BB%A1%E8%B6%B3-Hill--Mandel-%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%BE%B9%E7%95%8C%E7%B1%BB%E5%9E%8B/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E4%BD%8D%E7%A7%BB%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6"><span class="nav-number">1.</span> <span class="nav-text">线性位移边界条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9D%87%E5%8C%80%E5%BA%94%E5%8A%9B%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">均匀应力边界条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%91%A8%E6%9C%9F%E6%80%A7%E8%BE%B9%E7%95%8C%E7%BA%A6%E6%9D%9F%E6%9D%A1%E4%BB%B6"><span class="nav-number">3.</span> <span class="nav-text">周期性边界（约束）条件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B7%B7%E5%90%88%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6"><span class="nav-number">4.</span> <span class="nav-text">混合边界条件</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/roh/%E6%BB%A1%E8%B6%B3-Hill--Mandel-%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%BE%B9%E7%95%8C%E7%B1%BB%E5%9E%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="满足 Hill--Mandel 条件的边界类型 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          满足 Hill--Mandel 条件的边界类型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-05 19:58:15" itemprop="dateCreated datePublished" datetime="2026-08-05T19:58:15+08:00">2026-08-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 18:50:15" itemprop="dateModified" datetime="2026-12-11T18:50:15+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" itemprop="url" rel="index"><span itemprop="name">降阶多尺度</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文从宏细观自由能一致性出发导出 Hill–Mandel
+条件及其等价的边界扰动积分形式，并逐一验证线性位移、均匀应力、周期性以及混合边界条件如何满足该条件，同时给出周期性边界条件下宏观应变的施加公式与证明。</p>
+<p>为求解非均质材料的等效属性（以下以弹性力学问题为例），一般要在 RVE 或
+UC 区域 <span class="math inline">\(V\)</span>
+内求解无体力项的控制方程，并设置域内的应力或应变场的体积平均等于指定值：</p>
+<p><span class="math display">\[
+(\mathbb{L}:\boldsymbol{\varepsilon}) \cdot \nabla =
+\boldsymbol{\mathsf{0}} \quad \text{in } V, \quad
+\langle \boldsymbol{\varepsilon} \rangle = \boldsymbol{\varepsilon}_{0}
+\quad \text{or} \quad
+\langle \boldsymbol{\sigma} \rangle = \boldsymbol{\sigma}_{0}.
+\]</span></p>
+<p>然而，上述并不是一个完备的 BVP
+问题，因为还未指定边界条件。在均质化问题中，<strong>边界条件不可以任意设定</strong>，是因为在定义等效模量时，必须排除边界处位移或应力的扰动对它的贡献。这可以通过弹性体宏观自由能密度的两种不同定义方式进行解释。一方面，在弹性体
+<span class="math inline">\(V\)</span> 内某一点 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span> 处的自由能密度
+<span class="math inline">\(\psi\)</span> 表示为</p>
+<p><span class="math display">\[
+2\psi \triangleq \boldsymbol{\varepsilon} : \mathbb{L} :
+\boldsymbol{\varepsilon}, \quad \text{or} \quad
+2\psi = \boldsymbol{\sigma} : \boldsymbol{\varepsilon}.
+\]</span></p>
+<p>对具有可加性的自由能密度求体积平均，得到宏观尺度下的自由能密度 <span
+class="math inline">\(\tilde{\Psi}\)</span>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fe_micro_avg}
+  2\tilde{\Psi} \triangleq \langle
+\boldsymbol{\sigma}:\boldsymbol{\varepsilon} \rangle.
+\end{equation}
+\]</span></p>
+<p>另一方面，经均质化后材料的自由能密度又可以通过等效模量和平均应变表示为
+<span class="math inline">\(\Psi\)</span>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fe_eff}
+  2\Psi = \langle \boldsymbol{\varepsilon} \rangle :
+\mathbb{L}^{\mathtt{eff}} : \langle \boldsymbol{\varepsilon} \rangle,
+\quad
+  \text{or} \quad 2\Psi = \langle \boldsymbol{\sigma} \rangle : \langle
+\boldsymbol{\varepsilon} \rangle.
+\end{equation}
+\]</span></p>
+<p>自然地，两种宏观尺度下的自由能密度应该相同，这给出
+<strong>Hill–Mandel
+条件</strong>的表述，即<strong>宏观尺度的自由能等于细观尺度自由能的平均</strong>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:hm_condition}
+  \langle \boldsymbol{\sigma}:\boldsymbol{\varepsilon} \rangle
+  = \langle \boldsymbol{\sigma} \rangle : \langle
+\boldsymbol{\varepsilon} \rangle.
+\end{equation}
+\]</span></p>
+<p>边界处扰动项对等效模量的贡献可以从式 <span
+class="math inline">\(\eqref{eq:fe_micro_avg}\)</span>
+定义的自由能导出。首先将应力与应变场分解成平均值 <span
+class="math inline">\(\langle \cdot \rangle\)</span> 和扰动场 <span
+class="math inline">\(\cdot^{\prime}\)</span>，其中扰动场定义为</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \boldsymbol{\varepsilon}^{\prime} \triangleq \boldsymbol{\varepsilon}
+- \langle \boldsymbol{\varepsilon} \rangle, \quad
+  \boldsymbol{\sigma}^{\prime} \triangleq \boldsymbol{\sigma} - \langle
+\boldsymbol{\sigma} \rangle, \\
+  \left\langle \boldsymbol{\varepsilon}^{\prime} \right\rangle
+  = \left\langle \boldsymbol{\sigma}^{\prime} \right\rangle
+  = \boldsymbol{0},
+\end{gathered}
+\]</span></p>
+<p>那么式 <span class="math inline">\(\eqref{eq:fe_micro_avg}\)</span>
+可以重新写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:energy_product}
+  \left\langle \boldsymbol{\sigma}:\boldsymbol{\varepsilon}
+\right\rangle
+  = \langle \boldsymbol{\sigma} \rangle : \langle
+\boldsymbol{\varepsilon} \rangle
+  + \langle \boldsymbol{\sigma}^{\prime} :
+\boldsymbol{\varepsilon}^{\prime} \rangle.
+\end{equation}
+\]</span></p>
+<p>将位移场也相应地分解为线性位移和扰动项，位移场扰动定义为 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\prime} \triangleq
+\boldsymbol{\mathsf{u}} - \left\langle \boldsymbol{\varepsilon}
+\right\rangle \cdot
+\boldsymbol{\mathsf{x}}\)</span>，因此与应变场扰动之间的关系为 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\prime} =
+\nabla_{\mathtt{s}} \boldsymbol{\mathsf{u}}^{\prime}\)</span>。代入式
+<span class="math inline">\(\eqref{eq:energy_product}\)</span>
+中扰动项的体积积分，并应用分部积分公式和平衡方程，就可以转化为在边界
+<span class="math inline">\(\partial V\)</span> 的面积分：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:energy_fluc}
+  \begin{aligned}
+    \langle
+\boldsymbol{\sigma}^{\prime}:\boldsymbol{\varepsilon}^{\prime} \rangle
+    &amp;= \frac{1}{|V|}
+    \left( \int_{\partial V} \boldsymbol{\sigma}^{\prime} :
+(\boldsymbol{\mathsf{u}}^{\prime}\otimes\boldsymbol{\mathsf{n}})
+\,\mathrm{d}S
+    - \int_{V} (\boldsymbol{\sigma}^{\prime}\cdot\nabla) \cdot
+\boldsymbol{\mathsf{u}}^{\prime} \,\mathrm{d}V
+    \right) \\
+    &amp;= \frac{1}{|V|}
+    \int_{\partial V} \boldsymbol{\sigma}^{\prime} :
+(\boldsymbol{\mathsf{u}}^{\prime}\otimes\boldsymbol{\mathsf{n}})
+\,\mathrm{d}S.
+  \end{aligned}
+\end{equation}
+\]</span></p>
+<p>注意到在推导式 <span
+class="math inline">\(\eqref{eq:energy_product}\)</span> 和式 <span
+class="math inline">\(\eqref{eq:energy_fluc}\)</span>
+时，没有引入额外的假设，也即对任何区域 <span
+class="math inline">\(V\)</span> 都是成立的。联立式 <span
+class="math inline">\(\eqref{eq:hm_condition}\)</span> 和式 <span
+class="math inline">\(\eqref{eq:energy_product}\)</span>，就可以得到另一个<strong>与
+Hill–Mandel 等价的表述——边界处扰动场的积分等于零</strong>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:zero_fluc}
+  \langle \boldsymbol{\sigma}^{\prime}:\boldsymbol{\varepsilon}^{\prime}
+\rangle
+  = \frac{1}{|V|}
+  \int_{\partial V} \boldsymbol{\mathsf{u}}^{\prime} \cdot
+\boldsymbol{\mathsf{t}}^{\prime} \,\mathrm{d}S
+  = 0, \quad \text{where} \quad \boldsymbol{\mathsf{t}}^{\prime}
+\triangleq \boldsymbol{\sigma}^{\prime}\cdot\boldsymbol{\mathsf{n}}.
+\end{equation}
+\]</span></p>
+<p>当区域 <span class="math inline">\(V\)</span>
+体积趋于无穷大时，根据遍历性假设，式 <span
+class="math inline">\(\eqref{eq:hm_condition}\)</span> 或式 <span
+class="math inline">\(\eqref{eq:zero_fluc}\)</span>
+自然满足。但对有限体积的 RVE 或
+UC，只有<strong>限制施加边界条件的类型</strong>，才能自动满足式 <span
+class="math inline">\(\eqref{eq:hm_condition}\)</span> 或式 <span
+class="math inline">\(\eqref{eq:zero_fluc}\)</span>。需要强调的是，Hill–Mandel
+条件 <span
+class="math inline">\(\eqref{eq:hm_condition}\)</span>，或者式 <span
+class="math inline">\(\eqref{eq:zero_fluc}\)</span>
+给出的条件，是<strong>所有合法均质化问题必须要满足的前提条件</strong>。常见能够自动满足
+Hill–Mandel 条件的边界条件类型如下：</p>
+<h2 id="线性位移边界条件">线性位移边界条件</h2>
+<p>RVE 的边界类型为位移边界条件，满足</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{u}}|_{\partial V} = \boldsymbol{\varepsilon}_{0}
+\cdot \boldsymbol{\mathsf{x}}, \quad \boldsymbol{\mathsf{x}} \in
+\partial V,
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span>
+是指定的应变值。若区域 <span class="math inline">\(V\)</span>
+内是均质材料，那么在该边界条件下，将在区域 <span
+class="math inline">\(V\)</span> 得到一个取值为 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span>
+的常值应变场。此时位移场在边界处的扰动恒等于零，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\prime}|_{\partial V}
+\equiv \boldsymbol{\mathsf{0}}\)</span>，因此式 <span
+class="math inline">\(\eqref{eq:zero_fluc}\)</span>
+中积分项恒等于零，所以满足 Hill–Mandel
+条件。同时，由散度定理可直接验证单胞平均应变为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \langle \boldsymbol{\varepsilon} \rangle
+  &amp;= \frac{1}{|V|} \int_{\partial V} \frac{1}{2} \big(
+\boldsymbol{\mathsf{u}} \otimes \boldsymbol{\mathsf{n}} +
+\boldsymbol{\mathsf{n}} \otimes \boldsymbol{\mathsf{u}} \big)
+\,\mathrm{d}S \\
+  &amp;= \frac{1}{|V|} \int_{V} \boldsymbol{\varepsilon}_{0}
+\,\mathrm{d}V
+  = \boldsymbol{\varepsilon}_{0}.
+\end{aligned}
+\]</span></p>
+<h2 id="均匀应力边界条件">均匀应力边界条件</h2>
+<p>RVE 的边界类型为力边界条件，满足</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{t}}|_{\partial V} = \boldsymbol{\sigma}_{0} \cdot
+\boldsymbol{\mathsf{n}},
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+是边界处的外法向量，<span
+class="math inline">\(\boldsymbol{\sigma}_{0}\)</span>
+是指定的应力值。若区域 <span class="math inline">\(V\)</span>
+内是均质材料，那么在该边界条件下，将在区域 <span
+class="math inline">\(V\)</span> 得到一个取值为 <span
+class="math inline">\(\boldsymbol{\sigma}_{0}\)</span>
+的常值应力场。与线性位移边界条件的证明类似，此时面力扰动项 <span
+class="math inline">\(\boldsymbol{\mathsf{t}}^{\prime}\)</span>
+在边界处恒等于零，所以同样满足 Hill–Mandel 条件。</p>
+<h2 id="周期性边界约束条件">周期性边界（约束）条件</h2>
+<p>严格来讲，周期性边界条件提供的是待求解量在边界处的约束方程，不属于标准的
+Dirichlet 或 Neumann 边界条件（其有限元数值实现可参考 <a
+href="../fem/应用主从节点法施加多点约束.md">应用主从节点法施加多点约束</a>）。施加周期性边界条件要求单胞
+<span class="math inline">\(\Theta\)</span>
+能在空间中密铺，因此一般设置单胞形状为长方体。此时，单胞在边界处有两个相对的点，分别记为
+<span class="math inline">\(\boldsymbol{\mathsf{x}}^{-}\)</span> 和
+<span
+class="math inline">\(\boldsymbol{\mathsf{x}}^{+}\)</span>，在周期性边界意义下实为同一个映射点。周期性边界条件要求，在相对点处位移场扰动项相等：</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{u}}^{\prime}(\boldsymbol{\mathsf{x}}^{-})
+= \boldsymbol{\mathsf{u}}^{\prime}(\boldsymbol{\mathsf{x}}^{+}), \quad
+\boldsymbol{\mathsf{x}}^{\pm} \in \partial \Theta^{\pm}.
+\]</span></p>
+<p>如果单胞边界处不包含材料相之间的界面，那么位移扰动项在边界处一阶导数连续，因此应变场和应力场同样满足周期性边界条件的要求：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \boldsymbol{\varepsilon}(\boldsymbol{\mathsf{x}}^{-})
+  = \boldsymbol{\varepsilon}(\boldsymbol{\mathsf{x}}^{+}), \quad
+\text{and} \quad
+  \boldsymbol{\sigma}(\boldsymbol{\mathsf{x}}^{-})
+  = \boldsymbol{\sigma}(\boldsymbol{\mathsf{x}}^{+}), \\
+  \boldsymbol{\mathsf{x}}^{\pm} \in \partial \Theta^{\pm}.
+\end{gathered}
+\]</span></p>
+<p>周期性边界条件同样满足 Hill–Mandel
+条件。这是因为同一点在相对面处外法向量满足 <span
+class="math inline">\(\boldsymbol{\mathsf{n}}^{+} =
+-\boldsymbol{\mathsf{n}}^{-}\)</span>，又因为应力场满足周期性边界条件，所以
+<span class="math inline">\(\boldsymbol{\mathsf{t}}^{\prime +} =
+\boldsymbol{\sigma}^{\prime +}\cdot\boldsymbol{\mathsf{n}}^{+} =
+-\boldsymbol{\sigma}^{\prime -}\cdot\boldsymbol{\mathsf{n}}^{-} =
+-\boldsymbol{\mathsf{t}}^{\prime
+-}\)</span>，而位移扰动项同样满足周期性边界条件，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\prime
++}=\boldsymbol{\mathsf{u}}^{\prime
+-}=\boldsymbol{\mathsf{u}}^{\prime}\)</span>。因此，如果将单胞的边界拆分为
+<span class="math inline">\(\partial \Theta^{+}\)</span> 和 <span
+class="math inline">\(\partial \Theta^{-}\)</span>，并将式 <span
+class="math inline">\(\eqref{eq:zero_fluc}\)</span> 中积分等价转换到在
+<span class="math inline">\(\partial \Theta^{+}\)</span>
+上的积分，就得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \langle \boldsymbol{\sigma}^{\prime}:\boldsymbol{\varepsilon}^{\prime}
+\rangle
+  &amp;= \frac{1}{|V|} \int_{\partial \Theta^{+}}
+\boldsymbol{\mathsf{u}}^{\prime +} \cdot \boldsymbol{\mathsf{t}}^{\prime
++} \,\mathrm{d}\Gamma
+  + \frac{1}{|V|} \int_{\partial \Theta^{-}}
+\boldsymbol{\mathsf{u}}^{\prime -} \cdot \boldsymbol{\mathsf{t}}^{\prime
+-} \,\mathrm{d}\Gamma \\
+  &amp;= \frac{1}{|V|} \int_{\partial \Theta^{+}}
+\boldsymbol{\mathsf{u}}^{\prime} \cdot (\boldsymbol{\mathsf{t}}^{\prime
++} + \boldsymbol{\mathsf{t}}^{\prime -}) \,\mathrm{d}\Gamma
+  = 0.
+\end{aligned}
+\]</span></p>
+<p>此外，当需要通过周期性边界条件在长方体单胞上施加指定宏观应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{0}\)</span>
+时，要求相对面（分别记作 <span class="math inline">\(i+\)</span>、<span
+class="math inline">\(i-\)</span>，<span
+class="math inline">\(i=1,2,3\)</span>）之间的位移差值满足</p>
+<p><span class="math display">\[
+\boldsymbol{\mathsf{u}}^{i+} - \boldsymbol{\mathsf{u}}^{i-}
+= \boldsymbol{\mathsf{u}}^{i} - \boldsymbol{\mathsf{u}}^{o}
+= \boldsymbol{\varepsilon}_{0} \cdot \boldsymbol{\mathsf{y}}^{i},
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{i+}\)</span>、<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{i-}\)</span>
+分别表示相对面上任意主从节点对的位移，<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{i}\)</span> 表示参考方向
+<span class="math inline">\(i\)</span> 的参考点位移，<span
+class="math inline">\(\boldsymbol{\mathsf{y}}^{i}\)</span> 表示参考点
+<span class="math inline">\(i\)</span> 相对原点 <span
+class="math inline">\(o\)</span> 的位置矢量（即 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}^{i} =
+l_{i}\boldsymbol{\mathsf{e}}_{i}\)</span>，<span
+class="math inline">\(l_{i}\)</span> 为单胞在方向 <span
+class="math inline">\(i\)</span> 上的边长），<span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{o}\)</span>
+为原点的位移。将位移分解为 <span
+class="math inline">\(\boldsymbol{\mathsf{u}} =
+\boldsymbol{\varepsilon}_{0}\cdot\boldsymbol{\mathsf{x}} +
+\boldsymbol{\mathsf{u}}^{\prime}\)</span>，由 <span
+class="math inline">\(\boldsymbol{\mathsf{u}}^{\prime i+} =
+\boldsymbol{\mathsf{u}}^{\prime i-}\)</span>
+及散度定理可得单胞体平均应变满足</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \langle \boldsymbol{\varepsilon} \rangle
+  &amp;= \frac{1}{|\Theta|} \int_{\partial\Theta} \frac{1}{2} \big(
+\boldsymbol{\mathsf{u}} \otimes \boldsymbol{\mathsf{n}} +
+\boldsymbol{\mathsf{n}} \otimes \boldsymbol{\mathsf{u}} \big)
+\,\mathrm{d}\Gamma \\
+  &amp;= \boldsymbol{\varepsilon}_{0} + \frac{1}{|\Theta|}
+\sum_{i=1}^{3} \int_{\partial\Theta^{i+}} \frac{1}{2} \Big[
+    (\boldsymbol{\mathsf{u}}^{\prime i+} -
+\boldsymbol{\mathsf{u}}^{\prime i-}) \otimes
+\boldsymbol{\mathsf{n}}^{i+} \\
+  &amp;\qquad\qquad\qquad\qquad\qquad
+    + \boldsymbol{\mathsf{n}}^{i+} \otimes
+(\boldsymbol{\mathsf{u}}^{\prime i+} - \boldsymbol{\mathsf{u}}^{\prime
+i-})
+  \Big] \,\mathrm{d}\Gamma \\
+  &amp;= \boldsymbol{\varepsilon}_{0}.
+\end{aligned}
+\]</span></p>
+<h2 id="混合边界条件">混合边界条件</h2>
+<p>当非均质材料在宏观尺度中是铺层结构，单胞尺寸远小于铺层平面大小，但接近于铺层厚度。此时如果设置单胞边界全部是周期性边界条件是值得商榷的，尤其在涉及材料非线性时，细观尺度边界条件的错配将在宏观尺度进一步放大。一般可采用如下混合边界条件，单胞边界可以是线性位移
+<span class="math inline">\(\partial
+\Theta_{\mathtt{u}}\)</span>，均匀应力 <span
+class="math inline">\(\partial \Theta_{\mathtt{t}}\)</span>
+和周期性边界条件 <span class="math inline">\(\partial
+\Theta_{\mathtt{per}}\)</span> 的组合：</p>
+<p><span class="math display">\[
+\begin{gathered}
+  \partial \Theta = \partial \Theta_{\mathtt{u}} \cup \partial
+\Theta_{\mathtt{t}} \cup \partial \Theta_{\mathtt{per}}, \\
+  \partial \Theta_{\mathtt{u}} \cap \partial \Theta_{\mathtt{t}}
+  = \partial \Theta_{\mathtt{u}} \cap \partial \Theta_{\mathtt{per}}
+  = \partial \Theta_{\mathtt{t}} \cap \partial \Theta_{\mathtt{per}} =
+\varnothing.
+\end{gathered}
+\]</span></p>
+<p>容易通过式 <span class="math inline">\(\eqref{eq:zero_fluc}\)</span>
+验证，该混合边界条件同样满足 Hill–Mandel
+条件。需注意，在设置如上混合边界条件之后，单胞的材料坐标系应与宏观尺度材料坐标系保持一致。除此之外，还有两类混合边界条件：</p>
+<ol type="1">
+<li>在边界处分量属于不同的边界条件类型，例如拉伸实验中，沿拉伸方向可看作位移边界条件，在该分量之外的其它分量是力边界条件。</li>
+<li>RVE 或单胞嵌入在一个弹性基体当中。</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6/" rel="tag"># 细观力学</a>
+              <a href="/tags/%E8%AE%A1%E7%AE%97%E5%9D%87%E8%B4%A8%E5%8C%96/" rel="tag"># 计算均质化</a>
+              <a href="/tags/Hill-Mandel-%E6%9D%A1%E4%BB%B6/" rel="tag"># Hill--Mandel 条件</a>
+              <a href="/tags/%E5%91%A8%E6%9C%9F%E6%80%A7%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6/" rel="tag"># 周期性边界条件</a>
+              <a href="/tags/%E7%BA%BF%E6%80%A7%E4%BD%8D%E7%A7%BB%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6/" rel="tag"># 线性位移边界条件</a>
+              <a href="/tags/%E5%9D%87%E5%8C%80%E5%BA%94%E5%8A%9B%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6/" rel="tag"># 均匀应力边界条件</a>
+              <a href="/tags/%E6%B7%B7%E5%90%88%E8%BE%B9%E7%95%8C%E6%9D%A1%E4%BB%B6/" rel="tag"># 混合边界条件</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/continuum/%E5%BC%B9%E6%80%A7%E5%8A%9B%E5%AD%A6%E7%9A%84%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86/" rel="prev" title="弹性力学的变分原理">
+                  <i class="fa fa-angle-left"></i> 弹性力学的变分原理
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/roh/Levin-%E5%85%AC%E5%BC%8F%E7%9A%84%E6%8E%A8%E5%AF%BC/" rel="next" title="Levin 公式的推导">
+                  Levin 公式的推导 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

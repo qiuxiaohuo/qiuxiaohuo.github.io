@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+<meta property="og:type" content="website">
+<meta property="og:title" content="邱小伙的博客">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/page/4/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="力学">
+<meta property="article:tag" content="应用数学">
+<meta property="article:tag" content="计算固体力学">
+<meta property="article:tag" content="计算均质化">
+<meta property="article:tag" content="读书和观影笔记">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/page/4/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":true,"isPost":false,"lang":"zh-CN","comments":"","permalink":"","path":"page/4/index.html","title":""}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/page/4/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <h1 class="site-title">邱小伙的博客</h1>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/" class="post-title-link" itemprop="url">力学中常用的能量原理</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-10-30 17:01:58" itemprop="dateCreated datePublished" datetime="2025-10-30T17:01:58+08:00">2025-10-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这篇文档整理了力学中常用的能量原理在三维空间小变形问题背景下的一般性表述，包含（1）容许空间的概念，（2）虚功（虚位移/虚应力）原理，以及限制在弹性问题背景下的（3）最小势能和最小余能原理，（4）Clapeyron
+定理，和（5）Betti
+互易定理。为使得这篇文档不会变得过分冗长，作者默认读者熟悉基本的变分概念和变分的计算方法，只给出能量原理的推导过程，没有给出具体的应用实例。本文内容主要参考了
+Reddy 的 <em>Energy Principles and Variational Methods in Applied
+Mechanics</em> 与 Dvorak 的 <em>Micromechanics of Composite
+Materials</em>。</p>
+<h2 id="容许空间">容许空间</h2>
+<p>首先，这些原理的问题背景是区域 <span class="math inline">\(\Omega\)</span> 上的边值问题（boundary value
+problem, BVP）。其边界条件为力边界和位移边界的组合，<span class="math inline">\(\partial \Omega = \partial \Omega_{t} \cup
+\partial \Omega_{u}\)</span>，位移边界条件为 <span class="math inline">\(\boldsymbol{\mathsf{u} } = \boldsymbol{\mathsf{u}
+}_{0}\)</span>，力边界条件为 <span class="math inline">\(\boldsymbol{\mathsf{t} } = \boldsymbol{\sigma}
+\cdot \boldsymbol{\mathsf{n}
+}\)</span>。区域内满足平衡方程和边界条件：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} \cdot \nabla + \boldsymbol{\mathsf{f} } =
+\boldsymbol{\mathsf{0} }, \quad
+\boldsymbol{\sigma} \cdot \boldsymbol{\mathsf{n} } =
+\boldsymbol{\mathsf{t} }_{0} \ \text{at} \ \partial \Omega_{t}, \quad
+\boldsymbol{\mathsf{u} } = \boldsymbol{\mathsf{u} }_{0} \ \text{at} \
+\partial \Omega_{u}.
+\]</span></p>
+<p>应变场满足协调方程：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/continuum/%E5%8A%9B%E5%AD%A6%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E8%83%BD%E9%87%8F%E5%8E%9F%E7%90%86/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/functional/%E5%8F%98%E5%88%86%E4%B8%8E%E5%BE%AE%E5%88%86%E6%B3%95%E5%88%99%E5%BD%A2%E5%BC%8F%E4%B8%80%E8%87%B4%E6%80%A7%E7%9A%84%E8%AF%B4%E6%98%8E/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/functional/%E5%8F%98%E5%88%86%E4%B8%8E%E5%BE%AE%E5%88%86%E6%B3%95%E5%88%99%E5%BD%A2%E5%BC%8F%E4%B8%80%E8%87%B4%E6%80%A7%E7%9A%84%E8%AF%B4%E6%98%8E/" class="post-title-link" itemprop="url">变分与微分法则形式一致性的说明</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-10-30 17:00:49" itemprop="dateCreated datePublished" datetime="2025-10-30T17:00:49+08:00">2025-10-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:05:25" itemprop="dateModified" datetime="2026-12-12T12:05:25+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E5%92%8C%E5%8F%98%E5%88%86/" itemprop="url" rel="index"><span itemprop="name">泛函分析和变分</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>这篇文章旨在解释为什么在计算变分时，在形式上与计算微分是如此相似。这需要在符号以及符号遵循的规则之外，理解微分或变分究竟是什么。如果将一阶微分或变分解释成各自对偶空间中的线性泛函，那么就可以通过线性泛函的运算规律，说明为什么微分和变分运算在形式上是一致的。</p>
+<h2 id="一阶变分的重定义">一阶变分的重定义</h2>
+<p>对如下泛函</p>
+<p><span class="math display">\[
+\begin{equation}
+  \Pi(\boldsymbol{\mathsf{u} }) = \int_{\Omega} F(\boldsymbol{\mathsf{x}
+}, \boldsymbol{\mathsf{u} }, \nabla \boldsymbol{\mathsf{u} })
+\,\mathrm{d}V, \quad
+  \boldsymbol{\mathsf{u} } \in \mathscr{V}, \quad
+  \mathscr{V} = \{ \boldsymbol{\mathsf{v} } \mid \boldsymbol{\mathsf{v}
+} \in H^{1},\ \boldsymbol{\mathsf{v} }|_{\partial \Omega_{u} } =
+\boldsymbol{\mathsf{v} }_{0} \},
+  \label{eq:functional_def}
+\end{equation}
+\]</span></p>
+<p>其关于 <span class="math inline">\(\boldsymbol{\eta}\)</span> 的
+Gâteaux 导数等于</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/functional/%E5%8F%98%E5%88%86%E4%B8%8E%E5%BE%AE%E5%88%86%E6%B3%95%E5%88%99%E5%BD%A2%E5%BC%8F%E4%B8%80%E8%87%B4%E6%80%A7%E7%9A%84%E8%AF%B4%E6%98%8E/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/" class="post-title-link" itemprop="url">应用主从节点法施加多点约束</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-10-30 14:54:39" itemprop="dateCreated datePublished" datetime="2025-10-30T14:54:39+08:00">2025-10-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:16:12" itemprop="dateModified" datetime="2026-12-12T12:16:12+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E6%9C%89%E9%99%90%E5%85%83%E6%96%B9%E6%B3%95/" itemprop="url" rel="index"><span itemprop="name">有限元方法</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文介绍有限元方法中施加多点约束的主从节点法原理，并以方形单胞周期性边界条件为例说明其自由度消元与刚度矩阵组装实现。</p>
+<p>有限元离散后，要求节点处内力与外力平衡，即 <span class="math inline">\(\mathbf{f}^{\mathtt{int} } =
+\mathbf{f}^{\mathtt{ext} }\)</span>。其中，内力可由刚度矩阵 <span class="math inline">\(\mathbf{K}\)</span> 和节点自由度列阵 <span class="math inline">\(\mathbf{d}\)</span>
+给出，最终得到离散后的平衡方程：</p>
+<p><span class="math display">\[
+\begin{equation}
+  \mathbf{K} \mathbf{d} = \mathbf{f}^{\mathtt{ext} }.
+\end{equation}
+\]</span></p>
+<p>除平衡方程之外，节点之间一般还需满足若干运动学约束：</p>
+<p><span class="math display">\[
+F_{k}(\mathbf{d}_{a}, \ldots) = \mathbf{0}, \quad k = 1, \ldots
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/fem/%E5%BA%94%E7%94%A8%E4%B8%BB%E4%BB%8E%E8%8A%82%E7%82%B9%E6%B3%95%E6%96%BD%E5%8A%A0%E5%A4%9A%E7%82%B9%E7%BA%A6%E6%9D%9F/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/lang/%E6%97%A5%E8%AF%AD%E5%B8%B8%E7%94%A8%E8%AF%AD/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/lang/%E6%97%A5%E8%AF%AD%E5%B8%B8%E7%94%A8%E8%AF%AD/" class="post-title-link" itemprop="url">日语常用语</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-10-30 14:50:03" itemprop="dateCreated datePublished" datetime="2025-10-30T14:50:03+08:00">2025-10-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:45" itemprop="dateModified" datetime="2026-12-12T12:24:45+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0/" itemprop="url" rel="index"><span itemprop="name">语言学习</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文按使用场景整理了日语日常寒暄与高频表达（含罗马音与中文释义），适合作为入门口语速查笔记。</p>
+<h2 id="打招呼用">打招呼用</h2>
+
+<h2 id="可能听到的寒暄或问句">可能听到的寒暄或问句</h2>
+
+<h2 id="出行">出行</h2>
+
+<h2 id="表示听不懂">表示听不懂</h2>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/lang/%E6%97%A5%E8%AF%AD%E5%B8%B8%E7%94%A8%E8%AF%AD/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E4%BD%BF%E7%94%A8%E7%89%A9%E8%B4%A8%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/continuum/%E4%BD%BF%E7%94%A8%E7%89%A9%E8%B4%A8%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" class="post-title-link" itemprop="url">使用物质坐标描述的守恒方程</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-08-04 11:07:59" itemprop="dateCreated datePublished" datetime="2024-08-04T11:07:59+08:00">2024-08-04</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>空间坐标下的守恒方程可通过输运定理获得，而物质坐标下的守恒方程则通过积分参数变换的方式获得。因此在本文中，首先陈述微元在不同参数表示下的变换关系，然后再根据空间坐标下的守恒方程，通过参数变换，得到物质坐标下的守恒方程。</p>
+<h2 id="微元的参数变换关系">微元的参数变换关系</h2>
+<p>以下分别给出线微元、体微元和面微元的参数变换关系。<strong>线微元</strong>可通过变形梯度得到：</p>
+<p><span class="math display">\[
+\boxed{
+\mathrm{d}\boldsymbol{\mathsf{x} } = \boldsymbol{F} \cdot
+\mathrm{d}\boldsymbol{\mathsf{X} }, \quad \text{or} \quad
+\mathrm{d}\boldsymbol{\mathsf{X} } = \boldsymbol{F}^{-1} \cdot
+\mathrm{d}\boldsymbol{\mathsf{x} }
+}
+\tag{1}
+\]</span></p>
+<p>线微元建立起参数 <span class="math inline">\(\boldsymbol{\mathsf{X} }
+\leftrightarrow \boldsymbol{\mathsf{x} }\)</span> 邻域的仿射变换关系
+<span class="math inline">\(\boldsymbol{F}\)</span>。对于仿射变换，<strong>体微元</strong>通过
+<span class="math inline">\(\boldsymbol{F}\)</span> 的行列式相关联，定义
+<span class="math inline">\(J \triangleq \det
+\boldsymbol{F}\)</span>，那么</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/continuum/%E4%BD%BF%E7%94%A8%E7%89%A9%E8%B4%A8%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/linalg/%E7%9F%A9%E9%98%B5%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/linalg/%E7%9F%A9%E9%98%B5%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5/" class="post-title-link" itemprop="url">矩阵行列式的相关概念</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-08-03 11:02:02" itemprop="dateCreated datePublished" datetime="2024-08-03T11:02:02+08:00">2024-08-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:03:52" itemprop="dateModified" datetime="2026-12-12T12:03:52+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E7%9F%A9%E9%98%B5%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">线性代数与矩阵分析</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文梳理矩阵行列式的若干核心概念与性质，包括余子式、代数余子式、伴随矩阵、克莱默（Cramer）法则的证明，以及特征多项式首两项系数与小扰动行列式的渐近展开。</p>
+<p>对于 <span class="math inline">\(n\)</span> 阶行列式 <span class="math inline">\(|\mathbf{A}|\)</span>，去掉第 <span class="math inline">\(i\)</span> 行和第 <span class="math inline">\(j\)</span> 列得到的 <span class="math inline">\(n
+- 1\)</span> 阶行列式记作<strong>余子式</strong> <span class="math inline">\(c_{ij}\)</span>，行列式 <span class="math inline">\(|\mathbf{A}|\)</span>
+的<strong>代数余子式</strong>定义为：</p>
+<p><span class="math display">\[
+m_{ij} \triangleq (-1)^{i+j} c_{ij}
+\]</span></p>
+<p>行列式可以按行或按列展开为低阶行列式的线性组合：</p>
+<p><span class="math display">\[
+|\mathbf{A}| = \sum_{i=1}^{n} a_{ij} m_{ij} = \sum_{j=1}^{n} a_{ij}
+m_{ij}
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/linalg/%E7%9F%A9%E9%98%B5%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E4%BD%BF%E7%94%A8%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/continuum/%E4%BD%BF%E7%94%A8%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/" class="post-title-link" itemprop="url">使用空间坐标描述的守恒方程</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-08-02 20:27:41" itemprop="dateCreated datePublished" datetime="2024-08-02T20:27:41+08:00">2024-08-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文在空间（Euler）描述下，基于控制体方法逐一推导连续介质力学中的质量守恒、动量守恒、角动量守恒与能量守恒方程，并由动量平衡方程引出虚功原理。</p>
+<h2 id="质量守恒">质量守恒</h2>
+<p>考虑空间坐标下的控制体 <span class="math inline">\(V\)</span>，在
+<span class="math inline">\(\delta t\)</span> 时间内，流出控制体 <span class="math inline">\(V\)</span> 的质量为</p>
+<p><span class="math display">\[
+\mathrm{d}m = \delta t \int_{\partial V} \rho \boldsymbol{\mathsf{v} }
+\cdot \boldsymbol{\mathsf{n} } \,\mathrm{d}S + \mathcal{O}(\delta
+t^{2}).
+\]</span></p>
+<p>控制体在 <span class="math inline">\(t + \delta t\)</span>
+时刻的质量为</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/continuum/%E4%BD%BF%E7%94%A8%E7%A9%BA%E9%97%B4%E5%9D%90%E6%A0%87%E6%8F%8F%E8%BF%B0%E7%9A%84%E5%AE%88%E6%81%92%E6%96%B9%E7%A8%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/" class="post-title-link" itemprop="url">张量场的积分定理</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-07-19 11:02:02" itemprop="dateCreated datePublished" datetime="2024-07-19T11:02:02+08:00">2024-07-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:15:13" itemprop="dateModified" datetime="2026-12-12T12:15:13+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">连续介质力学</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>首先，先定义梯度、散度和旋度的概念，并特别强调对于高阶张量的定义，这将规范所使用的数学记号。然后，以二维空间为例，引出散度定理、Stokes
+公式和 Gauss 公式。最后，再给出一般的张量场中这三种公式的形式。</p>
+<h2 id="梯度散度和旋度">梯度、散度和旋度</h2>
+<p>引入记号 <span class="math inline">\(\nabla\)</span>、<span class="math inline">\(\nabla \cdot\)</span>、<span class="math inline">\(\nabla
+\times\)</span>，分别表示梯度、散度和旋度。首先介绍这三种运算最简单的情况，然后再推广到一般的张量空间当中。</p>
+<p>对标量场的梯度运算，得到的是一个向量场：</p>
+<p><span class="math display">\[
+\nabla \phi = \frac{\partial \phi}{\partial x_{i} }
+\boldsymbol{\mathsf{e} }_{i}.
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/mech/continuum/%E5%BC%A0%E9%87%8F%E5%9C%BA%E7%9A%84%E7%A7%AF%E5%88%86%E5%AE%9A%E7%90%86/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/fourier/Fourier-%E5%8F%98%E6%8D%A2%E5%92%8C%E9%80%86%E5%8F%98%E6%8D%A2%E5%85%AC%E5%BC%8F%E7%B3%BB%E6%95%B0%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/fourier/Fourier-%E5%8F%98%E6%8D%A2%E5%92%8C%E9%80%86%E5%8F%98%E6%8D%A2%E5%85%AC%E5%BC%8F%E7%B3%BB%E6%95%B0%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7/" class="post-title-link" itemprop="url">Fourier 变换和逆变换公式系数的一致性</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-27 10:19:28" itemprop="dateCreated datePublished" datetime="2024-06-27T10:19:28+08:00">2024-06-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:05:05" itemprop="dateModified" datetime="2026-12-12T12:05:05+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/Fourier-%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">Fourier 分析</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>在不同数学文章中，使用的 Fourier
+变换可能会在积分前的系数或积分项的指数上有所差异，但是 Fourier
+逆变换公式必须与定义的变换公式保持<strong>一致</strong>，才能满足
+Fourier 逆定理。这篇文档希望给出具有 Fourier
+变换和逆变换公式一致性的系数所满足的约束关系，减小在遇到不同的 Fourier
+变换定义时的困扰。</p>
+<p>首先先确定一种 Fourier
+变换方式，之后再通过积分变换得到其它定义下的变换公式。定义在 <span class="math inline">\(\mathbb{R}^{d}\)</span> 空间中，并满足 Fourier
+逆定理的一种变换方式如下：</p>
+<p><span class="math display">\[
+\begin{gathered}
+\hat{f}(\xi) = \mathcal{F} \circ f(\xi) \triangleq \int_{\mathbb{R}^{d}
+} f(x) e^{-i 2\pi x \cdot \xi}\,\mathrm{d}x, \\
+f(x) = \mathcal{F}^{-1} \circ \mathcal{F} \circ f(x) =
+\int_{\mathbb{R}^{d} } \hat{f}(\xi) e^{i 2\pi x \cdot
+\xi}\,\mathrm{d}\xi.
+\end{gathered}
+\]</span></p>
+<p>引入待定系数 <span class="math inline">\(a\)</span> 和 <span class="math inline">\(b\)</span>，给出另一种 Fourier 变换的定义 <span class="math inline">\(\tilde{\mathcal{F} }\)</span> 为</p>
+<p><span class="math display">\[
+\tilde{\mathcal{F} } \circ f(\xi) \triangleq b \int_{\mathbb{R}^{d} }
+f(x) e^{-i 2\pi a x \cdot \xi}\,\mathrm{d}x = b \hat{f}(a\xi),
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/fourier/Fourier-%E5%8F%98%E6%8D%A2%E5%92%8C%E9%80%86%E5%8F%98%E6%8D%A2%E5%85%AC%E5%BC%8F%E7%B3%BB%E6%95%B0%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/lang/%E9%9F%A6%E4%BC%AF%E8%B0%88%E5%AD%A6%E8%80%85%E7%9A%84%E4%BA%BA%E6%A0%BC/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/lang/%E9%9F%A6%E4%BC%AF%E8%B0%88%E5%AD%A6%E8%80%85%E7%9A%84%E4%BA%BA%E6%A0%BC/" class="post-title-link" itemprop="url">韦伯谈学者的人格</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-26 13:21:27" itemprop="dateCreated datePublished" datetime="2024-06-26T13:21:27+08:00">2024-06-26</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:51" itemprop="dateModified" datetime="2026-12-12T12:24:51+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%A4%96%E8%AF%AD/" itemprop="url" rel="index"><span itemprop="name">外语</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>看到马克斯·韦伯在《学术作为一种志业》（<em>Wissenschaft als
+Beruf</em>）中关于个性（Persönlichkeit）和体验（Erleben）的论述，深得我心，因此找来德语原文与不同中文译本对照阅读。</p>
+<h2 id="德语原文">德语原文</h2>
+<p>原文未分段，以下为了对照阅读的方便分成三段：</p>
+<div class="note default"><p>Nun: ob jemand wissenschaftliche Eingebungen hat, das hängt ab von
+uns verborgenen Schicksalen, außerdem aber von „Gabe“. Nicht zuletzt auf
+Grund jener zweifellosen Wahrheit hat nun eine ganz begreiflicherweise
+gerade bei der Jugend sehr populäre Einstellung sich in den Dienst
+einiger Götzen gestellt, deren Kult wir heute an allen Straßenecken und
+in allen Zeitschriften sich breit machen finden. Jene Götzen sind: die
+„Persönlichkeit“ und das „Erleben“. Beide sind eng verbunden: die
+Vorstellung herrscht, das letztere mache die erstere aus und gehöre zu
+ihr. Man quält sich ab, zu „erleben“, – denn das gehört ja zur
+standesgemäßen Lebensführung einer Persönlichkeit –, und gelingt es
+nicht, dann muß man wenigstens so tun, als habe man diese Gnadengabe.
+Früher nannte man dieses „Erlebnis“ auf deutsch: „Sensation“. Und von
+dem, was „Persönlichkeit“ sei und bedeute, hatte man eine – ich glaube –
+zutreffendere Vorstellung.</p>
+<p>Verehrte Anwesende! „Persönlichkeit“ auf wissenschaftlichem Gebiet
+hat nur der, der rein der Sache dient. Und nicht nur auf
+wissenschaftlichem Gebiet ist es so. Wir kennen keinen großen Künstler,
+der je etwas anderes getan hätte, als seiner Sache und nur ihr zu
+dienen. Es hat sich, soweit seine Kunst in Betracht kommt, selbst bei
+einer Persönlichkeit vom Range Goethes gerächt, daß er sich die Freiheit
+nahm: sein „Leben“ zum Kunstwerk machen zu wollen. Aber mag man das
+bezweifeln, – jedenfalls muß man eben ein Goethe sein, um sich das
+überhaupt erlauben zu dürfen, und wenigstens das wird jeder zugeben:
+unbezahlt ist es auch bei jemand wie ihm, der alle Jahrtausende einmal
+erscheint, nicht geblieben.</p>
+<p>Auf dem Gebiet der Wissenschaft aber ist derjenige ganz gewiß keine
+„Persönlichkeit“, der als Impresario der Sache, der er sich hingeben
+sollte, mit auf die Bühne tritt, sich durch „Erleben“ legitimieren
+möchte und fragt: Wie beweise ich, daß ich etwas anderes bin als nur ein
+„Fachmann“, wie mache ich es, daß ich, in der Form oder in der Sache,
+etwas sage, das so noch keiner gesagt hat wie ich.</p>
+</div>
+<h2 id="冯克利译本">冯克利译本</h2>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/lang/%E9%9F%A6%E4%BC%AF%E8%B0%88%E5%AD%A6%E8%80%85%E7%9A%84%E4%BA%BA%E6%A0%BC/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/linalg/%E7%9F%A9%E9%98%B5%E6%8C%87%E6%95%B0%E8%AE%A1%E7%AE%97%E4%B8%BE%E4%BE%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/linalg/%E7%9F%A9%E9%98%B5%E6%8C%87%E6%95%B0%E8%AE%A1%E7%AE%97%E4%B8%BE%E4%BE%8B/" class="post-title-link" itemprop="url">矩阵指数计算举例</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-25 20:22:08" itemprop="dateCreated datePublished" datetime="2024-06-25T20:22:08+08:00">2024-06-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:04:28" itemprop="dateModified" datetime="2026-12-12T12:04:28+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E7%9F%A9%E9%98%B5%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">线性代数与矩阵分析</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文介绍矩阵指数的定义与常见计算方法，通过单位阵、对角阵、可对角化矩阵、幂零矩阵、反对称矩阵以及
+Jordan 块等典型算例展示 <span class="math inline">\(e^{\mathbf{A}t}\)</span>
+的求解过程，并进一步梳理一般矩阵的 Jordan 分解及变换矩阵 <span class="math inline">\(\mathbf{P}\)</span> 的构造方法。</p>
+<p>矩阵指数（Matrix Exponential）定义为幂级数：</p>
+<p><span class="math display">\[
+e^{\mathbf{A} } \triangleq \sum_{k=0}^{\infty} \frac{1}{k!}
+\mathbf{A}^{k}
+\]</span></p>
+<p>由于后续常需用矩阵指数表示常微分方程组的解，因此通常在上式中引入时间参数
+<span class="math inline">\(t\)</span>：</p>
+<p><span class="math display">\[
+e^{\mathbf{A}t} \triangleq \sum_{k=0}^{\infty} \frac{t^{k} }{k!}
+\mathbf{A}^{k}
+\]</span></p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/linalg/%E7%9F%A9%E9%98%B5%E6%8C%87%E6%95%B0%E8%AE%A1%E7%AE%97%E4%B8%BE%E4%BE%8B/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/linalg/%E7%9F%A9%E9%98%B5%E5%80%BC%E5%87%BD%E6%95%B0%E7%9A%84%E5%BE%AE%E5%88%86%E8%BF%90%E7%AE%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/linalg/%E7%9F%A9%E9%98%B5%E5%80%BC%E5%87%BD%E6%95%B0%E7%9A%84%E5%BE%AE%E5%88%86%E8%BF%90%E7%AE%97/" class="post-title-link" itemprop="url">矩阵值函数的微分运算</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-25 20:20:40" itemprop="dateCreated datePublished" datetime="2024-06-25T20:20:40+08:00">2024-06-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:04:28" itemprop="dateModified" datetime="2026-12-12T12:04:28+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E7%9F%A9%E9%98%B5%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">线性代数与矩阵分析</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文讨论矩阵值函数对单变量的微分运算，重点推导矩阵指数函数 <span class="math inline">\(e^{\mathbf{A}t}\)</span> 与矩阵行列式 <span class="math inline">\(\det \mathbf{A}(t)\)</span> 的导数公式（Jacobi
+公式与 Liouville 公式）。</p>
+<p>考虑矩阵值函数，其每个元素是关于 <span class="math inline">\(t\)</span> 的单变量函数：</p>
+<p><span class="math display">\[
+\mathbf{A}(t) = [a_{ij}(t)]
+\]</span></p>
+<p>对于 <span class="math inline">\(\mathbb{R} \to
+\mathbb{R}^{n}\)</span>
+的函数，几乎可以将单变量函数的微分运算直接平推，只要确定了范数度量 <span class="math inline">\(\|\cdot\|\)</span>（而从 <span class="math inline">\(\mathbb{R}^{m} \to \mathbb{R}^{n}\)</span>
+的多元向量函数就没有那么平凡）。</p>
+<p>首先考虑矩阵指数函数 <span class="math inline">\(e^{\mathbf{A}t}\)</span> 的微分：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/linalg/%E7%9F%A9%E9%98%B5%E5%80%BC%E5%87%BD%E6%95%B0%E7%9A%84%E5%BE%AE%E5%88%86%E8%BF%90%E7%AE%97/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/math/misc/Lagrange-%E4%B9%98%E5%AD%90%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/math/misc/Lagrange-%E4%B9%98%E5%AD%90%E6%B3%95/" class="post-title-link" itemprop="url">Lagrange 乘子法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-25 20:20:40" itemprop="dateCreated datePublished" datetime="2024-06-25T20:20:40+08:00">2024-06-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:04:46" itemprop="dateModified" datetime="2026-12-12T12:04:46+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">数学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%95%B0%E5%AD%A6/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%85%B6%E5%AE%83/" itemprop="url" rel="index"><span itemprop="name">数学基础与其它</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文推导 Lagrange
+乘子法与含约束优化问题的等价性。以双变量函数为例：</p>
+<p><span class="math display">\[
+Q(y_{1}, y_{2}): \mathbb{R}^{2} \to \mathbb{R}
+\]</span></p>
+<p>现在希望获取该函数的最小值，同时满足约束</p>
+<p><span class="math display">\[
+A(y_{1}, y_{2}) = 0
+\]</span></p>
+<p>最直接的思路是，通过约束方程 <span class="math inline">\(A\)</span>，用 <span class="math inline">\(y_{1}\)</span> 表示 <span class="math inline">\(y_{2}\)</span>，这样代入到目标函数 <span class="math inline">\(Q\)</span> 中，就得到关于 <span class="math inline">\(y_{1}\)</span> 的单变量函数：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/math/misc/Lagrange-%E4%B9%98%E5%AD%90%E6%B3%95/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/lang/%E5%BE%B7%E8%AF%AD%E8%AF%AD%E6%B3%95%E7%82%B9%E6%8B%BE%E7%A2%8E/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/lang/%E5%BE%B7%E8%AF%AD%E8%AF%AD%E6%B3%95%E7%82%B9%E6%8B%BE%E7%A2%8E/" class="post-title-link" itemprop="url">德语语法点拾碎</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-16 11:13:31" itemprop="dateCreated datePublished" datetime="2024-06-16T11:13:31+08:00">2024-06-16</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:33" itemprop="dateModified" datetime="2026-12-12T12:24:33+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%A4%96%E8%AF%AD/" itemprop="url" rel="index"><span itemprop="name">外语</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文零散记录了德语基础语法中的核心对照表与易混知识点，涵盖物主代词、人称代词格位变化等内容，方便日常速查。</p>
+<h2 id="物主代词和人称代词">物主代词和人称代词</h2>
+
+
+<p>物主代词除了要记住词干随人称的变化形式之外，还要注意词尾的变化，这与冠词的词尾变化是一样的。</p>
+<h2 id="不定代词-man-和-ein-">不定代词 man 和 ein-</h2>
+<p>不定代词 <code>man</code>
+类似于“人们”“人家”，虽然表示一群人的概念，但是动词变位仍是<strong>第三人称单数</strong>。<code>man</code>
+是有格的变化的：</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/lang/%E5%BE%B7%E8%AF%AD%E8%AF%AD%E6%B3%95%E7%82%B9%E6%8B%BE%E7%A2%8E/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/lang/%E5%BE%B7%E8%AF%AD%E5%8A%A8%E8%AF%8D%E7%9B%B8%E5%85%B3%E8%AF%AD%E6%B3%95%E7%82%B9/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/lang/%E5%BE%B7%E8%AF%AD%E5%8A%A8%E8%AF%8D%E7%9B%B8%E5%85%B3%E8%AF%AD%E6%B3%95%E7%82%B9/" class="post-title-link" itemprop="url">德语动词相关语法点</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-16 11:10:35" itemprop="dateCreated datePublished" datetime="2024-06-16T11:10:35+08:00">2024-06-16</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:29" itemprop="dateModified" datetime="2026-12-12T12:24:29+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%A4%96%E8%AF%AD/" itemprop="url" rel="index"><span itemprop="name">外语</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文汇总了德语学习中常见的动词支配规律与固定搭配，重点梳理支配第三格补足语的动词、双宾语动词、介词搭配及静态-动态动词对的典型例句。</p>
+<h2 id="加第三格补足语的常见动词">加第三格补足语的常见动词</h2>
+
+<p>这其中还有一类特殊的动词，是物作为主语，因此单独列出来：</p>
+
+<p>以及类似结构的常用表达方式：</p>
+<ul>
+<li>Es tut <strong>mir</strong> leid.</li>
+<li>Wie geht es <strong>Ihnen</strong>?</li>
+</ul>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/lang/%E5%BE%B7%E8%AF%AD%E5%8A%A8%E8%AF%8D%E7%9B%B8%E5%85%B3%E8%AF%AD%E6%B3%95%E7%82%B9/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/lang/%E5%BE%B7%E8%AF%AD%E4%B8%AD%E4%B8%8D%E8%A7%84%E5%88%99%E5%8A%A8%E8%AF%8D%E5%8F%98%E4%BD%8D%E5%88%86%E7%BB%84/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/lang/%E5%BE%B7%E8%AF%AD%E4%B8%AD%E4%B8%8D%E8%A7%84%E5%88%99%E5%8A%A8%E8%AF%8D%E5%8F%98%E4%BD%8D%E5%88%86%E7%BB%84/" class="post-title-link" itemprop="url">德语中不规则动词变位分组</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2024-06-16 11:06:45" itemprop="dateCreated datePublished" datetime="2024-06-16T11:06:45+08:00">2024-06-16</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-12 12:24:14" itemprop="dateModified" datetime="2026-12-12T12:24:14+08:00">2026-12-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%A4%96%E8%AF%AD/" itemprop="url" rel="index"><span itemprop="name">外语</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文整理了德语不规则动词（强变化动词）在过去时与过去分词中的人称词尾变化规律，并按元音交替模式将其归纳为七类，便于对比记忆。</p>
+<h2 id="不规则动词的过去时与过去分词词尾变化">不规则动词的过去时与过去分词词尾变化</h2>
+<p>在介绍不规则动词变位之前，首先介绍动词过去时与过去分词随人称的词尾变化。（第二）过去分词<strong>不会再随人称发生变换</strong>，但是现在时和过去时的动词词尾还是会随人称变化的，过去时的词尾变化一般为：</p>
+
+<p>现在时的词尾变化与过去时稍有不同，这体现在第一和第三人称单数情景。现在时第一人称单数（ich）词干后加
+<code>-e</code>，第三人称单数（er/sie/es）词干后加
+<code>-t</code>，而过去时的第一和第三人称单数词尾不加任何东西，这有些类似于情态动词的词尾变化（情态动词的现在时也是第一、第三人称单数词尾相同）。</p>
+<h2 id="不规则动词变位分组">不规则动词变位分组</h2>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/lang/%E5%BE%B7%E8%AF%AD%E4%B8%AD%E4%B8%8D%E8%A7%84%E5%88%99%E5%8A%A8%E8%AF%8D%E5%8F%98%E4%BD%8D%E5%88%86%E7%BB%84/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+  <nav class="pagination">
+    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/3/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/5/"><i class="fa fa-angle-right"></i></a>
+  </nav>
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

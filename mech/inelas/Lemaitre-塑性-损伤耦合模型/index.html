@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="这篇文档主要跟随 Lemaitre (1996)（见 A Course on Damage Mechanics）的第二、三章内容，在广义标准材料框架下，给出各向同性塑性–损伤耦合的本构方程。这篇文档首先给出该模型的 Helmholtz 自由能和耗散势，并展示塑性和损伤之间的耦合关系。最后着重介绍损伤变量的演化律。 状态方程 状态变量分成两类：驱动变量和内变量。与状态变量率功共轭的物理量称为热力学力">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lemaitre 塑性-损伤耦合模型">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/inelas/Lemaitre-%E5%A1%91%E6%80%A7-%E6%8D%9F%E4%BC%A4%E8%80%A6%E5%90%88%E6%A8%A1%E5%9E%8B/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="这篇文档主要跟随 Lemaitre (1996)（见 A Course on Damage Mechanics）的第二、三章内容，在广义标准材料框架下，给出各向同性塑性–损伤耦合的本构方程。这篇文档首先给出该模型的 Helmholtz 自由能和耗散势，并展示塑性和损伤之间的耦合关系。最后着重介绍损伤变量的演化律。 状态方程 状态变量分成两类：驱动变量和内变量。与状态变量率功共轭的物理量称为热力学力">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-15T06:13:09.000Z">
+<meta property="article:modified_time" content="2026-12-11T05:49:31.757Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="凸分析">
+<meta property="article:tag" content="广义标准材料">
+<meta property="article:tag" content="弹塑性">
+<meta property="article:tag" content="损伤">
+<meta property="article:tag" content="本构模型">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/inelas/Lemaitre-%E5%A1%91%E6%80%A7-%E6%8D%9F%E4%BC%A4%E8%80%A6%E5%90%88%E6%A8%A1%E5%9E%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/inelas/Lemaitre-%E5%A1%91%E6%80%A7-%E6%8D%9F%E4%BC%A4%E8%80%A6%E5%90%88%E6%A8%A1%E5%9E%8B/","path":"mech/inelas/Lemaitre-塑性-损伤耦合模型/","title":"Lemaitre 塑性-损伤耦合模型"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Lemaitre 塑性-损伤耦合模型 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/inelas/Lemaitre-%E5%A1%91%E6%80%A7-%E6%8D%9F%E4%BC%A4%E8%80%A6%E5%90%88%E6%A8%A1%E5%9E%8B/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8A%B6%E6%80%81%E6%96%B9%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">状态方程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%80%97%E6%95%A3%E5%8A%BF"><span class="nav-number">2.</span> <span class="nav-text">耗散势</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8D%9F%E4%BC%A4%E5%8F%98%E9%87%8F%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E9%A9%B1%E5%8A%A8%E5%8A%9B"><span class="nav-number">3.</span> <span class="nav-text">损伤变量的热力学驱动力</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8D%9F%E4%BC%A4%E6%BC%94%E5%8C%96%E7%9A%84%E7%BB%86%E8%A7%82%E5%8A%9B%E5%AD%A6%E6%9C%BA%E5%88%B6"><span class="nav-number">4.</span> <span class="nav-text">损伤演化的细观力学机制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%84%86%E6%80%A7%E6%8D%9F%E4%BC%A4"><span class="nav-number">4.1.</span> <span class="nav-text">脆性损伤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%B6%E6%80%A7%E6%8D%9F%E4%BC%A4"><span class="nav-number">4.2.</span> <span class="nav-text">延性损伤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A3%82%E7%BA%B9%E9%97%AD%E5%90%88"><span class="nav-number">4.3.</span> <span class="nav-text">裂纹闭合</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8D%9F%E4%BC%A4%E5%8F%98%E9%87%8F%E6%BC%94%E5%8C%96%E6%96%B9%E7%A8%8B"><span class="nav-number">5.</span> <span class="nav-text">损伤变量演化方程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95%E5%A1%91%E6%80%A7%E6%9C%AC%E6%9E%84%E7%9A%84%E5%B1%88%E6%9C%8D%E9%9D%A2%E5%92%8C%E8%80%97%E6%95%A3%E5%8A%BF"><span class="nav-number">6.</span> <span class="nav-text">附录：塑性本构的屈服面和耗散势</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/inelas/Lemaitre-%E5%A1%91%E6%80%A7-%E6%8D%9F%E4%BC%A4%E8%80%A6%E5%90%88%E6%A8%A1%E5%9E%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Lemaitre 塑性-损伤耦合模型 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Lemaitre 塑性-损伤耦合模型
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-09-15 14:13:09" itemprop="dateCreated datePublished" datetime="2026-09-15T14:13:09+08:00">2026-09-15</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 13:49:31" itemprop="dateModified" datetime="2026-12-11T13:49:31+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%9D%9E%E5%BC%B9%E6%80%A7%E6%9C%AC%E6%9E%84/" itemprop="url" rel="index"><span itemprop="name">非弹性本构</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>这篇文档主要跟随 Lemaitre (1996)（见 <span class="exturl" data-url="aHR0cHM6Ly9kb2kub3JnLzEwLjEwMDcvOTc4LTMtNjQyLTE4MjU1LTY=">A Course on Damage
+Mechanics<i class="fa fa-external-link-alt"></i></span>）的第二、三章内容，在广义标准材料框架下，给出各向同性塑性–损伤耦合的本构方程。这篇文档首先给出该模型的
+Helmholtz
+自由能和耗散势，并展示塑性和损伤之间的耦合关系。最后着重介绍损伤变量的演化律。</p>
+<h2 id="状态方程">状态方程</h2>
+<p>状态变量分成两类：驱动变量和内变量。与状态变量率功共轭的物理量称为热力学力。驱动变量为应变
+<span class="math inline">\(\boldsymbol{\varepsilon}\)</span> 和温度
+<span
+class="math inline">\(\theta\)</span>，与之功共轭的热力学力分别为应力
+<span class="math inline">\(\boldsymbol{\sigma}\)</span> 和熵 <span
+class="math inline">\(s\)</span>。内变量用于描述材料内部微结构的演化，但无法观测，因此一般给出唯象的演化方程。选择内变量为</p>
+<ul>
+<li>塑性应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{p}}\in
+\mathscr{T}_{\mathtt{s}}^{2}\)</span>，其中 <span
+class="math inline">\(\mathscr{T}_{\mathtt{s}}^{2}\)</span>
+是二阶对称张量空间</li>
+<li>耦合损伤的等效塑性应变 <span class="math inline">\(\gamma\in
+[0,\,\infty)\)</span></li>
+<li>与背应力 <span class="math inline">\(\boldsymbol{\beta}\)</span>
+功共轭的背应变 <span
+class="math inline">\(\boldsymbol{\xi}\)</span></li>
+<li>损伤变量 <span class="math inline">\(d\in \mathbb{R}\)</span></li>
+</ul>
+<p>对于弹塑性或粘弹塑性材料，单位体积的 Helmholtz 自由能 <span
+class="math inline">\(\Psi=\rho \psi\)</span> 只和弹性应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{e}} =
+\boldsymbol{\varepsilon} -
+\boldsymbol{\varepsilon}^{\mathtt{p}}\)</span>
+相关，因此其对状态变量的依赖关系为</p>
+<p><span class="math display">\[
+\Psi = \Psi( \boldsymbol{\varepsilon}-
+\boldsymbol{\varepsilon}^{\mathtt{p}},\, \theta,\, \gamma,\,
+\boldsymbol{\xi},\, d ),
+\]</span></p>
+<p>与状态变量功共轭的热力学力由状态方程给出：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:state_law}
+\begin{gathered}
+\boldsymbol{\sigma} = \frac{\partial \Psi}{\partial
+\boldsymbol{\varepsilon}}, \quad
+s = -\frac{\partial \Psi}{\partial \theta}, \quad
+\boldsymbol{\sigma} = -\frac{\partial \Psi}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{p}}}, \\
+R = \frac{\partial \Psi}{\partial \gamma}, \quad
+\boldsymbol{\beta} = \frac{\partial \Psi}{\partial \boldsymbol{\xi}},
+\quad
+Z = -\frac{\partial \Psi}{\partial d}.
+\end{gathered}
+\end{equation}
+\]</span></p>
+<p>这里给出关于状态方程正负号的评论：可观测变量的状态方程正负号直接与自由能定义相关；关于塑性应变的状态方程直接由应变的加性分解式得到；而其它内变量状态方程的正负号只需要保证后续分析一致即可。给出等温过程
+Helmholtz 自由能的具体形式为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:helm}
+\Psi( \boldsymbol{\varepsilon}^{\mathtt{e}},\, \gamma,\,
+\boldsymbol{\xi},\, d )
+= \frac{1}{2}(1-d) \boldsymbol{\varepsilon}^{\mathtt{e}}: \mathbb{L}
+:\boldsymbol{\varepsilon}^{\mathtt{e}}
++ K(\gamma)
++ \frac{1}{3} H \boldsymbol{\xi}:\boldsymbol{\xi},
+\end{equation}
+\]</span></p>
+<p>式中，四阶张量 <span class="math inline">\(\mathbb{L}\)</span>
+是弹性刚度张量，<span class="math inline">\(H\)</span> 和 <span
+class="math inline">\(K\)</span> 的量纲同应力。根据式 <span
+class="math inline">\(\eqref{eq:state_law}\)</span>，状态方程可具体写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:sl}
+\begin{gathered}
+\boldsymbol{\sigma} = \frac{\partial \Psi}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{e}}}
+= (1-d)\mathbb{L}:\boldsymbol{\varepsilon}^{\mathtt{e}}, \\
+\boldsymbol{\beta} = \frac{\partial \Psi}{\partial \boldsymbol{\xi}} =
+\frac{2}{3}H \boldsymbol{\xi}, \quad
+R = \frac{\partial \Psi}{\partial \gamma} = K&#39;,\quad
+Z = -\frac{\partial \Psi}{\partial d} = \frac{1}{2}
+\boldsymbol{\varepsilon}^{\mathtt{e}}: \mathbb{L}
+:\boldsymbol{\varepsilon}^{\mathtt{e}}.
+\end{gathered}
+\end{equation}
+\]</span></p>
+<h2 id="耗散势">耗散势</h2>
+<p>根据等温过程的 Clausius–Duhem 不等式，有</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} : \dot{\boldsymbol{\varepsilon}}
+- \dot{\Psi} \geq 0,
+\]</span></p>
+<p>将状态方程 <span class="math inline">\(\eqref{eq:state_law}\)</span>
+代入得到</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma} : \dot{\boldsymbol{\varepsilon}}^{\mathtt{p}}
+- R\dot{\gamma} - \boldsymbol{\beta}\cdot\dot{\boldsymbol{\xi}} + Z
+\dot{d} \geq 0.
+\]</span></p>
+<p>根据广义标准材料模型，若能构造出凸的耗散势函数 <span
+class="math inline">\(\check{\Phi}^{*}(\boldsymbol{Y})\)</span>，<span
+class="math inline">\(\boldsymbol{Y}=(\boldsymbol{\sigma},\, -R,\,
+-\boldsymbol{\beta},\, Z)\)</span>，并规定内变量率演化方程为耗散势 <span
+class="math inline">\(\check{\Phi}^{*}\)</span> 的次微分：</p>
+<p><span class="math display">\[
+\dot{\boldsymbol{X}}=(\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}},\,
+\dot{\gamma},\, \dot{\boldsymbol{\xi}},\, \dot{d}) \in \partial
+\check{\Phi}^{*},
+\]</span></p>
+<p>那么就能确保该本构模型是<strong>热力学一致</strong>的。若假设耗散势函数光滑，并记</p>
+<p><span class="math display">\[
+\Phi^{*}(\boldsymbol{\sigma},\, R,\, \boldsymbol{\beta},\, Z)
+= \check{\Phi}^{*}(\boldsymbol{\sigma},\, -R,\, -\boldsymbol{\beta},\,
+Z),
+\]</span></p>
+<p>那么上式可重新写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evolution}
+\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}}
+= \dot{\lambda} \frac{\partial \Phi^{*}}{\partial \boldsymbol{\sigma}},
+\quad
+\dot{\gamma}
+= -\dot{\lambda} \frac{\partial \Phi^{*}}{\partial R}, \quad
+\dot{\boldsymbol{\xi}}
+= -\dot{\lambda} \frac{\partial \Phi^{*}}{\partial \boldsymbol{\beta}},
+\quad
+\dot{d}
+= \dot{\lambda} \frac{\partial \Phi^{*}}{\partial Z},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\dot{\lambda}\geq 0\)</span>
+是塑性乘子。热力学力空间中的耗散势函数 <span
+class="math inline">\(\Phi^{*}\)</span> 可写成如下形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:diss}
+\begin{gathered}
+\Phi^{*}(\boldsymbol{\sigma},\, R,\, \boldsymbol{\beta},\, Z;\,
+\boldsymbol{X})
+= \langle f \rangle_{+}
++ \frac{3}{4\beta_{\infty}}
+\boldsymbol{\beta}_{\mathtt{dev}}:\boldsymbol{\beta}_{\mathtt{dev}}
++ \Phi_{d}^{*}(Z;\boldsymbol{X}), \\
+f(\boldsymbol{\sigma},\, R,\, \boldsymbol{\beta};\,d)=\sqrt{\frac{3}{2}}
+\Big\|\frac{1}{1-d} \boldsymbol{\sigma}_{\mathtt{dev}} -
+\boldsymbol{\beta}_{\mathtt{dev}} \Big\|
+- R,
+\end{gathered}
+\end{equation}
+\]</span></p>
+<p>式中，二阶张量下标 <span class="math inline">\(\mathtt{dev}\)</span>
+表示取偏张量部分，例如 <span
+class="math inline">\((\boldsymbol{\sigma}_{\mathtt{dev}})_{ij} =
+\sigma_{ij}-\sigma_{kk}\delta_{ij}/3\)</span>；<span
+class="math inline">\(\beta_{\infty}&gt;0\)</span>
+是饱和背应力。最后一项 <span class="math inline">\(\Phi_{d}^{*}\)</span>
+是关于 <span class="math inline">\(Z\)</span> 的凸函数，不显式依赖除
+<span class="math inline">\(Z\)</span> 以外的其它热力学力。<span
+class="math inline">\(f\)</span>
+是耦合损伤状态的塑性屈服面函数，与耗散势函数的关系见附录。<span
+class="math inline">\(R=R(\gamma)\)</span>
+控制屈服面的半径，可选择为如下指数硬化表达式，使得当 <span
+class="math inline">\(\gamma=0\)</span> 时，<span
+class="math inline">\(R(0)=R_{0}\)</span> 为初始屈服应力；当 <span
+class="math inline">\(\gamma\to+\infty\)</span> 时，<span
+class="math inline">\(R\to R_{\infty}\)</span> 为饱和屈服应力：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_r}
+R = R_{0} + (R_{\infty} - R_{0}) ( 1 - \mathrm{e}^{-\delta \gamma}
+),\quad\text{and}\quad
+\dot{R} = \delta(R_{\infty} - R_{0})\mathrm{e}^{-\delta\gamma}
+\dot{\gamma},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\delta\geq0\)</span>
+为控制指数硬化曲线形状的参数。将耗散势函数的具体表达式 <span
+class="math inline">\(\eqref{eq:diss}\)</span> 代入演化方程 <span
+class="math inline">\(\eqref{eq:evolution}\)</span>
+中，就得到各个状态变量的演化方程。首先，塑性应变率有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_stran_plas}
+\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}}
+= \dot{\lambda} \frac{\partial \Phi^{*}}{\partial \boldsymbol{\sigma}}
+= \sqrt{\frac{3}{2}} \frac{\dot{\lambda}}{1-d} \boldsymbol{n}, \quad
+\boldsymbol{n} = \frac{\boldsymbol{\eta}}{\| \boldsymbol{\eta} \|},
+\quad
+\boldsymbol{\eta} = \frac{1}{1-d}\boldsymbol{\sigma}_{\mathtt{dev}} -
+\boldsymbol{\beta}_{\mathtt{dev}}.
+\end{equation}
+\]</span></p>
+<p>然后，耦合损伤的等效塑性应变率 <span
+class="math inline">\(\dot{\gamma}\)</span> 有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_gamma}
+\dot{\gamma}
+= -\dot{\lambda} \frac{\partial \Phi^{*}}{\partial R}
+= \dot{\lambda}
+= (1-d)\dot{\alpha}, \quad
+\dot{\alpha} \triangleq
+\sqrt{\frac{2}{3}\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}}
+:\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}} }
+\end{equation}
+\]</span></p>
+<p>上式中最后一个等号由式 <span
+class="math inline">\(\eqref{eq:evo_stran_plas}\)</span> 得到。式中
+<span class="math inline">\(\dot{\alpha}\)</span>
+是无损伤耦合的等效塑性应变率，因此 <span
+class="math inline">\(d=0\)</span> 时有 <span
+class="math inline">\(\dot{\gamma}=\dot{\alpha}\)</span>。背应变 <span
+class="math inline">\(\boldsymbol{\xi}\)</span> 的演化方程为</p>
+<p><span class="math display">\[
+\dot{\boldsymbol{\xi}}
+= -\dot{\lambda} \frac{\partial \Phi^{*}}{\partial \boldsymbol{\beta}}
+= (1-d) \dot{\boldsymbol{\varepsilon}}^{\mathtt{p}} -
+\frac{3\dot{\lambda}}{2\beta_{\infty}}\boldsymbol{\beta},
+\]</span></p>
+<p>或者将 <span class="math inline">\(\boldsymbol{\beta}\)</span>
+作为状态变量，根据状态方程 <span
+class="math inline">\(\eqref{eq:sl}\)</span>，得到背应力的演化方程</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_back_stress}
+\boldsymbol{\beta} = \frac{2}{3}H \boldsymbol{\xi} \quad\Rightarrow\quad
+\dot{\boldsymbol{\beta}} = \frac{2}{3}H \dot{\boldsymbol{\xi}}
+= \dot{\lambda} H \big( \boldsymbol{\eta}/\eta_{\mathtt{eq}}
+- \boldsymbol{\beta}/\beta_{\infty} \big), \quad
+\eta_{\mathtt{eq}} \triangleq \sqrt{\frac{3}{2}} \| \boldsymbol{\eta}
+\|.
+\end{equation}
+\]</span></p>
+<p>由此，除损伤因子 <span class="math inline">\(d\)</span>
+的演化方程之外，式 <span
+class="math inline">\(\eqref{eq:evo_stran_plas}\)</span>，<span
+class="math inline">\(\eqref{eq:evo_gamma}\)</span> 和 <span
+class="math inline">\(\eqref{eq:evo_back_stress}\)</span>
+组成了状态变量的演化方程，其中仍需确定塑性因子 <span
+class="math inline">\(\dot{\lambda}\)</span>。对率无关塑性本构，这通过一致性条件确定：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:consist}
+\dot{f} = \frac{\partial f}{\partial \boldsymbol{\sigma}} :
+\dot{\boldsymbol{\sigma}}
++ \frac{\partial f}{\partial \boldsymbol{\beta}} :
+\dot{\boldsymbol{\beta}}
++ \frac{\partial f}{\partial R} \dot{R}
++ \frac{\partial f}{\partial d} \dot{d} \equiv 0,
+\end{equation}
+\]</span></p>
+<p>该条件确保当材料进行塑性演化时，其状态始终处于屈服面上。根据式 <span
+class="math inline">\(\eqref{eq:diss}\)</span>
+给出的屈服面方程，得到</p>
+<p><span class="math display">\[
+\begin{gathered}
+\frac{\partial f}{\partial \boldsymbol{\sigma}}
+= \sqrt{\frac{3}{2}} \frac{1}{1-d} \boldsymbol{n}, \quad
+\frac{\partial f}{\partial \boldsymbol{\beta}}
+= -\sqrt{\frac{3}{2}}\boldsymbol{n},\quad
+\frac{\partial f}{\partial d} = \sqrt{\frac{3}{2}}\frac{1}{(1-d)^{2}}
+\boldsymbol{n}: \boldsymbol{\sigma}, \quad
+\frac{\partial f}{\partial R} = -1.
+\end{gathered}
+\]</span></p>
+<p>结合式 <span class="math inline">\(\eqref{eq:evolution}\)</span>
+给出的 <span class="math inline">\(\dot{d}\)</span>，式 <span
+class="math inline">\(\eqref{eq:evo_r}\)</span> 给出的 <span
+class="math inline">\(\dot{R}\)</span>，式 <span
+class="math inline">\(\eqref{eq:evo_back_stress}\)</span> 给出的 <span
+class="math inline">\(\dot{\boldsymbol{\beta}}\)</span>，代入到式 <span
+class="math inline">\(\eqref{eq:consist}\)</span> 中，得到</p>
+<p><span class="math display">\[
+\dot{\lambda}
+= \left.\sqrt{\frac{3}{2}}\frac{\boldsymbol{n} :
+\dot{\boldsymbol{\sigma}}}{1-d} \right/
+\left[ H + \delta(R_{\infty} - R_{0})\mathrm{e}^{-\delta\gamma}
+- \sqrt{\frac{3}{2}}\boldsymbol{n} :\Big( \frac{H}{\beta_{\infty}}
+\boldsymbol{\beta}
++ \frac{\partial \Phi_{d}^{*}}{\partial Z}
+\frac{1}{(1-d)^{2}}\boldsymbol{\sigma} \Big)\right].
+\]</span></p>
+<p>对粘塑性本构，塑性因子由补充的本构关系确定：</p>
+<p><span class="math display">\[
+\dot{\lambda} = (1-d)\ln(1-f/K_{\infty})^{-n},
+\]</span></p>
+<p>式中，<span class="math inline">\(K_{\infty}\)</span> 和 <span
+class="math inline">\(n\)</span> 为材料参数。</p>
+<h2 id="损伤变量的热力学驱动力">损伤变量的热力学驱动力</h2>
+<p>损伤变量 <span class="math inline">\(d\)</span>
+的演化律由功共轭的热力学力 <span class="math inline">\(Z\)</span>
+驱动，因此有必要解释它的物理含义。<span class="math inline">\(Z\)</span>
+由单位体积的 Helmholtz 自由能 <span class="math inline">\(\Psi\)</span>
+给出：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:helmholtz}
+Z = -\frac{\partial \Psi}{\partial d}
+= \frac{1}{2} \boldsymbol{\varepsilon}^{\mathtt{e}}: \mathbb{L} :
+\boldsymbol{\varepsilon}^{\mathtt{e}}
+\geq 0,\quad
+\Psi( \boldsymbol{\varepsilon}^{\mathtt{e}},\, d,\, \ldots )
+= \underbrace{\frac{1}{2}(1-d) \boldsymbol{\varepsilon}^{\mathtt{e}}:
+\mathbb{L}
+:\boldsymbol{\varepsilon}^{\mathtt{e}}}_{w_{\mathtt{e}}(\boldsymbol{\varepsilon}^{\mathtt{e}},\,
+d)}
++ \cdots,
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\mathbb{L}\)</span>
+是弹性刚度张量，<span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>
+是弹性应变，在自由能偏导数前加负号是为了定义的 <span
+class="math inline">\(Z\)</span> 恒大于等于零。Helmholtz
+自由能中可能还包含塑性相关的内变量，这里暂时略去。<span
+class="math inline">\(Z\)</span>
+的物理含义可通过如下两种加载过程解释：</p>
+<ol type="1">
+<li><p>损伤变量恒定。此时给定弹性应变增量 <span
+class="math inline">\(\delta\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>，系统单位体积的弹性应变能增量为
+<span class="math inline">\(\delta
+w_{\mathtt{e}}=\boldsymbol{\sigma}:\delta\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>，而应力
+<span
+class="math inline">\(\boldsymbol{\sigma}=(1-d)\mathbb{L}:\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>，积分后得到
+<span class="math inline">\(Z\)</span> 和弹性应变能 <span
+class="math inline">\(w_{\mathtt{e}}\)</span> 的关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:z_stran_engy}
+\begin{aligned}
+w_{\mathtt{e}} = \int_{0}^{\boldsymbol{\varepsilon}^{\mathtt{e}}} \delta
+w_{\mathtt{e}}
+= \frac{1}{2}(1-d) \boldsymbol{\varepsilon}^{\mathtt{e}} : \mathbb{L} :
+\boldsymbol{\varepsilon}^{\mathtt{e}}
+= (1-d) Z,
+\\
+Z = \frac{1}{1-d} w_{\mathtt{e}}.
+\end{aligned}
+\end{equation}
+\]</span></p></li>
+<li><p>应力恒定。这要求 <span
+class="math inline">\((1-d)\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>
+恒定，因此有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:z_release_rate}
+\begin{aligned}
+\delta\boldsymbol{\varepsilon}^{\mathtt{e}}=\frac{\delta
+d}{1-d}\boldsymbol{\varepsilon}^{\mathtt{e}},\quad
+\delta w_{\mathtt{e}} =
+\frac{\boldsymbol{\sigma}:\boldsymbol{\varepsilon}^{\mathtt{e}}}{1-d}
+\,\delta d
+= \boldsymbol{\varepsilon}^{\mathtt{e}} : \mathbb{L} :
+\boldsymbol{\varepsilon}^{\mathtt{e}}\,\delta d
+= 2Z\,\delta d,
+\\
+Z = \frac{1}{2} \frac{\delta w_{\mathtt{e}}}{\delta d},
+\end{aligned}
+\end{equation}
+\]</span></p></li>
+</ol>
+<p><span class="math inline">\(Z\)</span>
+由此可解释为应变能释放率，也即由于损伤演化而刚度折减所释放的能量。</p>
+<p>在各向同性设置下，<span class="math inline">\(Z\)</span>
+和当前应力状态的关系可通过式 <span
+class="math inline">\(\eqref{eq:helmholtz}\)</span> 和式 <span
+class="math inline">\(\eqref{eq:z_stran_engy}\)</span>
+给出。使用各向同性张量分解，弹性应变能和应力不变量之间的关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:triaxial}
+\begin{aligned}
+Z &amp;= \frac{1}{1-d} w_{\mathtt{e}}
+= \frac{1}{2} \frac{1}{(1-d)^{2}} \boldsymbol{\sigma} : \mathbb{M} :
+\boldsymbol{\sigma} \\
+&amp;= \frac{\sigma_{\mathtt{eq}}^{2}}{2(1-d)^{2}E}
+\Big[ \underbrace{3(1-2\nu) \Big(
+\frac{\sigma_{\mathtt{h}}}{\sigma_{\mathtt{eq}}} \Big)^{2} +
+\frac{2}{3}(1+\nu)}_{\triangleq R_{\nu}}  \Big],\quad
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(E\)</span> 和 <span
+class="math inline">\(\nu\)</span>
+分别是各向同性弹性材料的杨氏模量和泊松比，<span
+class="math inline">\(\sigma_{\mathtt{h}}\)</span> 和 <span
+class="math inline">\(\sigma_{\mathtt{eq}}\)</span>
+是应力的不变量，<span
+class="math inline">\(\sigma_{\mathtt{h}}=\sigma_{kk}/3\)</span>，<span
+class="math inline">\(\sigma_{\mathtt{eq}}^{2}=\frac{3}{2}\sigma^{\mathtt{dev}}_{ij}\sigma^{\mathtt{dev}}_{ij}\)</span>，<span
+class="math inline">\(\sigma^{\mathtt{dev}}_{ij}=\sigma_{ij}-\sigma_{\mathtt{h}}\delta_{ij}\)</span>。无量纲量
+<span class="math inline">\(R_{\nu}\)</span>
+称为三轴函数，既包含应力张量的三轴比 <span
+class="math inline">\(\sigma_{\mathtt{h}}/\sigma_{\mathtt{eq}}\)</span>，又和材料参数
+<span class="math inline">\(\nu\)</span>
+相关。如果脆性损伤开始演化的判据为 <span
+class="math inline">\(Z\)</span> 大于等于某一极限值 <span
+class="math inline">\(Z_{c}\)</span>，那么从式 <span
+class="math inline">\(\eqref{eq:triaxial}\)</span>
+可以看到，若固定损伤变量和等效应力 <span
+class="math inline">\(\sigma_{\mathtt{eq}}\)</span> 不变，那么当 <span
+class="math inline">\(\sigma_{\mathtt{h}}/\sigma_{\mathtt{eq}}\)</span>
+比值越大，<span class="math inline">\(Z\)</span>
+就越大，此时材料更容易触发损伤演化。</p>
+<h2 id="损伤演化的细观力学机制">损伤演化的细观力学机制</h2>
+<p>这一部分通过细观力学方法，分析损伤演化律 <span
+class="math inline">\(\dot{d}\)</span>
+可能的函数形式，这为之后构造损伤演化律具体形式提供指导。</p>
+<h3 id="脆性损伤">脆性损伤</h3>
+<p>式 <span class="math inline">\(\eqref{eq:z_release_rate}\)</span>
+给出 <span class="math inline">\(Z\)</span>
+是单位<strong>体积</strong>的应变能释放率，而断裂力学中的 <span
+class="math inline">\(G_{c}\)</span>
+给出的是单位<strong>裂纹面</strong>的应变能释放率（脆性断裂）。通过一个特征长度为
+<span class="math inline">\(l_{c}\)</span> 的 RVE 将这两者联系在一起。设
+RVE 的裂纹面积为 <span
+class="math inline">\(S\)</span>，设这两者释放的应变能相等，因此有</p>
+<p><span class="math display">\[
+G_{c} S = d Z_{c} l_{c}^{3}, \quad\Rightarrow\quad
+d = \frac{G_{c}S}{Z_{c}l_{c}^{3}},
+\]</span></p>
+<p>如果假设当细观尺度的裂纹面 <span
+class="math inline">\(S=l_{c}^{2}\)</span> 时材料发生完全破坏，此时
+<span
+class="math inline">\(d=1\)</span>，那么断裂力学和损伤力学的应变能释放率的关联为</p>
+<p><span class="math display">\[
+Z_{c} = G_{c} / l_{c}.
+\]</span></p>
+<p>如果应用 Paris
+疲劳裂纹扩展规律，在一个循环周期下，裂纹面的扩展速率和应变能释放率之间的关系为
+<span class="math inline">\(\dot{S} \simeq
+G^{\eta/2-1}\dot{G}\)</span>，其中 <span
+class="math inline">\(\eta\)</span> 为材料参数，对一般的金属 <span
+class="math inline">\(\eta\approx 4\)</span>。代入关系中得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:paris}
+\dot{d} \simeq Z^{\eta/2 -1}\dot{Z}.
+\end{equation}
+\]</span></p>
+<p>上式显示损伤率与 <span class="math inline">\(Z\)</span> 和 <span
+class="math inline">\(\dot{Z}\)</span> 近似成比例增长。</p>
+<h3 id="延性损伤">延性损伤</h3>
+<p>延性损伤的机理为细观尺度下微孔洞的成核、增长和孔洞之间的合并。设孔洞数量为
+<span class="math inline">\(n\)</span>，单个孔洞的特征尺寸为 <span
+class="math inline">\(r\)</span>，那么整个 RVE 的孔隙率 <span
+class="math inline">\(c\)</span> 定义为</p>
+<p><span class="math display">\[
+c = n r^{3}/l_{c}^{3}.
+\]</span></p>
+<p>而孔洞由塑性应变率的<strong>体积</strong>部分驱动（这里不再假设塑性应变为二阶偏张量）：</p>
+<p><span class="math display">\[
+\dot{c} = \dot{\varepsilon}_{\mathtt{h}}^{\mathtt{p}}.
+\]</span></p>
+<p>塑性应变产生的耗散能由此分解成两部分：由滑移产生的耗散和由孔洞体积扩大释放的应变能</p>
+<p><span class="math display">\[
+\mathscr{D} = \boldsymbol{\sigma} :
+\dot{\boldsymbol{\varepsilon}}^{\mathtt{p}}
+= (\sigma_{\mathtt{h}}\boldsymbol{I} +
+\boldsymbol{\sigma}^{\mathtt{dev}})
+: (\dot{\varepsilon}_{\mathtt{h}}^{\mathtt{p}}\boldsymbol{I} +
+\dot{\boldsymbol{\varepsilon}}_{\mathtt{dev}}^{\mathtt{p}})
+=
+\boldsymbol{\sigma}:\dot{\boldsymbol{\varepsilon}}_{\mathtt{dev}}^{\mathtt{p}}
++ 3\sigma_{\mathtt{h}}\dot{\varepsilon}_{\mathtt{h}}^{\mathtt{p}},
+\]</span></p>
+<p>上式中最后一项可视作损伤引起的耗散能，正比于塑性应变的体积变化率
+<span
+class="math inline">\(\dot{\varepsilon}_{\mathtt{h}}^{\mathtt{p}}\)</span>，结合式
+<span class="math inline">\(\eqref{eq:z_release_rate}\)</span> 可得到
+<span class="math inline">\(\dot{d} \simeq
+\dot{c}\)</span>，在比例加载条件下，设当孔隙率 <span
+class="math inline">\(c=r/l_{c}\)</span> 时对应损伤变量 <span
+class="math inline">\(d=1\)</span>，因此可设损伤变量和孔隙率的关系为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:relation_c_d}
+d = \frac{l_{c}}{r} c = n \frac{r^{2}}{l_{c}^{2}}.
+\end{equation}
+\]</span></p>
+<p>上式对时间微分，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:d_rate}
+\dot{d} = \frac{r^{2}}{l_{c}^{2}} \dot{n} + n \frac{2r}{l_{c}^{2}}
+\dot{r},
+\end{equation}
+\]</span></p>
+<p>也即贡献损伤因子增长的机制包含两部分：孔洞数量的增加（成核）和孔洞体积的增长。一方面，对于<strong>成核机制</strong>，Tvergaard
+给出演化方程为</p>
+<p><span class="math display">\[
+\dot{c} = A\dot{\sigma}_{\mathtt{eq}} + B \dot{\sigma}_{\mathtt{h}},
+\]</span></p>
+<p>式中的 <span class="math inline">\(A\)</span> 和 <span
+class="math inline">\(B\)</span>
+均是材料参数。设塑性演化时等效应力变化率 <span
+class="math inline">\(\dot{\sigma}_{\mathtt{eq}}\)</span>
+和等效塑性应变率 <span
+class="math inline">\(\dot{\alpha}=\sqrt{2\dot{\varepsilon}_{ij}^{\mathtt{p}}\dot{\varepsilon}_{ij}^{\mathtt{p}}/3}\)</span>
+之间通过切线剪切模量 <span
+class="math inline">\(\mu_{\mathtt{tan}}\)</span> 关联，<span
+class="math inline">\(\dot{\sigma}_{\mathtt{eq}} = \mu_{\mathtt{tan}}
+\dot{\alpha}\)</span>，并假设加载条件为比例加载，也即 <span
+class="math inline">\(\dot{\sigma}_{\mathtt{eq}}/\dot{\sigma}_{\mathtt{h}}=\sigma_{\mathtt{eq}}/\sigma_{\mathtt{h}}\)</span>，再结合式
+<span class="math inline">\(\eqref{eq:relation_c_d}\)</span>
+给出的损伤变量和孔隙率之间的关系式，得到损伤变量的演化方程为（不考虑孔洞体积的增长）</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_n}
+\dot{d} = \frac{l_{c}}{r} \mu_{\mathtt{tan}}
+\big( A + B \frac{\sigma_{\mathtt{h}}}{\sigma_{\mathtt{eq}}} \big)
+\dot{\alpha},
+\end{equation}
+\]</span></p>
+<p>与应力张量的三轴比 <span
+class="math inline">\(\sigma_{\mathtt{h}}/\sigma_{\mathtt{eq}}\)</span>
+和等效塑性应变增量 <span class="math inline">\(\dot{\alpha}\)</span>
+相关。另一方面，对于<strong>孔洞体积增长的机制</strong>，根据 McClintock
+和 Gurson 模型，体积为 <span class="math inline">\(V\)</span>
+的球形孔隙在理想塑性条件下的体积增长率为</p>
+<p><span class="math display">\[
+\frac{\dot{V}}{V}
+= 0.85 \dot{\alpha} \exp\Big( \frac{3}{2}
+\frac{\sigma_{\mathtt{h}}}{\sigma_{\mathtt{eq}}} \Big),
+\]</span></p>
+<p>如果设 <span class="math inline">\(V=r^{3}\)</span>，那么结合式 <span
+class="math inline">\(\eqref{eq:relation_c_d}\)</span> 和 <span
+class="math inline">\(\eqref{eq:d_rate}\)</span>，并设成核速率等于零，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:evo_v}
+\begin{aligned}
+\frac{\dot{d}}{d} = 2\frac{\dot{r}}{r} = \frac{2}{3}\frac{\dot{V}}{V}
+= 0.57\dot{\alpha} \exp\Big( \frac{3}{2}
+\frac{\sigma_{\mathtt{h}}}{\sigma_{\mathtt{eq}}} \Big),
+\end{aligned}
+\end{equation}
+\]</span></p>
+<h3 id="裂纹闭合">裂纹闭合</h3>
+<p>这一部分是通过引入 Macauley
+括号和相应的运算，处理材料在拉压不同加载条件下等效应力定义不同的情况。Macauley
+括号是映射 <span class="math inline">\(\langle \cdot
+\rangle:\mathbb{R}\mapsto[0,\, \infty)\)</span>，</p>
+<p><span class="math display">\[
+\langle x \rangle = \begin{cases}
+x, &amp; x\geq 0,\\
+0, &amp; x &lt; 0.
+\end{cases}
+\]</span></p>
+<p>根据定义，<span class="math inline">\(x \equiv \langle x
+\rangle-\langle -x \rangle\)</span> 对任意 <span
+class="math inline">\(x\in \mathbb{R}\)</span>
+成立，而根据正负号取值分成两部分。对于应力张量 <span
+class="math inline">\(\boldsymbol{\sigma}\)</span>，在主应力空间下，<span
+class="math inline">\(\boldsymbol{\sigma}=\mathrm{diag}\,(\sigma_{1},\,
+\sigma_{2},\, \sigma_{3})\)</span> 也可以类似地分解为两部分：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:decouple_s}
+\boldsymbol{\sigma} = \langle \boldsymbol{\sigma} \rangle - \langle
+-\boldsymbol{\sigma} \rangle, \quad
+\langle \boldsymbol{\sigma} \rangle
+\triangleq \mathrm{diag}\,\big(\langle \sigma_{1} \rangle,\, \langle
+\sigma_{2} \rangle,\, \langle \sigma_{3} \rangle\big).
+\end{equation}
+\]</span></p>
+<p>需要强调的是，上述定义是在主应力坐标空间中使用的 Macauley
+括号，这样才能保证张量的坐标不变性。接下来将式 <span
+class="math inline">\(\eqref{eq:decouple_s}\)</span>
+代入到自由能函数中，分解为关于 <span class="math inline">\(\langle
+\boldsymbol{\sigma} \rangle\)</span> 和 <span
+class="math inline">\(\langle -\boldsymbol{\sigma} \rangle\)</span>
+两部分，再分别定义等效应力。以下运算规律将有助于之后的分解过程：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:mc_alg}
+\sigma_{kk} = \langle \sigma_{kk} \rangle - \langle -\sigma_{kk}
+\rangle, \quad
+\sigma_{kk}^{2} = \langle \sigma_{kk} \rangle^{2} + \langle -\sigma_{kk}
+\rangle^{2}, \quad
+\sigma_{ij}\sigma_{ij} = \langle \sigma_{ij} \rangle \langle \sigma_{ij}
+\rangle
++ \langle -\sigma_{ij} \rangle \langle -\sigma_{ij} \rangle,
+\end{equation}
+\]</span></p>
+<p>以及一些微分运算</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:mc_diff}
+\frac{\partial }{\partial \boldsymbol{\sigma}}
+\Big( \frac{1}{2} \langle \boldsymbol{\sigma} \rangle : \langle
+\boldsymbol{\sigma} \rangle \Big)
+= \langle \boldsymbol{\sigma} \rangle, \quad
+\frac{\partial }{\partial \boldsymbol{\sigma}}
+\Big( \frac{1}{2} \langle \sigma_{kk} \rangle^{2} \Big) = \langle
+\sigma_{kk} \rangle \boldsymbol{I}.
+\end{equation}
+\]</span></p>
+<p>由于对应力使用 Macauley 运算，用以应力作为状态变量的 Gibbs
+自由能会更方便一些。Gibbs 自由能 <span
+class="math inline">\(\Psi^{*}\)</span> 可通过对 Helmholtz 自由能作
+Legendre–Fenchel 变换后得到</p>
+<p><span class="math display">\[
+\Psi^{*}(\boldsymbol{\sigma},\, \cdots)
+= \sup_{\boldsymbol{\varepsilon}} \big( \boldsymbol{\sigma} :
+\boldsymbol{\varepsilon}
+- \Psi(\boldsymbol{\varepsilon},\, \cdots) \big),
+\]</span></p>
+<p>将各向同性线弹性材料的 Helmholtz 自由能表达式代入，然后再引入式 <span
+class="math inline">\(\eqref{eq:decouple_s}\)</span>
+的应力分解，并使用运算法则 <span
+class="math inline">\(\eqref{eq:mc_alg}\)</span>，得到</p>
+<p><span class="math display">\[
+\Psi^{*}(\boldsymbol{\sigma})
+= \frac{1}{2E}\big[ (1+\nu)\langle \sigma_{ij} \rangle\langle
+\sigma_{ij} \rangle
+-\nu\langle \sigma_{kk} \rangle^{2} \big]
++ \frac{1}{2E}\big[ (1+\nu)\langle -\sigma_{ij} \rangle\langle
+-\sigma_{ij} \rangle
+-\nu\langle -\sigma_{kk} \rangle^{2} \big].
+\]</span></p>
+<p>前一项使用 <span class="math inline">\(1-d\)</span>
+修正损伤的影响，后一项使用 <span
+class="math inline">\(1-hd\)</span>，其中 <span
+class="math inline">\(h\in[0,1]\)</span>。代入后得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:gibbs_dmg}
+\begin{aligned}
+\Psi^{*}(\boldsymbol{\sigma},\, d)
+&amp;= \frac{1}{2E(1-d)}\big[ (1+\nu)\langle \boldsymbol{\sigma}
+\rangle:\langle \boldsymbol{\sigma} \rangle
+-\nu\langle \sigma_{kk} \rangle^{2} \big] \\
+&amp;+ \frac{1}{2E(1-hd)}\big[ (1+\nu)\langle -\boldsymbol{\sigma}
+\rangle:\langle -\boldsymbol{\sigma} \rangle
+-\nu\langle -\sigma_{kk} \rangle^{2} \big],
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>一方面，通过状态方程 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{e}} =
+\partial\Psi^{*}/\partial\boldsymbol{\sigma}\)</span>，根据微分运算公式
+<span
+class="math inline">\(\eqref{eq:mc_diff}\)</span>，得到弹性应变的表达式为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:temp_a}
+\boldsymbol{\varepsilon}^{\mathtt{e}}
+= \frac{1+\nu}{E}\Big( \underbrace{\frac{\langle \boldsymbol{\sigma}
+\rangle }{1-d}
++ \frac{\langle -\boldsymbol{\sigma} \rangle
+}{1-hd}}_{\triangleq\hat{\boldsymbol{\sigma}}}\Big)
+-\frac{\nu}{E} \Big( \frac{\langle \sigma_{kk}\rangle}{1-d}
++ \frac{\langle -\sigma_{kk}\rangle}{1-hd}\Big) \boldsymbol{I}.
+\end{equation}
+\]</span></p>
+<p>另一方面，根据损伤力学的等效应变假设，弹性应变等于某一等效应力 <span
+class="math inline">\(\tilde{\boldsymbol{\sigma}}\)</span>
+在无损伤状态下的结果：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}^{\mathtt{e}} = \frac{1+\nu}{E}
+\tilde{\boldsymbol{\sigma}}
+-\frac{\nu}{E} \tilde{\sigma}_{kk} \boldsymbol{I},
+\]</span></p>
+<p>但是注意到 <span
+class="math inline">\(\hat{\boldsymbol{\sigma}}\neq\tilde{\boldsymbol{\sigma}}\)</span>，因为式
+<span class="math inline">\(\eqref{eq:temp_a}\)</span> 中后一项关于
+<span class="math inline">\(\boldsymbol{I}\)</span> 的系数并不等于 <span
+class="math inline">\(\hat{\sigma}_{kk}\)</span>。设 <span
+class="math inline">\(\hat{\boldsymbol{\sigma}}=\tilde{\boldsymbol{\sigma}}-\frac{1}{3}x\boldsymbol{I}\)</span>，代入式
+<span class="math inline">\(\eqref{eq:temp_a}\)</span> 后得到</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}^{\mathtt{e}}
+= \frac{1+\nu}{E} \tilde{\boldsymbol{\sigma}}
+- \frac{\nu}{E} \Big( \frac{\langle \sigma_{kk}\rangle}{1-d}
++ \frac{\langle -\sigma_{kk}\rangle}{1-hd}
++ \frac{1+\nu}{3\nu}x\Big) \boldsymbol{I},
+\]</span></p>
+<p>再根据 <span class="math inline">\(\hat{\sigma}_{kk} =
+\tilde{\sigma}_{kk}-x\)</span>，得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{\sigma}_{kk} = \tilde{\sigma}_{kk}-x
+= \frac{\langle \boldsymbol{\sigma} \rangle:\boldsymbol{I} }{1-d}
++ \frac{\langle -\boldsymbol{\sigma} \rangle:\boldsymbol{I} }{1-hd}
+= \frac{\langle \sigma_{kk}\rangle}{1-d}
++ \frac{\langle -\sigma_{kk}\rangle}{1-hd}
++ \frac{1-2\nu}{3\nu}x, \\
+\Rightarrow\quad x = \frac{3\nu}{1-2\nu}
+\Big[ \frac{1}{1-d} \big( \langle \boldsymbol{\sigma}
+\rangle:\boldsymbol{I}-\langle \sigma_{kk}\rangle \big)
++ \frac{1}{1-hd}\big( \langle -\boldsymbol{\sigma}
+\rangle:\boldsymbol{I}-\langle -\sigma_{kk}\rangle \big) \Big]
+\end{aligned}
+\]</span></p>
+<p>相应的，等效应力 <span
+class="math inline">\(\tilde{\boldsymbol{\sigma}}\)</span>
+的表达式为</p>
+<p><span class="math display">\[
+\begin{aligned}
+\tilde{\boldsymbol{\sigma}}
+= \hat{\boldsymbol{\sigma}} +\frac{1}{3}x\boldsymbol{I}
+&amp;= \frac{1}{1-d}\Big[ \underbrace{\langle \boldsymbol{\sigma}
+\rangle
++ \frac{\nu}{1-2\nu}\big( \langle \boldsymbol{\sigma}
+\rangle:\boldsymbol{I}-\langle \sigma_{kk}\rangle
+\big)\boldsymbol{I}}_{\triangleq \boldsymbol{\sigma}^{+}} \Big] \\
+&amp;+ \frac{1}{1-hd}\Big[ \underbrace{\langle -\boldsymbol{\sigma}
+\rangle
++ \frac{\nu}{1-2\nu}\big( \langle -\boldsymbol{\sigma}
+\rangle:\boldsymbol{I}-\langle -\sigma_{kk}\rangle
+\big)\boldsymbol{I}}_{\triangleq \boldsymbol{\sigma}^{-}} \Big]
+\end{aligned}
+\]</span></p>
+<p>此外，与损伤变量对偶的功共轭力 <span class="math inline">\(Z\)</span>
+等于</p>
+<p><span class="math display">\[
+Z = -\frac{\partial \Psi^{*}}{\partial d}
+= \frac{1+\nu}{2E} \Big[
+\frac{\langle \boldsymbol{\sigma} \rangle:\langle \boldsymbol{\sigma}
+\rangle}{(1-d)^{2}}
++ \frac{h\langle -\boldsymbol{\sigma} \rangle:\langle
+-\boldsymbol{\sigma} \rangle}{(1-hd)^{2}}
+\Big]
+-\frac{\nu}{2E} \Big[
+\frac{\langle \sigma_{kk} \rangle^{2}}{(1-d)^{2}}
++ \frac{h\langle -\sigma_{kk} \rangle^{2}}{(1-hd)^{2}}
+\Big].
+\]</span></p>
+<h2 id="损伤变量演化方程">损伤变量演化方程</h2>
+<p>以上从细观力学角度阐述了损伤变量演化方程可能依赖的变量，接下来将通过构造损伤耗散势函数，给出具体的损伤变量演化方程。热力学驱动力空间中的耗散势函数
+<span class="math inline">\(\Phi^{*}\)</span> 可写成如下形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:dis}
+\Phi^{*}(\boldsymbol{Y};\, \boldsymbol{X})
+= \Phi_{d}^{*}(Z;\boldsymbol{X}) + \underbrace{\cdots}_{\text{plastic}},
+\quad
+\boldsymbol{X} = (\boldsymbol{\varepsilon}^{\mathtt{p}},\, \lambda,\,
+\boldsymbol{\beta},\, d),
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{X}\)</span>
+是内变量，<span class="math inline">\(\boldsymbol{Y}\)</span>
+是与之功共轭的热力学驱动力，其中包含应变能释放率 <span
+class="math inline">\(Z\)</span>。耗散势可分成塑性和损伤两部分，其中塑性部分的耗散势形式上与单纯塑性问题相似，并且不显式包含损伤相关的驱动力。内变量
+<span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{p}}\)</span>
+是塑性应变，<span class="math inline">\(\lambda\)</span>
+是耦合损伤的等效塑性应变，与等效应变 <span
+class="math inline">\(\alpha\)</span> 关系为 <span
+class="math inline">\(\dot{\lambda}=(1-d)\dot{\alpha}\)</span>，<span
+class="math inline">\(\boldsymbol{\beta}\)</span>
+是背应力。如在细观力学推导得到的式 <span
+class="math inline">\(\eqref{eq:evo_n}\)</span> 和式 <span
+class="math inline">\(\eqref{eq:evo_v}\)</span>
+看到的，损伤演化律会包含与塑性相关的状态变量。若可以构造出耗散势函数，那么损伤变量演化方程可通过对耗散势关于对偶变量
+<span class="math inline">\(Z\)</span> 求微分得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:diss_potential}
+\dot{d} = \frac{\partial \Phi_{d}^{*}}{\partial Z} (1-d)\dot{\alpha},
+\end{equation}
+\]</span></p>
+<p>需要指出的是，虽然 Lemaitre 借助 GSM 框架表述状态方程和演化方程，但式
+<span class="math inline">\(\eqref{eq:diss_potential}\)</span>
+暗示了损伤由塑性驱动，耗散势偏导数和塑性应变的累积共同确定损伤演化，可能无法在严格的
+GSM 框架内，确定某一个凸的势函数 <span
+class="math inline">\(\tilde{\Phi}^{*}\)</span>，使得 <span
+class="math inline">\(\dot{d}=\partial\tilde{\Phi}/\partial
+Z\)</span>。但不管是否在 GSM
+框架内，最终确定的演化方程总要满足热力学第二定律，这将在之后进行验证。对延性损伤，在刚开始累积塑性应变时，对应材料内部生成微裂纹和孔隙，这时损伤变量应保持为零。也即需在等效塑性应变超出某一阈值
+<span class="math inline">\(\alpha_{d}\)</span>
+之后，才触发损伤演化，因此可在 <span
+class="math inline">\(\eqref{eq:diss_potential}\)</span> 右端引入关于
+<span class="math inline">\(\lambda\)</span> 的 Heaviside 函数 <span
+class="math inline">\(H(\lambda-\alpha_{d})\)</span>。考虑细观力学提供的式
+<span class="math inline">\(\eqref{eq:paris}\)</span>、<span
+class="math inline">\(\eqref{eq:evo_n}\)</span> 和 <span
+class="math inline">\(\eqref{eq:evo_v}\)</span>
+等损伤变量演化机制，设损伤势函数表达式为</p>
+<p><span class="math display">\[
+\Phi_{d}^{*}(Z;\, \lambda,\, d) = \frac{Z^{2}}{2S(1-d)}
+H(\lambda-\alpha_{d}),
+\]</span></p>
+<p>式中，<span class="math inline">\(S\)</span>
+是材料参数，表示损伤的能量强度。根据式 <span
+class="math inline">\(\eqref{eq:diss_potential}\)</span>，损伤演化律为</p>
+<p><span class="math display">\[
+\dot{d} = \frac{Z}{S}\dot{\alpha}H(\lambda-\alpha_{d}).
+\]</span></p>
+<h2
+id="附录塑性本构的屈服面和耗散势">附录：塑性本构的屈服面和耗散势</h2>
+<p>一般地，对率无关塑性本构，耗散势是关于内变量率的<strong>一阶正齐次函数</strong>，也即
+<span
+class="math inline">\(\Phi(\lambda\dot{\boldsymbol{X}})=\lambda\Phi(\dot{\boldsymbol{X}})\)</span>，这意味着其对偶函数
+<span class="math inline">\(\Phi^{*}\)</span> 是对偶空间中某一凸集 <span
+class="math inline">\(\mathscr{E}_{*}\)</span>
+的<strong>指示函数</strong>：</p>
+<p><span class="math display">\[
+\Phi^{*}(\boldsymbol{Y}) = \begin{cases}
+0, &amp; \boldsymbol{Y} \in \overline{\mathbb{E}}_{*},\\
++\infty, &amp; \boldsymbol{Y} \notin \overline{\mathbb{E}}_{*},
+\end{cases}
+\]</span></p>
+<p>式中，<span class="math inline">\(\overline{\mathbb{E}}_{*}\)</span>
+是集合 <span class="math inline">\(\mathscr{E}_{*}\)</span>
+的闭包。如果集合 <span class="math inline">\(\mathscr{E}_{*}\)</span>
+由凸的屈服函数 <span class="math inline">\(f\)</span> 给出：</p>
+<p><span class="math display">\[
+\mathscr{E}_{*} = \{ \boldsymbol{Y} \mid f(\boldsymbol{Y}) \leq 0 \},
+\]</span></p>
+<p>并且假设屈服函数 <span class="math inline">\(f\)</span> 在 <span
+class="math inline">\(f=0\)</span> 处 Fréchet
+可微，那么内变量的演化方程就可写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cl}
+\dot{\boldsymbol{X}} = \partial \Phi^{*}(\boldsymbol{Y}) = \begin{cases}
+0, &amp; f(\boldsymbol{Y}) &lt; 0, \\
+\dot{\lambda} \dfrac{\partial f}{\partial \boldsymbol{Y}}, &amp;
+f(\boldsymbol{Y}) = 0,
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\dot{\lambda}\geq 0\)</span>
+是塑性乘子。式 <span class="math inline">\(\eqref{eq:cl}\)</span> 确定了
+<span class="math inline">\(\dot{\boldsymbol{X}}\)</span>
+的方向，又称为正交流动法则，但还需要额外的<strong>一致性条件</strong>
+<span class="math inline">\(\dot{f}=0\)</span>
+确定塑性乘子大小，这就得到塑性演化的加卸载条件（或称为 Kuhn–Tucker
+条件）：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:kkt}
+\left\{
+\begin{array}{lcll}
+f=0 &amp;\text{ and }&amp; \dot{f}=0 &amp;\quad\Rightarrow\quad
+\dot{\boldsymbol{X}} \neq 0,\\
+f&lt;0 &amp;\text{ or }&amp;  \dot{f}&lt;0 &amp;\quad\Rightarrow\quad
+\dot{\boldsymbol{X}} = 0.\\
+\end{array}\right.
+\end{equation}
+\]</span></p>
+<p>式 <span class="math inline">\(\eqref{eq:cl}\)</span>
+可进一步推广到率相关的粘塑性问题中。假设此时内变量演化方程仍遵循正交流动法则
+<span class="math inline">\(\eqref{eq:cl}\)</span>，但是屈服函数 <span
+class="math inline">\(f\)</span>
+可以大于零，这时需要补充关于塑性乘子的方程。如果定义运算</p>
+<p><span class="math display">\[
+\langle f \rangle_{+}^{\infty} = \begin{cases}
++\infty, &amp; f&gt;0,\\ 0, &amp; f \leq 0,
+\end{cases}\quad
+\langle f \rangle_{+} = \begin{cases}
+f, &amp; f&gt;0,\\ 0, &amp; f \leq 0,
+\end{cases}
+\]</span></p>
+<p>那么在率无关塑性问题中，对偶耗散势 <span
+class="math inline">\(\Phi^{*}=\langle f
+\rangle_{+}^{\infty}\)</span>；在粘塑性问题中，<span
+class="math inline">\(\Phi^{*}=\langle f \rangle_{+}\)</span>。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E6%9C%AC%E6%9E%84%E6%A8%A1%E5%9E%8B/" rel="tag"># 本构模型</a>
+              <a href="/tags/%E5%BC%B9%E5%A1%91%E6%80%A7/" rel="tag"># 弹塑性</a>
+              <a href="/tags/%E5%B9%BF%E4%B9%89%E6%A0%87%E5%87%86%E6%9D%90%E6%96%99/" rel="tag"># 广义标准材料</a>
+              <a href="/tags/%E5%87%B8%E5%88%86%E6%9E%90/" rel="tag"># 凸分析</a>
+              <a href="/tags/%E6%8D%9F%E4%BC%A4/" rel="tag"># 损伤</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mfe_trans/%E5%BC%B9%E6%80%A7%E5%8A%9B%E5%AD%A6%E7%9A%84%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80-1.1-%E8%8A%82/" rel="prev" title="弹性力学的数学基础 1.1 节">
+                  <i class="fa fa-angle-left"></i> 弹性力学的数学基础 1.1 节
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E6%9D%90%E6%96%99%E5%92%8C%E5%87%A0%E4%BD%95%E7%9A%84%E5%AF%B9%E7%A7%B0%E6%80%A7/%E5%AF%B9%E7%A7%B0%E6%80%A7%E7%9A%84%E5%88%86%E7%B1%BB/" rel="next" title="对称性的分类">
+                  对称性的分类 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

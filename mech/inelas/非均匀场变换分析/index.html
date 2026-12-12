@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="这篇文档主要参考论文 A model-reduction approach in micromechanics of materials preserving the variational structure of constitutive relations，学习 NTFA 是如何拓展 TFA 的工作，如何通过广义标准材料获得假设本征应变模式的系数的演化方程。 单胞问题 自由能和耗散势 设复合">
+<meta property="og:type" content="article">
+<meta property="og:title" content="非均匀场变换分析">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/inelas/%E9%9D%9E%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="这篇文档主要参考论文 A model-reduction approach in micromechanics of materials preserving the variational structure of constitutive relations，学习 NTFA 是如何拓展 TFA 的工作，如何通过广义标准材料获得假设本征应变模式的系数的演化方程。 单胞问题 自由能和耗散势 设复合">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-13T01:40:48.000Z">
+<meta property="article:modified_time" content="2026-12-11T06:33:52.322Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Maxwell 粘弹性">
+<meta property="article:tag" content="NTFA">
+<meta property="article:tag" content="增量变分原理">
+<meta property="article:tag" content="广义标准材料">
+<meta property="article:tag" content="线性硬化粘塑性">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/inelas/%E9%9D%9E%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/inelas/%E9%9D%9E%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/","path":"mech/inelas/非均匀场变换分析/","title":"非均匀场变换分析"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>非均匀场变换分析 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/inelas/%E9%9D%9E%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%95%E8%83%9E%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">单胞问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E7%94%B1%E8%83%BD%E5%92%8C%E8%80%97%E6%95%A3%E5%8A%BF"><span class="nav-number">1.1.</span> <span class="nav-text">自由能和耗散势</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86"><span class="nav-number">1.2.</span> <span class="nav-text">增量变分原理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9D%9E%E5%9D%87%E5%8C%80%E5%8F%98%E5%BD%A2%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.</span> <span class="nav-text">非均匀变形模式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E6%95%B0%E7%9A%84%E6%BC%94%E5%8C%96%E6%96%B9%E7%A8%8B"><span class="nav-number">2.1.</span> <span class="nav-text">系数的演化方程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-1maxwell-%E7%B2%98%E5%BC%B9%E6%80%A7%E6%9C%AC%E6%9E%84"><span class="nav-number">2.2.</span> <span class="nav-text">案例 1：Maxwell 粘弹性本构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8F%E8%A7%82%E8%80%97%E6%95%A3%E5%8A%BF%E7%9A%84%E8%BF%91%E4%BC%BC"><span class="nav-number">3.</span> <span class="nav-text">宏观耗散势的近似</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%B9%E5%81%B6%E5%8A%BF%E5%87%BD%E6%95%B0"><span class="nav-number">3.1.</span> <span class="nav-text">对偶势函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B-2%E6%9C%89%E7%BA%BF%E6%80%A7%E8%BF%90%E5%8A%A8%E7%A1%AC%E5%8C%96%E7%9A%84%E7%B2%98%E5%A1%91%E6%80%A7%E6%9C%AC%E6%9E%84"><span class="nav-number">3.2.</span> <span class="nav-text">案例
+2：有线性运动硬化的粘塑性本构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9-ntfa-%E7%9A%84%E8%AF%84%E8%AE%BA"><span class="nav-number">4.</span> <span class="nav-text">对 NTFA 的评论</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/inelas/%E9%9D%9E%E5%9D%87%E5%8C%80%E5%9C%BA%E5%8F%98%E6%8D%A2%E5%88%86%E6%9E%90/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="非均匀场变换分析 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          非均匀场变换分析
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-08-13 09:40:48" itemprop="dateCreated datePublished" datetime="2026-08-13T09:40:48+08:00">2026-08-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 14:33:52" itemprop="dateModified" datetime="2026-12-11T14:33:52+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" itemprop="url" rel="index"><span itemprop="name">降阶多尺度</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>这篇文档主要参考论文 <span class="exturl" data-url="aHR0cHM6Ly9kb2kub3JnLzEwLjEwMTYvai5qbXBzLjIwMTYuMDIuMDA1">A model-reduction
+approach in micromechanics of materials preserving the variational
+structure of constitutive relations<i class="fa fa-external-link-alt"></i></span>，学习 NTFA 是如何拓展 TFA
+的工作，如何通过广义标准材料获得假设本征应变模式的系数的演化方程。</p>
+<h2 id="单胞问题">单胞问题</h2>
+<h3 id="自由能和耗散势">自由能和耗散势</h3>
+<p>设复合材料 <span class="math inline">\(\Theta\)</span> 由 <span
+class="math inline">\(N\)</span> 相组分构成，组分材料可以使用 Helmholtz
+自由能 <span class="math inline">\(\omega\)</span> 和耗散势函数 <span
+class="math inline">\(\varphi\)</span>
+描述本构关系（包括状态和演化方程），在单胞区域内，自由能和耗散势是关于细观尺度坐标
+<span class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>
+的标量值场变量：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:micro_potential}
+\omega(\boldsymbol{\mathsf{y}},\, \boldsymbol{\varepsilon},\,
+\boldsymbol{\mu})
+=\sum_{\alpha=1}^{N} \chi^{(\alpha)}(\boldsymbol{\mathsf{y}})
+\omega^{(\alpha)}( \boldsymbol{\varepsilon},\, \boldsymbol{\mu}),\quad
+\varphi(\boldsymbol{\mathsf{y}},\, \dot{\boldsymbol{\mu}})
+=\sum_{\alpha=1}^{N} \chi^{(\alpha)}(\boldsymbol{\mathsf{y}})
+\varphi^{(\alpha)}( \dot{\boldsymbol{\mu}} ),
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\omega^{(\alpha)}\)</span> 和 <span
+class="math inline">\(\varphi^{(\alpha)}\)</span> 分别是材料相 <span
+class="math inline">\(\alpha\)</span> 单位体积的 Helmholtz
+自由能和耗散势函数，<span
+class="math inline">\(\boldsymbol{\varepsilon}\)</span> 和 <span
+class="math inline">\(\boldsymbol{\mu}\)</span> 分别是材料在点 <span
+class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>
+处的应变和状态变量，记号 <span
+class="math inline">\(\dot{\square}\)</span> 表示物理量 <span
+class="math inline">\(\square\)</span> 的物质导数，<span
+class="math inline">\(\chi^{(\alpha)}\)</span> 是材料相 <span
+class="math inline">\(\alpha\)</span>
+的特征函数。以上预设的函数形式可参考以凸分析为基础的广义标准材料模型。单胞域内的应力平衡方程和几何方程分别为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:uc_eqs}
+\left\{\begin{aligned}
+&amp;\nabla \cdot \boldsymbol{\sigma} = \boldsymbol{\mathsf{0}},\\
+&amp;\boldsymbol{\varepsilon}
+= \boldsymbol{\varepsilon}^{\mathtt{c}} +
+\tilde{\boldsymbol{\varepsilon}},\quad
+\tilde{\boldsymbol{\varepsilon}} \in \mathscr{E}_{0},
+\end{aligned}\right.
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{c}}\)</span>
+是施加的宏观应变，<span
+class="math inline">\(\tilde{\boldsymbol{\varepsilon}}\)</span>
+是运动学允许的应变扰动场，<span class="math inline">\(\langle
+\tilde{\boldsymbol{\varepsilon}} \rangle=\boldsymbol{0}\)</span>，其中
+<span class="math inline">\(\langle \bullet \rangle\)</span>
+是单胞区域内的体积平均算子。同样还需要补充的是局部的状态方程和演化方程，由自由能和耗散势函数的偏导数分别给出：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stat_dissip_strong_local}
+\begin{cases}
+\boldsymbol{\sigma}
+= \dfrac{\partial \omega}{\partial \boldsymbol{\varepsilon}}, &amp;
+\text{state law},\\
+\dfrac{\partial \omega}{\partial \boldsymbol{\mu}}
++ \dfrac{\partial \varphi}{\partial \dot{\boldsymbol{\mu}}} = 0,
+&amp;\text{evolution law}.
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>宏观的应力响应为细观尺度应力场的体积平均：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_macro_stress}
+\boldsymbol{\sigma}^{\mathtt{c}} \triangleq \langle \boldsymbol{\sigma}
+\rangle.
+\end{equation}
+\]</span></p>
+<h3 id="增量变分原理">增量变分原理</h3>
+<p>现在考虑将分析步时间离散为 <span class="math inline">\(t_{0}=0,\,
+t_{1},\, t_{2},\, \ldots,t_{n},\ldots\)</span>，并已知在 <span
+class="math inline">\(t_{n}\)</span>
+以及之前所有时刻的场变量取值，那么定义 <span
+class="math inline">\(t_{n}\)</span> 时刻的增量泛函</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:micro_inc_funcl}
+\mathcal{F}_{\Delta}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\varepsilon},\, \boldsymbol{\mu})
+\triangleq \sum_{\alpha=1}^{N} \chi^{(\alpha)}(\boldsymbol{\mathsf{y}})
+\Big( \omega^{(\alpha)}(\boldsymbol{\varepsilon},\, \boldsymbol{\mu})
++ \Delta t \varphi^{(\alpha)}\big(
+\tfrac{\boldsymbol{\mu}-\boldsymbol{\mu}_{n}}{\Delta t} \big)  \Big),
+\end{equation}
+\]</span></p>
+<p>那么在点 <span class="math inline">\(\boldsymbol{\mathsf{y}}\)</span>
+处，和式 <span
+class="math inline">\(\eqref{eq:stat_dissip_strong_local}\)</span>
+等价的增量变分原理为：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stat_dissip_vari_local}
+\omega_{\Delta} (\boldsymbol{\mathsf{y}},\, \boldsymbol{\varepsilon})
+\triangleq \inf_{\boldsymbol{\mu}\in \mathscr{U}}
+\mathcal{F}_{\Delta}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\varepsilon},\, \boldsymbol{\mu}),\quad
+\boldsymbol{\sigma} = \frac{\partial \omega_{\Delta}}{\partial
+\boldsymbol{\varepsilon}},
+\end{equation}
+\]</span></p>
+<p>式中，有限维空间 <span class="math inline">\(\mathscr{U}\)</span>
+表示 <span class="math inline">\(\boldsymbol{\mu}\)</span>
+所属的向量空间，其维度记作 <span
+class="math inline">\(K\)</span>。泛函取极值的欧拉–拉格朗日方程则对应为演化方程
+<span
+class="math inline">\(\eqref{eq:stat_dissip_strong_local}\)</span>。Suquet
+等人通过单胞域内的变分问题，定义宏观的应变能</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_helmholtz}
+W_{\Delta}(\boldsymbol{\varepsilon}^{\mathtt{c}})
+\triangleq
+\inf_{\tilde{\boldsymbol{\varepsilon}}\in \mathscr{E}_{0}} \big\langle
+\omega_{\Delta}(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}}) \big\rangle
+=\inf_{\tilde{\boldsymbol{\varepsilon}}\in
+\mathscr{E}_{0}}\inf_{\boldsymbol{\mu}\in L^{2}}  \big\langle
+\mathcal{F}_{\Delta}(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}},\, \boldsymbol{\mu}) \big\rangle,
+\end{equation}
+\]</span></p>
+<p>以及宏观应力等于</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma}^{\mathtt{c}}
+= \frac{\partial W_{\Delta}}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}.
+\]</span></p>
+<p>其中，<span class="math inline">\(L^{2}\)</span>
+是在单胞内平方可积的本征应变场空间。</p>
+<h2 id="非均匀变形模式">非均匀变形模式</h2>
+<p>NTFA 假设单胞域内的状态变量场由如下 <span
+class="math inline">\(M\)</span> 个非均匀变形模式 <span
+class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span>，以及随时间演化的系数
+<span class="math inline">\(\mathsf{q}^{(k)}\)</span> 组成：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ansatz_sv_field}
+\begin{aligned}
+\text{Ansatz}: \boldsymbol{\mu}(\boldsymbol{\mathsf{y}},\, t)
+&amp;= \sum_{k=1}^{M}
+\mathsf{q}^{(k)}(t)\boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}})
+\triangleq \hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\mathsf{q}}(t)),\\
+\boldsymbol{\mathsf{q}}(t) &amp;\triangleq \begin{pmatrix}
+\mathsf{q}^{(1)}(t)&amp;\mathsf{q}^{(2)}(t)&amp;\cdots\mathsf{q}^{(M)}(t)
+\end{pmatrix}^{\top},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>并假设模式 <span
+class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span>
+之间线性无关。因此非均匀变形模式在有限维空间 <span
+class="math inline">\(\text{span}\, \{ \boldsymbol{\mu}^{(k)}
+\}\)</span> 中，从而式 <span
+class="math inline">\(\eqref{eq:macro_helmholtz}\)</span>
+定义的宏观应变能 <span class="math inline">\(W_{\Delta}\)</span>
+有如下不等式约束关系：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ineq}
+\begin{aligned}
+W_{\Delta}(\boldsymbol{\varepsilon}^{\mathtt{c}})
+&amp;=\inf_{\tilde{\boldsymbol{\varepsilon}}\in \mathscr{E}_{0}}
+\inf_{\boldsymbol{\mu}\in L^{2}} \big\langle
+\mathcal{F}_{\Delta}(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}},\, \boldsymbol{\mu}) \big\rangle\\
+&amp;\leq \inf_{\tilde{\boldsymbol{\varepsilon}}\in \mathscr{E}_{0}}
+\inf_{\boldsymbol{\mathsf{q}}\in\mathbb{R}^{M}}
+\big\langle
+\mathcal{F}_{\Delta}\big(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}},\,
+\hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{q}})\big) \big\rangle\\
+&amp;= \inf_{\boldsymbol{\mathsf{q}}\in \mathbb{R}^{M}}
+\Big( \Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
++ \Delta t \Phi\big(
+(\boldsymbol{\mathsf{q}}-\boldsymbol{\mathsf{q}}_{n})/\Delta t \big)
+\Big)
+\triangleq W_{\Delta}^{+}(\boldsymbol{\varepsilon}^{\mathtt{c}}),
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>其中，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_potential}
+\begin{aligned}
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
+&amp;\triangleq \inf_{\tilde{\boldsymbol{\varepsilon}}\in
+\mathscr{E}_{0}}
+\big\langle
+\omega\big(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}},\,
+\hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{q}})\big)
+\big\rangle,\\
+\Phi\big( (\boldsymbol{\mathsf{q}}-\boldsymbol{\mathsf{q}}_{n})/\Delta t
+\big)
+&amp;\triangleq \big\langle \varphi\big[
+(\hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{q}})-\hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{q}}_{n}))/\Delta
+t \big] \big\rangle.
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>观察 <span class="math inline">\(W_{\Delta}^{+}\)</span> 定义式 <span
+class="math inline">\(\eqref{eq:ineq}\)</span>，可以看到，其保留了细观尺度增量变分原理相似的数学结构
+<span
+class="math inline">\(\eqref{eq:stat_dissip_vari_local}\)</span>。同样地，式
+<span class="math inline">\(\eqref{eq:macro_potential}\)</span>
+也和细观尺度的势函数具有相似的结构（函数 <span
+class="math inline">\(\Phi\)</span> 应按照 <span
+class="math inline">\(\Delta t\to 0^{+}\)</span>
+的极限情况理解），状态变量从无穷维的状态变量场 <span
+class="math inline">\(\boldsymbol{\mu}\)</span> 转变为有限维的状态向量
+<span class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>。同时，式
+<span class="math inline">\(\eqref{eq:macro_potential}\)</span>
+的变分问题 <span class="math inline">\(\Pi\)</span> 是固定状态变量 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+后的弹性问题。NTFA 使用 <span
+class="math inline">\(W_{\Delta}^{+}\)</span> 代替 <span
+class="math inline">\(W_{\Delta}\)</span>，宏观应力和式 <span
+class="math inline">\(\eqref{eq:ineq}\)</span>
+提供的变分原理的极值条件（欧拉–拉格朗日方程）分别对应为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stat_dissip_strong_macro}
+\begin{cases}
+\boldsymbol{\sigma}^{\mathtt{c}}
+\simeq \dfrac{\partial W_{\Delta}^{+}}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}
+= \dfrac{\partial \Pi}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}),\\
+\dfrac{\partial \Pi}{\partial
+\boldsymbol{\mathsf{q}}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
++ \dfrac{\partial \Phi}{\partial \dot{\boldsymbol{\mathsf{q}}}}\big(
+\dot{\boldsymbol{\mathsf{q}}} \big)
+= 0,
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>将上式与式 <span
+class="math inline">\(\eqref{eq:stat_dissip_strong_local}\)</span>
+的结构进行对比，可以看到两者在结构上的相似性。状态变量 <span
+class="math inline">\((\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})\)</span>，宏观 Helmholtz 自由能 <span
+class="math inline">\(\Pi\)</span> 和耗散势 <span
+class="math inline">\(\Phi\)</span>，共同组成了非线性复合材料的宏观本构。</p>
+<h3 id="系数的演化方程">系数的演化方程</h3>
+<p>接下来进一步探索 NTFA 中系数 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span> 的演化方程。式
+<span class="math inline">\(\eqref{eq:macro_potential}\)</span>
+可视作含参数 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span> 的方程，分别对
+<span class="math inline">\(\mathsf{q}^{(k)}\)</span> 求偏导数得到</p>
+<p><span class="math display">\[
+\frac{\partial \Pi}{\partial
+\mathsf{q}^{(k)}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
+= \Big\langle
+\frac{\partial \omega}{\partial \boldsymbol{\mu}}:
+\boldsymbol{\mu}^{(k)}
+\Big\rangle,\quad
+\frac{\partial \Phi}{\partial \dot{\mathsf{q}}^{(k)}}(
+\dot{\boldsymbol{\mathsf{q}}} )
+= \Big\langle
+\frac{\partial \varphi}{\partial \dot{\boldsymbol{\mu}}}:
+\boldsymbol{\mu}^{(k)}
+\Big\rangle,
+\]</span></p>
+<p>结合式 <span
+class="math inline">\(\eqref{eq:stat_dissip_strong_macro}\)</span>，实际上得到了如下关于
+<span class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+的常微分方程组：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:reduced_odes}
+\begin{aligned}
+\frac{\partial \Pi}{\partial
+\mathsf{q}^{(k)}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
++ \frac{\partial \Phi}{\partial \dot{\mathsf{q}}^{(k)}}(
+\dot{\boldsymbol{\mathsf{q}}} )
+&amp;= \Big\langle
+\Big( \frac{\partial \omega}{\partial
+\boldsymbol{\mu}}(\boldsymbol{\varepsilon},\, \boldsymbol{\mu})
++ \frac{\partial \varphi}{\partial
+\dot{\boldsymbol{\mu}}}(\dot{\boldsymbol{\mu}}) \Big)
+: \boldsymbol{\mu}^{(k)} \Big\rangle
+\\&amp;= 0,\quad k=1,2,\ldots,M.
+\end{aligned}
+\end{equation}
+\]</span></p>
+<h3 id="案例-1maxwell-粘弹性本构">案例 1：Maxwell 粘弹性本构</h3>
+<p>以下将以粘弹性材料为例，说明如何通过预先计算给出 <span
+class="math inline">\(\eqref{eq:reduced_odes}\)</span>
+的常微分方程组。设单胞组分满足 Maxwell 粘弹性本构关系：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:consti_visco}
+\boldsymbol{\sigma}(\boldsymbol{\mathsf{y}}) =
+\mathbb{L}(\boldsymbol{\mathsf{y}})
+:\big(
+\boldsymbol{\varepsilon}(\boldsymbol{\mathsf{y}})-\boldsymbol{\varepsilon}_{\mathtt{v}}(\boldsymbol{\mathsf{y}})
+\big),\quad
+\dot{\boldsymbol{\varepsilon}}_{\mathtt{v}}(\boldsymbol{\mathsf{y}}) =
+\mathbb{M}_{\mathtt{v}}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\sigma}(\boldsymbol{\mathsf{y}}),
+\end{equation}
+\]</span></p>
+<p>式中，<span
+class="math inline">\(\boldsymbol{\varepsilon}_{\mathtt{v}}\)</span>
+表示粘性应变，<span class="math inline">\(\mathbb{L}\)</span>
+是四阶弹性刚度张量，<span
+class="math inline">\(\mathbb{M}_{\mathtt{v}}\)</span>
+也是四阶张量，关联粘性应变率 <span
+class="math inline">\(\dot{\boldsymbol{\varepsilon}}_{\mathtt{v}}\)</span>
+和应力。<span class="math inline">\(\mathbb{L}\)</span> 和 <span
+class="math inline">\(\mathbb{M}_{\mathtt{v}}\)</span>
+是在各个材料相上取常值的分布函数，用材料相 <span
+class="math inline">\(\alpha\)</span> 的特征函数 <span
+class="math inline">\(\chi^{(\alpha)}\)</span> 可以表示为</p>
+<p><span class="math display">\[
+\mathbb{L}(\boldsymbol{\mathsf{y}})
+=
+\sum_{\alpha=1}^{N}\chi^{(\alpha)}(\boldsymbol{\mathsf{y}})\mathbb{L}^{(\alpha)},
+\quad
+\mathbb{M}_{\mathtt{v}}(\boldsymbol{\mathsf{y}})
+=
+\sum_{\alpha=1}^{N}\chi^{(\alpha)}(\boldsymbol{\mathsf{y}})\mathbb{M}_{\mathtt{v}}^{(\alpha)}.
+\]</span></p>
+<p>与本构关系 <span
+class="math inline">\(\eqref{eq:consti_visco}\)</span> 对应的材料相
+<span class="math inline">\(\alpha\)</span> 的 Helmholtz
+自由能和耗散势函数写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:visco_potential}
+\begin{aligned}
+\omega^{(\alpha)}(\boldsymbol{\varepsilon},\,
+\boldsymbol{\varepsilon}_{\mathtt{v}})
+&amp;\triangleq \frac{1}{2} ( \boldsymbol{\varepsilon} -
+\boldsymbol{\varepsilon}_{\mathtt{v}} )
+:\mathbb{L}^{(\alpha)}:( \boldsymbol{\varepsilon} -
+\boldsymbol{\varepsilon}_{\mathtt{v}} ),\\
+\varphi^{(\alpha)}(\dot{\boldsymbol{\varepsilon}}_{\mathtt{v}})
+&amp;\triangleq \frac{1}{2} \dot{\boldsymbol{\varepsilon}}_{\mathtt{v}}
+: \mathbb{L}_{\mathtt{v}}
+: \dot{\boldsymbol{\varepsilon}}_{\mathtt{v}},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，四阶张量 <span
+class="math inline">\(\mathbb{L}_{\mathtt{v}}\triangleq(\mathbb{M}_{\mathtt{v}})^{-1}\)</span>。在选择式
+<span class="math inline">\(\eqref{eq:ansatz_sv_field}\)</span>
+作为粘性应变场 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{\mathtt{v}}\)</span>
+的降阶表示后，式 <span
+class="math inline">\(\eqref{eq:macro_potential}\)</span> 中变分问题</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:variational_thermo_elas}
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
+= \inf_{\tilde{\boldsymbol{\varepsilon}}\in \mathscr{E}_{0}}
+\big\langle
+\omega\big(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}},\,
+\hat{\boldsymbol{\mu}}(\boldsymbol{\mathsf{q}})\big)
+\big\rangle
+\end{equation}
+\]</span></p>
+<p>对应的热弹性方程的解可通过线性的场变换算子 <span
+class="math inline">\(\mathcal{D}\)</span> 表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fine_scale_strain}
+\begin{aligned}
+\boldsymbol{\varepsilon}^{\star}(\boldsymbol{\mathsf{y}})
+&amp;= \boldsymbol{\varepsilon}^{\mathtt{c}}
++ \tilde{\boldsymbol{\varepsilon}}^{\star}(\boldsymbol{\mathsf{y}})\\
+&amp;= \mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \mathcal{D}*\Big( \sum_{k=1}^{M}
+\mathsf{q}^{(k)}\boldsymbol{\mu}^{(k)} \Big)\\
+&amp;= \mathbb{E}(\boldsymbol{\mathsf{y}}) :
+\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \sum_{k=1}^{M} \mathsf{q}^{(k)}
+\boldsymbol{P}^{(k)}(\boldsymbol{\mathsf{y}}),  \quad
+\boldsymbol{P}^{(k)}(\boldsymbol{\mathsf{y}})\triangleq
+\mathcal{D}*\boldsymbol{\mu}^{(k)},
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{P}^{(k)}\)</span>
+是变形模式 <span class="math inline">\(\boldsymbol{\mu}^{(k)}\)</span>
+在场变换算子作用后得到的影响函数（应变场）。将上述应变场表达式代入到式
+<span class="math inline">\(\eqref{eq:consti_visco}\)</span>
+中，即得到应力场表达式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stress_field}
+\begin{aligned}
+\boldsymbol{\sigma}(\boldsymbol{\mathsf{y}})
+=\mathbb{L}(\boldsymbol{\mathsf{y}}):\mathbb{E}(\boldsymbol{\mathsf{y}}):\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \sum_{k=1}^{M} \mathsf{q}^{(k)}
+\boldsymbol{A}^{(k)}(\boldsymbol{\mathsf{y}}), \\
+\boldsymbol{A}^{(k)}(\boldsymbol{\mathsf{y}}) \triangleq
+\mathbb{L}(\boldsymbol{\mathsf{y}}) : \big(
+\boldsymbol{P}^{(k)}(\boldsymbol{\mathsf{y}})
+- \boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}})\big).
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>结合粘弹性材料具体的势函数表达式 <span
+class="math inline">\(\eqref{eq:visco_potential}\)</span>，将应变场
+<span class="math inline">\(\eqref{eq:fine_scale_strain}\)</span>
+和本征应变场 <span
+class="math inline">\(\eqref{eq:ansatz_sv_field}\)</span>
+代入到宏观势函数 <span class="math inline">\(\Pi\)</span> 的表达式 <span
+class="math inline">\(\eqref{eq:macro_potential}\)</span> 中，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:reduced_macro_helmholtz}
+\begin{aligned}
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
+&amp;= \big\langle
+\omega\big(\boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}}^{\star},\, \sum_{k=1}^{M}
+\mathsf{q}^{(k)}\boldsymbol{\mu}^{(k)}\big)
+\big\rangle\\
+&amp;= \frac{1}{2} \Big\langle \sum_{\alpha=1}^{N}\chi^{(\alpha)}
+\Big( \boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}}^{\star} - \sum_{k=1}^{M}
+\mathsf{q}^{(k)}\boldsymbol{\mu}^{(k)} \Big)
+:\mathbb{L}^{(\alpha)}:\Big( \boldsymbol{\varepsilon}^{\mathtt{c}}
++\tilde{\boldsymbol{\varepsilon}}^{\star} - \sum_{k=1}^{M}
+\mathsf{q}^{(k)}\boldsymbol{\mu}^{(k)} \Big)
+\Big\rangle,
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>若使用 <span
+class="math inline">\(\{\bullet\}_{\mathtt{vgt}}\)</span> 表示使用 Voigt
+记法将张量映射为列向量或矩阵，并给出如下矩阵记号：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:def_matrix}
+\begin{aligned}
+\underbrace{\mathbb{L}^{\mathtt{c}}}_{6\times 6} \triangleq \{\langle
+\mathbb{E}:\mathbb{L}:\mathbb{E} \rangle\}_{\mathtt{vgt}},\quad
+\underbrace{\boldsymbol{\mathsf{A}}}_{6\times M}(:,\, k) \triangleq
+\{ \langle \mathbb{E}^{\top} : \mathbb{L} : \boldsymbol{\mu}^{(k)}
+\rangle \}_{\mathtt{vgt}},\\
+\underbrace{\boldsymbol{\mathsf{D}}}_{M\times M}(k,\, l)
+\triangleq \langle \boldsymbol{\mu}^{(k)} : \mathbb{L} :
+\boldsymbol{P}^{(l)} \rangle, \quad
+\underbrace{\boldsymbol{\mathsf{L}}}_{M\times M}(k,\, l)
+\triangleq \langle \boldsymbol{\mu}^{(k)} : \mathbb{L} :
+\boldsymbol{\mu}^{(l)} \rangle.
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>为简便起见还是使用张量记号表示四阶张量 <span
+class="math inline">\(\mathbb{L}^{\mathtt{c}}\)</span>，以及之后用到的所有的二阶对称张量，但四阶张量均为
+<span class="math inline">\(6\times 6\)</span> 的矩阵，二阶对称张量均为
+<span class="math inline">\(6 \times 1\)</span>
+的列向量。由此，宏观势函数 <span
+class="math inline">\(\eqref{eq:reduced_macro_helmholtz}\)</span>
+可表示为</p>
+<p><span class="math display">\[
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
+=
+\frac{1}{2}\boldsymbol{\varepsilon}^{\mathtt{c},\top}\mathbb{L}^{\mathtt{c}}\boldsymbol{\varepsilon}^{\mathtt{c}}
+- \boldsymbol{\varepsilon}^{\mathtt{c},\top}
+\boldsymbol{\mathsf{A}}\boldsymbol{\mathsf{q}}
++ \frac{1}{2} \boldsymbol{\mathsf{q}}^{\top} ( \boldsymbol{\mathsf{L}} -
+\boldsymbol{\mathsf{D}} )\boldsymbol{\mathsf{q}}.
+\]</span></p>
+<p>类似地，式 <span
+class="math inline">\(\eqref{eq:macro_potential}\)</span>
+定义的宏观耗散势在代入具体的粘弹性本构 <span
+class="math inline">\(\eqref{eq:visco_potential}\)</span>
+和假设的本征应变场 <span
+class="math inline">\(\eqref{eq:ansatz_sv_field}\)</span> 之后，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_dissip_potential}
+\Phi(\dot{\boldsymbol{\mathsf{q}}})
+= \frac{1}{2} \dot{\boldsymbol{\mathsf{q}}}^{\top}
+\boldsymbol{\mathsf{L}}_{\mathtt{v}}\dot{\boldsymbol{\mathsf{q}}}, \quad
+\underbrace{\boldsymbol{\mathsf{L}}_{\mathtt{v}}}_{M\times M}(k,\, l)
+\triangleq \langle \boldsymbol{\mu}^{(k)} : \mathbb{L}_{\mathtt{v}} :
+\boldsymbol{\mu}^{(l)} \rangle.
+\end{equation}
+\]</span></p>
+<p>将 <span class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+记作与 <span class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+功共轭的热力学力，那么有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:stat_dissip_reduced_macro}
+\begin{cases}
+\boldsymbol{\mathsf{f}} = - \dfrac{\partial
+\Pi}{\partial\boldsymbol{\mathsf{q}} }
+= \boldsymbol{\mathsf{A}}^{\top} \boldsymbol{\varepsilon}^{\mathtt{c}} +
+(\boldsymbol{\mathsf{D}} -
+\boldsymbol{\mathsf{L}})\boldsymbol{\mathsf{q}},&amp;\text{state law},\\
+\boldsymbol{\mathsf{f}} = \dfrac{\partial
+\Phi}{\partial\dot{\boldsymbol{\mathsf{q}}} }
+= \boldsymbol{\mathsf{L}}_{\mathtt{v}}\dot{\boldsymbol{\mathsf{q}}},
+&amp;\text{evolution law},
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>结合上式，得到关于 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+的常微分方程组为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ode_macro_stat_vars}
+\boldsymbol{\mathsf{L}}_{\mathtt{v}}\dot{\boldsymbol{\mathsf{q}}}
+= \boldsymbol{\mathsf{A}}^{\top} \boldsymbol{\varepsilon}^{\mathtt{c}} +
+(\boldsymbol{\mathsf{D}} -
+\boldsymbol{\mathsf{L}})\boldsymbol{\mathsf{q}},
+\end{equation}
+\]</span></p>
+<p>或者等价地写成关于 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+的常微分方程组</p>
+<p><span class="math display">\[
+\dot{\boldsymbol{\mathsf{f}}} = \boldsymbol{\mathsf{A}}^{\top}
+\dot{\boldsymbol{\varepsilon}}^{\mathtt{c}} + (\boldsymbol{\mathsf{D}} -
+\boldsymbol{\mathsf{L}})(\boldsymbol{\mathsf{L}}_{\mathtt{v}})^{-1}\boldsymbol{\mathsf{f}}.
+\]</span></p>
+<h2 id="宏观耗散势的近似">宏观耗散势的近似</h2>
+<h3 id="对偶势函数">对偶势函数</h3>
+<p>在上面给出的粘弹性材料的例子中，式 <span
+class="math inline">\(\eqref{eq:visco_potential}\)</span> 的耗散势 <span
+class="math inline">\(\Phi\)</span>
+是简单的二次型，因而最后能解析地给出宏观状态变量的演化方程。但在一般的非弹性问题中，宏观耗散势可能无法写成二次型，即使用二次型作近似，类似于式
+<span class="math inline">\(\eqref{eq:macro_dissip_potential}\)</span>
+中 <span
+class="math inline">\(\boldsymbol{\mathsf{L}}_{\mathtt{v}}\)</span>
+也可能与 <span
+class="math inline">\(\dot{\boldsymbol{\mathsf{q}}}\)</span>
+相关，在求偏导数之后得到的常微分方程组为 <span
+class="math inline">\(\boldsymbol{g}(\dot{\boldsymbol{\mathsf{q}}})=\boldsymbol{f}(\boldsymbol{\mathsf{q}},\,
+t)\)</span>，其中函数 <span
+class="math inline">\(\boldsymbol{g}\)</span>
+是非线性的。因此接下来的问题是使用耗散势的对偶函数 <span
+class="math inline">\(\hat{\Phi}^{*}\)</span> 代替 <span
+class="math inline">\(\Phi\)</span>，由此对功共轭的热力学力 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+求偏导之后，可直接得到 <span
+class="math inline">\(\dot{\boldsymbol{\mathsf{q}}}\)</span>
+的方程组：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ode_q}
+\dot{\boldsymbol{\mathsf{q}}} = \frac{\partial \hat{\Phi}^{*}}{\partial
+\boldsymbol{\mathsf{f}}}.
+\end{equation}
+\]</span></p>
+<p>为得到上述函数形式，首先用 Legendre 变换表示耗散势 <span
+class="math inline">\(\varphi\)</span>：</p>
+<p><span class="math display">\[
+\varphi(\dot{\boldsymbol{\mu}})
+= \sup_{\boldsymbol{\tau}\in L^{2}} \big( \dot{\boldsymbol{\mu}} :
+\boldsymbol{\tau}
+- \varphi^{*}(\boldsymbol{\tau})\big).
+\]</span></p>
+<p>再将上式代入到增量变分原理中，求体积平均后得到</p>
+<p><span class="math display">\[
+\langle \mathcal{F}_{\Delta}(\boldsymbol{\varepsilon},\,
+\boldsymbol{\mu}) \rangle
+= \sup_{\boldsymbol{\tau}\in L^{2}}\Big( \langle
+\omega(\boldsymbol{\varepsilon},\, \boldsymbol{\mu}) \rangle
++ \langle (\boldsymbol{\mu}-\boldsymbol{\mu}_{n}) : \boldsymbol{\tau}
+\rangle
+-\Delta t \langle \varphi^{*}(\boldsymbol{\tau}) \rangle
+\Big),
+\]</span></p>
+<p>将假设的本征应变变形模式代入，再求极值，得到（注意其中 <span
+class="math inline">\(\tilde{\boldsymbol{\varepsilon}}\)</span> 和 <span
+class="math inline">\(\boldsymbol{\tau}\)</span>
+是完全解耦的，所以可以交换 <span class="math inline">\(\inf\)</span> 和
+<span class="math inline">\(\sup\)</span> 的顺序）</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:temp_a}
+\begin{aligned}
+&amp;\inf_{\tilde{\boldsymbol{\varepsilon}}\in \mathscr{E}_{0}}
+\inf_{\boldsymbol{\mu}\in L^{2}} \langle
+\mathcal{F}_{\Delta}(\boldsymbol{\varepsilon},\, \boldsymbol{\mu})
+\rangle \\
+\leq&amp; \inf_{\boldsymbol{\mathsf{q}}\in \mathbb{R}^{M}}
+\sup_{\boldsymbol{\tau}\in L^{2}}\Big(
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
++ \sum_{k=1}^{M} (\mathsf{q}^{(k)}-\mathsf{q}_{n}^{(k)}) \langle
+\boldsymbol{\mu}^{(k)} : \boldsymbol{\tau} \rangle
+-\Delta t \langle \varphi^{*}(\boldsymbol{\tau}) \rangle
+\Big).
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>当场变量 <span class="math inline">\(\boldsymbol{\tau}\)</span>
+取任意值时，上式不等号的右端项与式 <span
+class="math inline">\(\eqref{eq:ineq}\)</span>
+中不等号的右端项是完全等价的。Fritzen 等人假设场变量 <span
+class="math inline">\(\boldsymbol{\tau}\)</span> 取值为求解热弹性问题
+<span class="math inline">\(\eqref{eq:variational_thermo_elas}\)</span>
+得到的自平衡应力场：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:assume_tau}
+\boldsymbol{\tau}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{p}})
+\triangleq -\frac{\partial \omega}{\partial \boldsymbol{\mu}
+}(\boldsymbol{\varepsilon}^{\mathtt{c}}+\tilde{\boldsymbol{\varepsilon}}^{\star},\,
+\sum_{k=1}^{M}\mathsf{p}^{(k)}\boldsymbol{\mu}^{(k)}),
+\end{equation}
+\]</span></p>
+<p>注意，这一在有限维空间中的选择意味着，在将上式代入式 <span
+class="math inline">\(\eqref{eq:temp_a}\)</span>
+右端项之后，不再有不等关系。代入之后得到</p>
+<p><span class="math display">\[
+\begin{equation}\notag
+\begin{aligned}
+\text{R. H. S. of Eq. }\eqref{eq:temp_a}
+&amp;= \inf_{\boldsymbol{\mathsf{q}}\in \mathbb{R}^{M}}
+\sup_{\boldsymbol{\mathsf{p}}\in \mathbb{R}^{M}}\Big(
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
++ \sum_{k=1}^{M} (\mathsf{q}^{(k)}-\mathsf{q}_{n}^{(k)}) \langle
+\boldsymbol{\mu}^{(k)} :
+\boldsymbol{\tau}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{p}}) \rangle
+-\Delta t \big\langle
+\varphi^{*}\big(\boldsymbol{\tau}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{p}})\big) \big\rangle
+\Big).
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>上式关于 <span class="math inline">\(\mathsf{q}^{(k)}\)</span>
+的极值条件为（极值点记作 <span
+class="math inline">\(\check{\boldsymbol{\mathsf{q}}}\)</span>）</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cond_min_xi}
+\frac{\partial \Pi}{\partial
+\mathsf{q}^{(k)}}\Big|_{\check{\mathsf{q}}^{(k)}} + \langle
+\boldsymbol{\mu}^{(k)} : \boldsymbol{\tau} \rangle
+= 0,\quad k=1,2,\ldots,M,
+\end{equation}
+\]</span></p>
+<p>以及关于 <span class="math inline">\(\mathsf{p}^{(l)}\)</span>
+的极值条件为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cond_min_p}
+\sum_{k=1}^{M} (\mathsf{q}^{(k)}-\mathsf{q}_{n}^{(k)})
+\big\langle \boldsymbol{\mu}^{(k)}
+: \frac{\partial \boldsymbol{\tau}}{\partial \mathsf{p}^{(l)}}
+\big\rangle
+=\Delta t \big\langle \frac{\partial \varphi^{*}}{\partial
+\mathsf{p}^{(l)}} \big\rangle, \quad
+l=1,2,\ldots,M.
+\end{equation}
+\]</span></p>
+<p>接下来将说明当场变量 <span
+class="math inline">\(\boldsymbol{\tau}\)</span> 按照式 <span
+class="math inline">\(\eqref{eq:assume_tau}\)</span> 由 <span
+class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>
+给出时，并在进一步假设泛函 <span class="math inline">\(\Pi\)</span> 关于
+<span class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+是<strong>严格凸</strong>的情况下，<span
+class="math inline">\(\check{\boldsymbol{\mathsf{q}}} =
+\boldsymbol{\mathsf{p}}\)</span>。一方面，根据式 <span
+class="math inline">\(\eqref{eq:stat_dissip_strong_macro}\)</span>，以及假设的
+<span
+class="math inline">\(\eqref{eq:assume_tau}\)</span>，可得到广义热力学力</p>
+<p><span class="math display">\[
+\mathsf{f}^{(k)}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{p}})
+= -\frac{\partial \Pi}{\partial \mathsf{q}^{(k)}}
+= \langle \boldsymbol{\mu}^{(k)} : \boldsymbol{\tau} \rangle,
+\]</span></p>
+<p>另一方面，根据极值条件 <span
+class="math inline">\(\eqref{eq:cond_min_xi}\)</span>，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:thermo_force}
+\mathsf{f}^{(k)}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\check{\boldsymbol{\mathsf{q}}})
+= -\frac{\partial \Pi}{\partial \mathsf{q}^{(k)}}
+= \langle \boldsymbol{\mu}^{(k)} : \boldsymbol{\tau} \rangle,
+\end{equation}
+\]</span></p>
+<p>应用泛函 <span class="math inline">\(\Pi\)</span> 关于 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+是严格凸的假设，即可得到要证明的结论。对广义热力学力 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span> 进一步关于 <span
+class="math inline">\(\mathsf{q}^{(l)}\)</span> 求偏导数，结合极值条件
+<span class="math inline">\(\eqref{eq:cond_min_p}\)</span>，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:temp_b}
+\frac{\partial \Phi^{*}}{\partial
+\mathsf{q}^{(l)}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
+= \sum_{k=1}^{M} \dot{\mathsf{q}}^{(k)} \frac{\partial
+\mathsf{f}^{(k)}}{\partial \mathsf{q}^{(l)}},\quad
+\Phi^{*} \triangleq \langle
+\varphi^{*}(\boldsymbol{\tau}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})) \rangle.
+\end{equation}
+\]</span></p>
+<p>而势函数 <span class="math inline">\(\Phi^{*}\)</span> 中变量 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span> 又可以写成关于
+<span class="math inline">\((\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{f}})\)</span> 的函数，<span
+class="math inline">\(\hat{\Phi}^{*}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{f}})\triangleq \Phi^{*}\big(
+\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{f}}) \big)\)</span>，继续对 <span
+class="math inline">\(\mathsf{f}^{(k)}\)</span> 求偏导数，得到</p>
+<p><span class="math display">\[
+\frac{\partial \hat{\Phi}^{*}}{\partial \mathsf{f}^{(k)}}
+= \sum_{l=1}^{M} \frac{\partial \Phi^{*}}{\partial \mathsf{q}^{(l)}}
+\frac{\partial \mathsf{q}^{(l)}}{\partial \mathsf{f}^{(k)} },
+\]</span></p>
+<p>结合上述两式，即得到这一节开篇给出的关于 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span> 的微分方程 <span
+class="math inline">\(\eqref{eq:ode_q}\)</span>。整理式 <span
+class="math inline">\(\eqref{eq:ode_q}\)</span> 和 <span
+class="math inline">\(\eqref{eq:thermo_force}\)</span>，得到以下广义标准材料的结构：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:gsm}
+\begin{cases}
+\boldsymbol{\mathsf{f}}
+= -\dfrac{\partial \Pi}{\partial
+\boldsymbol{\mathsf{q}}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}),&amp;\text{state law},\\
+\dot{\boldsymbol{\mathsf{q}}} = \dfrac{\partial \hat{\Phi}^{*}}{\partial
+\boldsymbol{\mathsf{f}}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{f}}), &amp;\text{evolution law},
+\end{cases}
+\end{equation}
+\]</span></p>
+<p>也可以将上式写成关于广义热力学力的常微分方程。对 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span>
+求时间导数，并注意到根据式 <span
+class="math inline">\(\eqref{eq:thermo_force}\)</span>，<span
+class="math inline">\(\partial
+\mathsf{f}^{(k)}/\partial\mathsf{q}^{(l)}=
+\partial^{2}\Pi/\partial\mathsf{q}^{(k)}\partial\mathsf{q}^{(l)}\)</span>
+的指标 <span class="math inline">\(k,l\)</span> 是对称的，再结合式 <span
+class="math inline">\(\eqref{eq:temp_b}\)</span>，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ode_force}
+\begin{aligned}
+\dot{\mathsf{f}}^{(k)}
+&amp;= \frac{\partial \mathsf{f}^{(k)}}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}
+: \dot{\boldsymbol{\varepsilon}}^{\mathtt{c}}
++ \sum_{l=1}^{M} \frac{\partial \mathsf{f}^{(k)}}{\partial
+\mathsf{q}^{(l)}}
+\dot{\mathsf{q}}^{(l)}\\
+&amp;= \frac{\partial \mathsf{f}^{(k)}}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}
+: \dot{\boldsymbol{\varepsilon}}^{\mathtt{c}}
++ \frac{\partial \Phi^{*}}{\partial
+\mathsf{q}^{(k)}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{f}})).
+\end{aligned}
+\end{equation}
+\]</span></p>
+<h3 id="案例-2有线性运动硬化的粘塑性本构">案例
+2：有线性运动硬化的粘塑性本构</h3>
+<p>带有线性运动硬化的粘塑性本构的状态变量为 <span
+class="math inline">\((\boldsymbol{\varepsilon}_{\mathtt{v}},\,
+p)\)</span>，其中 <span
+class="math inline">\(\boldsymbol{\varepsilon}_{\mathtt{v}}\)</span>
+是粘性应变，<span class="math inline">\(p\)</span>
+是塑性乘子。对应的热力学力分别为 <span
+class="math inline">\(\boldsymbol{\tau}_{\mathtt{v}}\triangleq\boldsymbol{\sigma}-\boldsymbol{\beta}\)</span>
+和 <span
+class="math inline">\(\tau_{\mathtt{p}}\triangleq-K(p)\)</span>，其中
+<span class="math inline">\(\boldsymbol{\beta}\)</span> 是背应力，<span
+class="math inline">\(K(p)\)</span> 是屈服应力。材料的 Helmholtz
+自由能为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:visco_plas_helm}
+\begin{aligned}
+\omega(\boldsymbol{\varepsilon},\,
+\boldsymbol{\varepsilon}_{\mathtt{v}},\, p)
+&amp;\triangleq
+\frac{1}{2}(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}_{\mathtt{v}})
+: \mathbb{L} :
+(\boldsymbol{\varepsilon}-\boldsymbol{\varepsilon}_{\mathtt{v}})
++ \frac{1}{2} \boldsymbol{\varepsilon}_{\mathtt{v}} : \mathbb{H} :
+\boldsymbol{\varepsilon}_{\mathtt{v}}\\
+&amp;+ \omega_{\mathtt{ih}}(p),\quad
+\omega_{\mathtt{ih}}(p) \triangleq
+\int_{0}^{p} K(q)\,\mathrm{d}q,
+\end{aligned}
+\end{equation}
+\]</span></p>
+<p>以及热力学力的势函数为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:visco_plas_dissp}
+\varphi^{*}(\boldsymbol{\tau}_{\mathtt{v}},\, \tau_{\mathtt{p}})
+\triangleq \frac{\sigma_{0}\dot{\varepsilon}_{0}}{n+1}
+\bigg[ \frac{\big( (\boldsymbol{\tau}_{\mathtt{v}})_{\mathtt{eq}}
++ \tau_{\mathtt{p}} \big)^{+}}{\sigma_{0}} \bigg]^{n+1},
+\end{equation}
+\]</span></p>
+<p>关于状态变量场，假设的变形模式分别为（注意，塑性因子需要单独使用特征函数插值）</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:inelas_pattern}
+\boldsymbol{\varepsilon}_{\mathtt{v}}(\boldsymbol{\mathsf{y}})
+= \sum_{k=1}^{M}
+\mathsf{q}_{\mathtt{v}}^{(k)}\boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}}),\quad
+p(\boldsymbol{\mathsf{y}})
+= \sum_{k=1}^{N} \mathsf{p}^{(k)} \chi^{(k)}(\boldsymbol{\mathsf{y}}),
+\end{equation}
+\]</span></p>
+<p>记状态变量 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\triangleq(\boldsymbol{\mathsf{q}}_{\mathtt{v}}^{\top},\,
+\boldsymbol{\mathsf{p}}^{\top})^{\top}\in\mathbb{R}^{M +
+N}\)</span>，将假设的变形模式 <span
+class="math inline">\(\eqref{eq:inelas_pattern}\)</span>，以及材料的
+Helmholtz 自由能 <span
+class="math inline">\(\eqref{eq:visco_plas_helm}\)</span>
+代入到宏观势函数 <span class="math inline">\(\Pi\)</span> 的表达式 <span
+class="math inline">\(\eqref{eq:macro_potential}\)</span> 中，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:marco_pi}
+\Pi(\boldsymbol{\varepsilon}^{\mathtt{c}},\, \boldsymbol{\mathsf{q}})
+=
+\frac{1}{2}\boldsymbol{\varepsilon}^{\mathtt{c},\top}\mathbb{L}^{\mathtt{c}}\boldsymbol{\varepsilon}^{\mathtt{c}}
+- \boldsymbol{\varepsilon}^{\mathtt{c},\top}
+\boldsymbol{\mathsf{A}}\boldsymbol{\mathsf{q}}_{\mathtt{v}}
++ \frac{1}{2} \boldsymbol{\mathsf{q}}_{\mathtt{v}}^{\top}
+( \boldsymbol{\mathsf{L}} + \boldsymbol{\mathsf{H}} -
+\boldsymbol{\mathsf{D}} )\boldsymbol{\mathsf{q}}_{\mathtt{v}}
++ \boldsymbol{\mathsf{c}}^{\top}
+\boldsymbol{\mathsf{w}}_{\mathtt{ih}}(\boldsymbol{\mathsf{p}}),
+\end{equation}
+\]</span></p>
+<p>其中，</p>
+<p><span class="math display">\[
+\begin{aligned}
+\underbrace{\boldsymbol{\mathsf{H}}}_{M\times M}(k,\, l)
+\triangleq \langle \boldsymbol{\mu}^{(k)} : \mathbb{H} :
+\boldsymbol{\mu}^{(l)} \rangle,\quad
+\underbrace{\boldsymbol{\mathsf{c}}}_{N\times 1}
+\triangleq \begin{pmatrix}
+c^{(1)} &amp; c^{(2)} &amp; \cdots &amp; c^{(N)}
+\end{pmatrix}^{\top},\\
+\underbrace{\boldsymbol{\mathsf{w}}_{\mathtt{ih}}}_{N\times 1}
+\triangleq \begin{pmatrix}
+\omega_{\mathtt{ih}}^{(1)}(\mathsf{p}^{(1)}) &amp;
+\omega_{\mathtt{ih}}^{(2)}(\mathsf{p}^{(2)}) &amp; \cdots &amp;
+\omega_{\mathtt{ih}}^{(N)}(\mathsf{p}^{(N)})
+\end{pmatrix}^{\top}.
+\end{aligned}
+\]</span></p>
+<p>热力学力对应为</p>
+<p><span class="math display">\[
+\begin{aligned}
+\boldsymbol{\mathsf{f}}_{\mathtt{v}}
+&amp;= -\frac{\partial \Pi}{\partial
+\boldsymbol{\mathsf{q}}_{\mathtt{v}}}
+= \boldsymbol{\mathsf{A}}^{\top} \boldsymbol{\varepsilon}^{\mathtt{c}}
++ (\boldsymbol{\mathsf{D}} - \boldsymbol{\mathsf{L}} -
+\boldsymbol{\mathsf{H}})\boldsymbol{\mathsf{q}}_{\mathtt{v}},\\
+\boldsymbol{\mathsf{f}}_{\mathtt{p}}
+&amp;= -\frac{\partial \Pi}{\partial \boldsymbol{\mathsf{p}}}\\
+&amp;= -\begin{pmatrix}
+c^{(1)}K^{(1)}(\mathsf{p}^{(1)}) &amp; c^{(2)}K^{(2)}(\mathsf{p}^{(2)})
+&amp; \cdots &amp; c^{(N)}K^{(N)}(\mathsf{p}^{(N)})
+\end{pmatrix}^{\top}
+\end{aligned}
+\]</span></p>
+<p>将假设的变形模式 <span
+class="math inline">\(\eqref{eq:inelas_pattern}\)</span>
+代入到热力学力中，得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+\boldsymbol{\tau}_{\mathtt{v}}(\boldsymbol{\mathsf{y}},\,
+\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}_{\mathtt{v}})
+&amp;\triangleq \mathbb{L}(\boldsymbol{\mathsf{y}}) :
+\mathbb{E}(\boldsymbol{\mathsf{y}}):\boldsymbol{\varepsilon}^{\mathtt{c}}
++ \sum_{k=1}^{M} \mathsf{q}_{\mathtt{v}}^{(k)} \big(
+\boldsymbol{A}^{(k)}(\boldsymbol{\mathsf{y}}) -
+\mathbb{H}(\boldsymbol{\mathsf{y}}):\boldsymbol{\mu}^{(k)}(\boldsymbol{\mathsf{y}})
+\big),\\
+\tau_{\mathtt{p}}(\boldsymbol{\mathsf{y}},\, \boldsymbol{\mathsf{p}})
+&amp;\triangleq -\sum_{k=1}^{N}\chi^{(k)}(\boldsymbol{\mathsf{y}})
+K^{(k)}(\mathsf{p}^{(k)})
+= \sum_{k=1}^{N} \chi^{(k)}(\boldsymbol{\mathsf{y}})
+\mathsf{f}_{\mathtt{p}}^{(k)}(\mathsf{p}^{(k)})/c^{(k)}
+\end{aligned}
+\]</span></p>
+<p>相应的，根据定义式 <span
+class="math inline">\(\eqref{eq:temp_b}\)</span>，并代入具体的材料耗散势
+<span
+class="math inline">\(\eqref{eq:visco_plas_dissp}\)</span>，宏观耗散势
+<span class="math inline">\(\Phi^{*}\)</span> 可写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:macro_dissp}
+\Phi^{*}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}})
+= \Big\langle \frac{\sigma_{0}\dot{\varepsilon}_{0}}{n+1}
+\bigg[ \frac{\big(
+(\boldsymbol{\tau}_{\mathtt{v}}(\boldsymbol{\varepsilon}^{\mathtt{c}},\,
+\boldsymbol{\mathsf{q}}_{\mathtt{v}}))_{\mathtt{eq}}
++ \tau_{\mathtt{p}}(\boldsymbol{\mathsf{p}}) \big)^{+}}{\sigma_{0}}
+\bigg]^{n+1} \Big\rangle,
+\end{equation}
+\]</span></p>
+<p>然而，观察到材料的耗散势 <span
+class="math inline">\(\eqref{eq:visco_plas_dissp}\)</span>
+中，由（1）von Mises 等效应力运算 <span
+class="math inline">\((\bullet)_{\mathtt{eq}}\)</span>、（2）Macaulay
+括号 <span class="math inline">\((\bullet)^{+}\)</span> 和（3）指数
+<span class="math inline">\(n\)</span> 引入的非线性运算，导致宏观耗散势
+<span class="math inline">\(\eqref{eq:macro_dissp}\)</span>
+无法像宏观自由能 <span
+class="math inline">\(\eqref{eq:marco_pi}\)</span>
+一样，通过预先计算得到的矩阵表示为关于广义热力学力 <span
+class="math inline">\(\boldsymbol{\mathsf{f}}\)</span> 的二次型。根据式
+<span
+class="math inline">\(\eqref{eq:ode_force}\)</span>，得到的热力学常微分方程组仍表示为细观场的体积积分形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ode_fv}
+\dot{\mathsf{f}}_{\mathtt{v}}^{(k)}
+= \frac{\partial \mathsf{f}_{\mathtt{v}}^{(k)}}{\partial
+\boldsymbol{\varepsilon}^{\mathtt{c}}}
+: \dot{\boldsymbol{\varepsilon}}^{\mathtt{c}}
++ \Big\langle \frac{\partial \varphi^{*}}{\partial
+\boldsymbol{\tau}_{\mathtt{v}}} : \boldsymbol{\mu}^{(k)} \Big\rangle,
+\quad
+k=1,2,\ldots,M.
+\end{equation}
+\]</span></p>
+<p>根据式 <span class="math inline">\(\eqref{eq:gsm}\)</span>，塑性因子
+<span class="math inline">\(\boldsymbol{\mathsf{p}}\)</span>
+的演化方程可以表示为</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ode_p}
+\begin{aligned}
+\dot{\mathsf{p}}^{(k)}
+&amp;= \Big\langle \frac{\partial \varphi^{*}}{\partial
+\tau_{\mathtt{p}}} \frac{\partial \tau_{\mathtt{p}}}{\partial
+\mathsf{f}_{\mathtt{p}}^{(k)}}\Big\rangle
+= \frac{1}{c^{(k)}} \Big\langle \frac{\partial \varphi^{*}}{\partial
+\tau_{\mathtt{p}}} \chi^{(k)}\Big\rangle\\
+&amp;=\Big\langle \frac{\partial \varphi^{*}}{\partial
+\tau_{\mathtt{p}}}\Big\rangle^{(k)},\quad
+k=1,2,\ldots,N.
+\end{aligned}
+\end{equation}
+\]</span></p>
+<h2 id="对-ntfa-的评论">对 NTFA 的评论</h2>
+<p>正面的评价：</p>
+<ol type="1">
+<li>相对 TFA 的修正方法，NTFA 的数学结构更加严格。NTFA
+建立在变分原理（式 <span
+class="math inline">\(\eqref{eq:ineq}\)</span>）之上，增加变形模式数量总会得到更准确的结果</li>
+<li>线上计算量很小。NTFA 线上求解关于系数 <span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span> 的维度为 <span
+class="math inline">\(M\)</span> 的常微分方程组（式 <span
+class="math inline">\(\eqref{eq:ode_macro_stat_vars}\)</span>），若线下阶段选择恰当的变形模式，这个常微分方程组规模可以很小，同时得到的结果远比同规模无修正
+TFA 精确</li>
+<li>数学结构很漂亮。NTFA
+完美地具象化了广义标准材料模型，是力学理论和计算方法结合的优美的例子</li>
+</ol>
+<p>负面的评价：</p>
+<p>数学过于复杂。NTFA 需要（1）写出耗散势函数 <span
+class="math inline">\(\Phi\)</span>（2）提取模态。其困难如下：</p>
+<ol type="1">
+<li>首先，对一般的非线性材料，可能就不存在耗散势</li>
+<li>其次，假如存在这样的耗散势，但具有强非线性如式 <span
+class="math inline">\(\eqref{eq:visco_plas_dissp}\)</span>，线上阶段的
+ODE 还是要对细观物理场作体积积分（见式 <span
+class="math inline">\(\eqref{eq:ode_fv}\)</span> 和 <span
+class="math inline">\(\eqref{eq:ode_p}\)</span>），因此需要线上存储非弹性变形模式、隐式求解
+ODE 又需要在每一次的迭代步中获取式 <span
+class="math inline">\(\eqref{eq:ode_fv}\)</span> 和 <span
+class="math inline">\(\eqref{eq:ode_p}\)</span>
+的积分项，这会消耗大量的内存和 CPU 时间</li>
+<li>然后，假如按照 Suquet 等人提出的对耗散势作 Taylor
+展开并使用二阶项近似（在本文档中没有推导这部分的理论），这能将耗散势 ODE
+也表示为类似于宏观自由能的结构，但二阶展开的理论也还是复杂了，这也要求
+NTFA 对不同组合的非线性材料分别进行讨论</li>
+<li>最后，怎么选取合适的模态？从这个文档推导过程可以看到，（1）每一个状态变量一般都要为它设计一组模态（2）如果模态提取得不好就无法得到严格凸的泛函
+<span class="math inline">\(\Pi\)</span>（式 <span
+class="math inline">\(\eqref{eq:cond_min_xi}\)</span>）。即使 NTFA
+数学结构既严谨又优美，最后选取模态又不得不加入一些 ad hoc 或者人为的
+criteria 等等</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E9%99%8D%E9%98%B6%E5%A4%9A%E5%B0%BA%E5%BA%A6/" rel="tag"># 降阶多尺度</a>
+              <a href="/tags/%E5%B9%BF%E4%B9%89%E6%A0%87%E5%87%86%E6%9D%90%E6%96%99/" rel="tag"># 广义标准材料</a>
+              <a href="/tags/NTFA/" rel="tag"># NTFA</a>
+              <a href="/tags/%E5%A2%9E%E9%87%8F%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86/" rel="tag"># 增量变分原理</a>
+              <a href="/tags/Maxwell-%E7%B2%98%E5%BC%B9%E6%80%A7/" rel="tag"># Maxwell 粘弹性</a>
+              <a href="/tags/%E7%BA%BF%E6%80%A7%E7%A1%AC%E5%8C%96%E7%B2%98%E5%A1%91%E6%80%A7/" rel="tag"># 线性硬化粘塑性</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E5%85%B6%E5%AE%83/%E9%9D%9E%E5%9D%87%E8%B4%A8%E6%9D%90%E6%96%99%E7%9A%84%E7%BB%9F%E8%AE%A1%E5%9D%87%E5%8C%80%E6%80%A7%E5%92%8C%E9%81%8D%E5%8E%86%E6%80%A7%E5%81%87%E8%AE%BE/" rel="prev" title="非均质材料的统计均匀性和遍历性假设">
+                  <i class="fa fa-angle-left"></i> 非均质材料的统计均匀性和遍历性假设
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/mmech/%E7%AD%89%E6%95%88%E6%A8%A1%E9%87%8F%E7%9A%84%E4%B8%8A%E4%B8%8B%E7%95%8C/Hashin--Shtrikman-%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86%E7%9A%84%E8%A1%A8%E8%BF%B0/" rel="next" title="Hashin--Shtrikman 变分原理的表述">
+                  Hashin--Shtrikman 变分原理的表述 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>

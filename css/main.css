@@ -1576,7 +1576,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #2e50f4;
+    background: #ff69dd;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3011,17 +3011,6 @@ header.header {
     display: none;
   }
 }
-.main-menu .menu-item-active::after {
-  background: #bbb;
-  border-radius: 50%;
-  content: ' ';
-  height: 6px;
-  margin-top: -3px;
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  width: 6px;
-}
 .sub-menu {
   margin: 0;
   padding: 6px 0;
@@ -3215,4 +3204,19 @@ header.header {
 .giscus {
   max-width: unset;
   box-sizing: border-box;
+}
+.post-body img {
+  display: block;
+  margin: 1.2em auto 0.5em;
+  min-width: min(360px, 100%);
+  max-width: min(640px, 100%);
+  width: auto;
+  height: auto;
+}
+.post-body .image-caption {
+  display: block;
+  text-align: center;
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 1.2em;
 }

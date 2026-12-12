@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文旨在尝试解答作者对连续介质力学热力学的如下困惑：  在一些热力学教材中，符号 \(\delta\) 和 \(\mathrm{d}\) 似乎表示不同类型的小量，它们的区别是什么？ 为什么定义这么多自由能？例如 Gibbs 自由能、Helmholtz 自由能等等？这些自由能有什么本质的不同？ 热力学处理的对象是“系统”，而连续介质力学关注的是“变形体”。“系统”和“变形体”又是如何关联的？ 热力学">
+<meta property="og:type" content="article">
+<meta property="og:title" content="连续介质力学中的热力学定律">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/mech/inelas/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E4%B8%AD%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/index.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="本文旨在尝试解答作者对连续介质力学热力学的如下困惑：  在一些热力学教材中，符号 \(\delta\) 和 \(\mathrm{d}\) 似乎表示不同类型的小量，它们的区别是什么？ 为什么定义这么多自由能？例如 Gibbs 自由能、Helmholtz 自由能等等？这些自由能有什么本质的不同？ 热力学处理的对象是“系统”，而连续介质力学关注的是“变形体”。“系统”和“变形体”又是如何关联的？ 热力学">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/20260707185427567.png">
+<meta property="og:image" content="https://qiuxiaohuo.github.io/assets/20260707191512361.png">
+<meta property="article:published_time" content="2026-07-25T07:56:04.000Z">
+<meta property="article:modified_time" content="2026-12-11T11:13:10.558Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="Clausius--Duhem 不等式">
+<meta property="article:tag" content="Legendre 变换">
+<meta property="article:tag" content="内变量">
+<meta property="article:tag" content="热力学势">
+<meta property="article:tag" content="热力学定律">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://qiuxiaohuo.github.io/assets/20260707185427567.png">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/mech/inelas/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E4%B8%AD%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://qiuxiaohuo.github.io/mech/inelas/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E4%B8%AD%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/","path":"mech/inelas/连续介质力学中的热力学定律/","title":"连续介质力学中的热力学定律"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>连续介质力学中的热力学定律 | 邱小伙的博客</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/mech/inelas/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E4%B8%AD%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">25</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">211</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B9%B3%E8%A1%A1%E6%80%81%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E7%90%86"><span class="nav-number">1.</span> <span class="nav-text">平衡态的热力学定理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="nav-number">1.1.</span> <span class="nav-text">基本概念</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%83%AD%E5%8A%9B%E5%AD%A6%E7%AC%AC%E4%B8%80%E5%AE%9A%E5%BE%8B"><span class="nav-number">1.2.</span> <span class="nav-text">热力学第一定律</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%83%AD%E5%8A%9B%E5%AD%A6%E7%AC%AC%E4%BA%8C%E5%AE%9A%E5%BE%8B"><span class="nav-number">1.3.</span> <span class="nav-text">热力学第二定律</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%8A%BF%E5%92%8C-legendre-%E5%8F%98%E6%8D%A2"><span class="nav-number">1.4.</span> <span class="nav-text">热力学势和 Legendre 变换</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B"><span class="nav-number">2.</span> <span class="nav-text">连续介质力学的热力学定律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9D%90%E6%96%99%E6%9C%AC%E6%9E%84%E5%92%8C%E7%8A%B6%E6%80%81%E5%8F%98%E9%87%8F"><span class="nav-number">3.</span> <span class="nav-text">材料本构和状态变量</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">25</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">211</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://qiuxiaohuo.github.io/mech/inelas/%E8%BF%9E%E7%BB%AD%E4%BB%8B%E8%B4%A8%E5%8A%9B%E5%AD%A6%E4%B8%AD%E7%9A%84%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+      <meta itemprop="name" content="Qiu Xiaohuo">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="邱小伙的博客">
+      <meta itemprop="description" content="从父辈那里继承来的东西，必须重新获取，才能真正拥有">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="连续介质力学中的热力学定律 | 邱小伙的博客">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          连续介质力学中的热力学定律
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-07-25 15:56:04" itemprop="dateCreated datePublished" datetime="2026-07-25T15:56:04+08:00">2026-07-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 19:13:10" itemprop="dateModified" datetime="2026-12-11T19:13:10+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/" itemprop="url" rel="index"><span itemprop="name">力学</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%8A%9B%E5%AD%A6/%E9%9D%9E%E5%BC%B9%E6%80%A7%E6%9C%AC%E6%9E%84/" itemprop="url" rel="index"><span itemprop="name">非弹性本构</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文旨在尝试解答作者对连续介质力学热力学的如下困惑：</p>
+<ol type="1">
+<li>在一些热力学教材中，符号 <span class="math inline">\(\delta\)</span>
+和 <span class="math inline">\(\mathrm{d}\)</span>
+似乎表示不同类型的小量，它们的区别是什么？</li>
+<li>为什么定义这么多自由能？例如 Gibbs 自由能、Helmholtz
+自由能等等？这些自由能有什么本质的不同？</li>
+<li>热力学处理的对象是“系统”，而连续介质力学关注的是“变形体”。“系统”和“变形体”又是如何关联的？</li>
+<li>热力学定律是如何从抽象的熵，最后到具体的状态变量？</li>
+</ol>
+<p>本文主要参考 Maugin (1992) 的专著《The Thermomechanics of Plasticity
+and Fracture》。</p>
+<h2 id="平衡态的热力学定理">平衡态的热力学定理</h2>
+<p>在这一节中，将给出热力学的基本概念和重要的定理。</p>
+<h3 id="基本概念">基本概念</h3>
+<p>热力学系统可以与外界交换<strong>质量、热量和功</strong>，一个<strong>孤立系统</strong>和外界没有任何交换。热力学状态可以是张量，也可以是
+<span class="math inline">\(n\)</span> 维矢量，并随热力学时间 <span
+class="math inline">\(s\)</span>
+而变化。当系统的状态变量不随热力学时间而改变时，称该系统处于<strong>热力学平衡态</strong>，此时系统的状态使用
+<span class="math inline">\(\mathscr{E}\)</span>
+表示。如果这个系统的热力学状态可通过 <span
+class="math inline">\(N+1\)</span> 个独立变量 <span
+class="math inline">\(\chi_{0}, \chi_{1},\ldots,\chi_{N}\)</span>
+完全表示其它的状态量，那么称这个系统是<strong>有限维</strong>的。所有的平衡态组成<strong>流形</strong>
+<span class="math inline">\(\mathscr{V}\)</span>。</p>
+<div class="note info"><p><strong>关于流形的评论</strong></p>
+<p>在限制集合 <span class="math inline">\(E\)</span>
+的子集族满足任意并和有限交条件后，集合 <span
+class="math inline">\(E\)</span>
+就有了拓扑的结构，称为<strong>拓扑空间</strong>。如果在集合 <span
+class="math inline">\(E\)</span> 上可以定义距离函数 <span
+class="math inline">\(d\)</span>，满足非负性、正定性、对称性和三角形不等式，集合
+<span class="math inline">\(E\)</span> 的拓扑结构可通过函数 <span
+class="math inline">\(d\)</span>
+进行更精细的度量，称为<strong>度量空间</strong>。流形似乎是介于一般的拓扑空间和度量空间之间的几何结构，按照
+<span class="exturl" data-url="aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3dpa2kvJUU2JUI1JTgxJUU1JUJEJUEy">Wiki<i class="fa fa-external-link-alt"></i></span>
+的定义，<span class="math inline">\(n\)</span>
+维流形“是一类可以局部欧氏空间化的拓扑空间”，其性质是每个点都有一个邻域同胚于
+<span class="math inline">\(n\)</span>
+维欧氏空间的某个开集。此时，独立变量 <span
+class="math inline">\(\chi_{0}, \chi_{1},\ldots,\chi_{N}\)</span>
+可视作流形 <span class="math inline">\(\mathscr{V}\)</span>
+的广义坐标。</p>
+</div>
+<p>系统从一个状态转化到另一状态（不一定是平衡态）的过程称为<strong>热力学过程</strong>。如果这一过程在外界相反的作用下可以回到原来的状态，那么称这一热力学过程是<strong>可逆的</strong>，否则就是<strong>不可逆的</strong>。特别地，将系统从一个热力学平衡态
+<span class="math inline">\(\mathscr{E}_{1}\)</span> 到另一个平衡态
+<span class="math inline">\(\mathscr{E}_{2}\)</span> 的变换过程记作
+<span
+class="math inline">\(\mathcal{F}(\mathscr{E}_{1},\mathscr{E}_{2})\)</span>。</p>
+<h3 id="热力学第一定律">热力学第一定律</h3>
+<p><strong>热力学第一定律</strong>表述为：系统内能的变化等于外界做功
+<span class="math inline">\(W_{\mathcal{F}}\)</span> 和吸收热量 <span
+class="math inline">\(Q_{\mathcal{F}}\)</span>，表达式写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:first_axiom}
+  E(\mathscr{E}_{2}) - E(\mathscr{E}_{1})
+  = W_{\mathcal{F}} + Q_{\mathcal{F}},
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(E\)</span> 是内能。式 <span
+class="math inline">\(\eqref{eq:first_axiom}\)</span> 又可以视作热量
+<span class="math inline">\(Q_{\mathcal{F}}\)</span>
+的定义式。热力学第一定律中外力做功和吸收热量的符号约定如图所示。</p>
+<figure>
+<img data-src="/assets/20260707185427567.png" alt="热力学第一定律示意图" />
+<figcaption aria-hidden="true">热力学第一定律示意图</figcaption>
+</figure>
+<p>如果热力学过程可分成多个子过程，</p>
+<p><span class="math display">\[
+\mathcal{F}(\mathscr{E}_{1},\mathscr{E}_{3})
+= \mathcal{F}_{2}(\mathscr{E}_{2},\mathscr{E}_{3})\circ
+\mathcal{F}_{1}(\mathscr{E}_{1},\mathscr{E}_{2}),
+\]</span></p>
+<p>每一过程的外力做功和吸收热量对应为 <span
+class="math inline">\(W_{\mathcal{F}_{1}},W_{\mathcal{F}_{2}}\)</span>
+和 <span
+class="math inline">\(Q_{\mathcal{F}_{1}},Q_{\mathcal{F}_{2}}\)</span>，那么有</p>
+<p><span class="math display">\[
+W_{\mathcal{F}} = W_{\mathcal{F}_{1}} + W_{\mathcal{F}_{2}}, \quad
+Q_{\mathcal{F}} = Q_{\mathcal{F}_{1}} + Q_{\mathcal{F}_{2}}.
+\]</span></p>
+<p>在给出热力学第一定律之后，就可以定量地定义<strong>绝热过程</strong>和<strong>可逆过程</strong>这两种热力学过程：</p>
+<ol type="1">
+<li>将绝热过程组成的集合记作 <span class="math inline">\(\{ \mathcal{A}
+\}\)</span>，它是所有热力学过程集合 <span class="math inline">\(\{
+\mathcal{F} \}\)</span>
+的子集。在绝热过程中，<strong>系统不与外界产生任何的热量交换</strong>，也即</li>
+</ol>
+<p><span class="math display">\[
+  Q_{\mathcal{F}\in\{\mathcal{A}\}} = 0.
+\]</span></p>
+<ol start="2" type="1">
+<li>将可逆过程组成的集合记作 <span
+class="math inline">\(\{\mathcal{R}\}\)</span>，它同样也是集合 <span
+class="math inline">\(\{ \mathcal{F} \}\)</span>
+的子集。可逆过程中途径的每一个状态点均为平衡态，这意味着可逆过程可表示为流形
+<span class="math inline">\(\mathscr{V}\)</span> 的一条曲线 <span
+class="math inline">\(C\)</span>。在 <span
+class="math inline">\(\mathscr{V}\)</span>
+内定义<strong>外力功和吸收热量的<span class="exturl" data-url="aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvT25lLWZvcm0=">1-形式<i class="fa fa-external-link-alt"></i></span></strong>分别为
+<span class="math inline">\(\omega\)</span> 和 <span
+class="math inline">\(\varphi\)</span>，可以表示为独立状态变量 <span
+class="math inline">\(\chi_{\alpha}\)</span>
+的微分形式（关于状态变量的<span class="exturl" data-url="aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvSG9tb2dlbmVvdXNfZnVuY3Rpb24=">1-齐次函数<i class="fa fa-external-link-alt"></i></span>）</li>
+</ol>
+<p><span class="math display">\[
+\begin{equation}\label{eq:reverse_diff}
+  \omega = \sum_{\alpha=0}^{N} A_{\alpha} \,\mathrm{d}\chi_{\alpha},
+\quad
+  \varphi = \sum_{\alpha=0}^{N} B_{\alpha} \,\mathrm{d}\chi_{\alpha}.
+\end{equation}
+\]</span></p>
+<p>热力学第一定律 <span
+class="math inline">\(\eqref{eq:first_axiom}\)</span>
+因而可以写成如下积分形式或微分形式：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:first_axiom_reverse}
+  E(\mathscr{E}_{2}) - E(\mathscr{E}_{1})
+  = \underbrace{\int_{C} \omega}_{W_{\mathcal{R}}}
+  + \underbrace{\int_{C} \varphi}_{Q_{\mathcal{R}}}, \quad \text{or}
+\quad
+  \mathrm{d}E = \omega + \varphi.
+\end{equation}
+\]</span></p>
+<p>不同的热力学过程示意图见下图。</p>
+<figure>
+<img data-src="/assets/20260707191512361.png"
+alt="可逆与一般热力学过程示意图" />
+<figcaption aria-hidden="true">可逆与一般热力学过程示意图</figcaption>
+</figure>
+<div class="note success"><p><strong>对文档前言第一个问题的回答</strong></p>
+<p>式 <span class="math inline">\(\eqref{eq:first_axiom}\)</span>
+在一些教材或 <span class="exturl" data-url="aHR0cHM6Ly96aC53aWtpcGVkaWEub3JnL3dpa2kvJUU3JTgzJUFEJUU1JThBJTlCJUU1JUFEJUE2JUU3JUFDJUFDJUU0JUI4JTgwJUU1JUFFJTlBJUU1JUJFJThC">Wiki<i class="fa fa-external-link-alt"></i></span>
+中写成微分形式 <span class="math inline">\(\mathrm{d} E = \delta W +
+\delta Q\)</span>，其中，内能 <span class="math inline">\(E\)</span>
+是独立状态变量 <span class="math inline">\(\chi_{\alpha}\)</span>
+的状态函数，因此可以写成微分形式；而外力功 <span
+class="math inline">\(W\)</span> 和热量 <span
+class="math inline">\(Q\)</span>
+与热力学过程高度相关（见上图），因此一般是无法写成函数形式的。符号 <span
+class="math inline">\(\delta\)</span>
+描述物理量的改变，但并不对应某一个函数的微分。然而，如果限制热力学过程是<strong>可逆的</strong>，同时假设流形
+<span class="math inline">\(\mathscr{V}\)</span>
+具有较好的正则性，此时在平衡态的局部可以写成如式 <span
+class="math inline">\(\eqref{eq:reverse_diff}\)</span> 的微分形式。</p>
+</div>
+<h3 id="热力学第二定律">热力学第二定律</h3>
+<p>热力学第一定律描述的是能量守恒，而接下来要说明的第二定律则规定了热力学过程的<strong>方向性</strong>。这可以表述为如下<strong>卡氏公理</strong>：对任意的平衡态，在其邻域中总存在不能通过<strong>绝热过程</strong>达到的平衡态。由此得到<strong>卡氏定理</strong>：存在两个不唯一的状态函数
+<span class="math inline">\(\theta(\chi_{\alpha})\)</span> 和 <span
+class="math inline">\(S(\chi_{\alpha})\)</span>，满足</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cara_thm}
+\varphi = \theta \,\mathrm{d}S.
+\end{equation}
+\]</span></p>
+<p>接下来将借助热力学第零定律，说明式 <span
+class="math inline">\(\eqref{eq:cara_thm}\)</span> 出现的 <span
+class="math inline">\(\theta\)</span> 和 <span
+class="math inline">\(S\)</span>
+分别对应绝对温度和熵。<strong>热力学第零定律</strong>表述为：若两个系统分别与第三个系统热平衡，则它们彼此之间也是热平衡的。这实际上在流形
+<span class="math inline">\(\mathscr{V}\)</span>
+中定义了等价关系，并且每一个等价类同构于 <span
+class="math inline">\(\mathbb{R}\)</span>。如果流形 <span
+class="math inline">\(\mathscr{V}\)</span>“充分正则”，那么该等价类实际上构成了
+<span class="math inline">\(\mathscr{V}\)</span> 的一个 <span
+class="math inline">\(N\)</span> 维子流形，可通过状态函数表示为</p>
+<p><span class="math display">\[
+\tau = g(\chi_{\alpha})=\mathrm{const.}
+\]</span></p>
+<p>因此，式 <span class="math inline">\(\eqref{eq:cara_thm}\)</span>
+就回到 Carnot 定理的表述：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:carnot}
+\varphi = \theta\,\mathrm{d}S, \quad S = S(\chi_{\alpha}), \quad
+\theta &gt; 0, \quad \inf \theta = 0.
+\end{equation}
+\]</span></p>
+<p>接下来将考虑<strong>恒温过程</strong>（也即温度 <span
+class="math inline">\(\theta\)</span> 保持不变），给出等价的 Clausius
+不等式。一方面，根据可逆过程吸收热量的 1-形式 <span
+class="math inline">\(\eqref{eq:first_axiom_reverse}\)</span>，可以得到系统从热力学平衡态
+<span class="math inline">\(\mathscr{E}_{1}\)</span> 到 <span
+class="math inline">\(\mathscr{E}_{2}\)</span>
+的<strong>恒温可逆变换过程</strong>中，吸收的热量满足如下等式：</p>
+<p><span class="math display">\[
+S(\mathscr{E}_{2}) - S(\mathscr{E}_{1}) - \frac{Q_{\mathcal{R}}}{\theta}
+= 0.
+\]</span></p>
+<p>另一方面，如果是一般的<strong>恒温不可逆过程</strong>，固定热量 <span
+class="math inline">\(Q\)</span>，此时系统的熵总是大于等于经过可逆过程后系统的熵，因此有</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:clausius}
+  S(\mathscr{E}_{2}) - S(\mathscr{E}_{1}) - \frac{Q}{\theta} \geq 0.
+\end{equation}
+\]</span></p>
+<p>这也是 <strong>Clausius
+不等式</strong>。如果固定两个热力学状态，那么上式又可以解释为：不可逆过程吸收的热量总<strong>小于</strong>可逆过程。</p>
+<h3 id="热力学势和-legendre-变换">热力学势和 Legendre 变换</h3>
+<p>若系统的独立状态变量选择为 <span
+class="math inline">\(\chi_{0}=S,\,\chi_{1},\,\ldots,\chi_{N}\)</span>，根据
+Carnot 定理 <span
+class="math inline">\(\eqref{eq:carnot}\)</span>，外力功和吸收热量的
+1-形式 <span class="math inline">\(\eqref{eq:reverse_diff}\)</span>
+可简化为（注意下式中的求和指标从 1 开始）</p>
+<p><span class="math display">\[
+\omega = \sum_{\alpha=1}^{N}\tau_{\alpha} \,\mathrm{d}\chi_{\alpha},
+\quad
+\varphi = \theta\,\mathrm{d}S.
+\]</span></p>
+<p>可以看到，内能 <span class="math inline">\(E\)</span>
+的微分写成了<strong>功共轭</strong>的形式：</p>
+<p><span class="math display">\[
+\mathrm{d}E = \underbrace{\frac{\partial E}{\partial S}}_{\theta}
+\,\mathrm{d}S
++ \underbrace{\frac{\partial E}{\partial \chi_{1}}}_{\tau_{1}}
+\,\mathrm{d}\chi_{1}
++ \cdots + \underbrace{\frac{\partial E}{\partial \chi_{N}}}_{\tau_{N}}
+\,\mathrm{d}\chi_{N},
+\]</span></p>
+<p>在每一对功共轭变量中，其中一个作为驱动变量，写成微分形式；另一个则通过内能的偏导数得到。<strong>热力学势</strong>定义为<strong>能够得到所有其它的状态变量</strong>的状态函数。内能
+<span class="math inline">\(E\)</span>
+可以通过偏微分得到所有独立的状态变量以及与之功共轭的状态变量，因此是一个热力学势。现在的问题是，如果希望使用功共轭的另一个变量作为驱动变量，那么应该如何定义一个热力学势，并保持原来的功共轭关系？考虑
+<span
+class="math inline">\(Z=Z(\chi_{0},\chi_{1},\ldots,\chi_{N})\)</span>
+是一个热力学势，有</p>
+<p><span class="math display">\[
+\mathrm{d}Z = \sum_{\alpha=0}^{N} \mu_{\alpha}
+\,\mathrm{d}\chi_{\alpha}, \quad
+\mu_{\alpha} = \frac{\partial Z}{\partial \chi_{\alpha}}.
+\]</span></p>
+<p>定义关联热力学势 <span
+class="math inline">\(g(\mu_{0},\ldots,\mu_{p},\chi_{p+1},\ldots,\chi_{N})\)</span>，通过
+Legendre 变换</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:legendre}
+  g = Z - \sum_{\alpha=0}^{p} \mu_{\alpha} \chi_{\alpha},
+\end{equation}
+\]</span></p>
+<p>得到关联热力学势的微分形式为</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \mathrm{d}g
+  &amp;= \mathrm{d}Z - \sum_{\alpha=0}^{p} \mu_{\alpha}
+\,\mathrm{d}\chi_{\alpha}
+  - \sum_{\alpha=0}^{p} \chi_{\alpha} \,\mathrm{d}\mu_{\alpha} \\
+  &amp;= -\sum_{\alpha=0}^{p} \chi_{\alpha} \,\mathrm{d}\mu_{\alpha}
+  + \sum_{\alpha=p+1}^{N} \mu_{\alpha} \,\mathrm{d}\chi_{\alpha}.
+\end{aligned}
+\]</span></p>
+<p>式中，</p>
+<p><span class="math display">\[
+\begin{cases}
+\dfrac{\partial g}{\partial \mu_{\alpha}} = -\chi_{\alpha}, &amp;
+\alpha=0,1,\ldots,p,\\
+\dfrac{\partial g}{\partial \chi_{\beta}} = \mu_{\beta}, &amp;
+\beta=p+1,\ldots,N.
+\end{cases}
+\]</span></p>
+<p>例如，使用温度 <span class="math inline">\(\theta\)</span> 替换熵
+<span class="math inline">\(S\)</span> 作为驱动变量，可应用如下变换</p>
+<p><span class="math display">\[
+F = F(\theta,\chi_{1},\ldots,\chi_{N}) = E - \theta S,\quad
+S = -\frac{\partial F}{\partial \theta}.
+\]</span></p>
+<p>式中的 <span class="math inline">\(F\)</span> 又称为
+<strong>Helmholtz 自由能</strong>。如果独立的状态变量中还有体积 <span
+class="math inline">\(\chi_{1}=V\)</span>，对应的功共轭量为 <span
+class="math inline">\(-p\)</span>，此时可定义<strong>焓</strong></p>
+<p><span class="math display">\[
+H = H(S,p,\chi_{2},\ldots,\chi_{N}) = E + pV, \quad
+V = \frac{\partial H}{\partial p}.
+\]</span></p>
+<p><strong>Gibbs 自由能</strong>定义为</p>
+<p><span class="math display">\[
+\begin{gathered}
+  G = G(\theta, p, \chi_{2}, \ldots, \chi_{N}) = E + pV - \theta S, \\
+  V = \frac{\partial G}{\partial p}, \quad
+  S = -\frac{\partial G}{\partial \theta}.
+\end{gathered}
+\]</span></p>
+<div class="note success"><p><strong>对文档前言第二个问题的回答</strong></p>
+<p>不同的自由能使用不同的状态变量作为驱动量。例如应力-应变是一个功共轭对，在不同问题设置下需要选择不同的量作为驱动量。不同的自由能通过
+Legendre 变换关联，变换前后仍保持功共轭对不变。</p>
+</div>
+<h2 id="连续介质力学的热力学定律">连续介质力学的热力学定律</h2>
+<p>在连续介质力学框架下，热力学第一定律的表达式与热力学系统 <span
+class="math inline">\(\eqref{eq:first_axiom}\)</span> 有如下区别：</p>
+<ol type="1">
+<li>内能密度 <span class="math inline">\(e\)</span>
+不一定是状态变量的函数。连续介质力学中的物体微元具有分布意义下的内能密度，但并不一定和热力学状态关联，这需要进一步的假设。</li>
+<li>物体能量除内能外还包含动能项。物体 <span
+class="math inline">\(\Omega\)</span>
+的能量由内能和动能两部分构成。</li>
+</ol>
+<p>物体内的动能 <span class="math inline">\(K\)</span> 和内能 <span
+class="math inline">\(E\)</span> 的物质导数分别为</p>
+<p><span class="math display">\[
+\dot{K} = \frac{1}{2} \frac{\mathrm{D}}{\mathrm{D}t} \int_{\Omega} \rho
+\boldsymbol{\mathsf{v}} \cdot \boldsymbol{\mathsf{v}}
+\,\mathrm{d}\Omega, \quad
+\dot{E} = \frac{\mathrm{D}}{\mathrm{D}t} \int_{\Omega} \rho e
+\,\mathrm{d}\Omega.
+\]</span></p>
+<p>式中，<span class="math inline">\(\rho\)</span> 是物体的密度，<span
+class="math inline">\(\boldsymbol{\mathsf{v}}\)</span>
+是物体的速度，<span
+class="math inline">\(\mathrm{D}/\mathrm{D}t\)</span>
+是物质导数。物体由外力做功 <span class="math inline">\(W\)</span>
+和吸收的热量 <span class="math inline">\(Q\)</span> 的物质导数分别为</p>
+<p><span class="math display">\[
+\dot{W} = \int_{\Omega} \rho \boldsymbol{\mathsf{b}} \cdot
+\boldsymbol{\mathsf{v}} \,\mathrm{d}\Omega
++ \int_{\partial\Omega} \boldsymbol{\mathsf{t}} \cdot
+\boldsymbol{\mathsf{v}} \,\mathrm{d}\Gamma, \quad
+\dot{Q} = \int_{\Omega} \rho h \,\mathrm{d}\Omega
+- \int_{\partial\Omega} \boldsymbol{\mathsf{q}} \cdot
+\boldsymbol{\mathsf{n}} \,\mathrm{d}\Gamma.
+\]</span></p>
+<p>式中，<span class="math inline">\(\boldsymbol{\mathsf{b}}\)</span> 和
+<span class="math inline">\(\boldsymbol{\mathsf{t}} =
+\boldsymbol{\sigma} \cdot \boldsymbol{\mathsf{n}}\)</span>
+分别是体力和边界处的外力，<span
+class="math inline">\(\partial\Omega\)</span> 是物体 <span
+class="math inline">\(\Omega\)</span> 的边界，<span
+class="math inline">\(\boldsymbol{\mathsf{n}}\)</span>
+是边界的外法向量。<span class="math inline">\(h\)</span>
+是单位质量在单位时间内产出的热量，<span
+class="math inline">\(\boldsymbol{\mathsf{q}}\)</span>
+是外部热流。应用能量守恒定律：</p>
+<p><span class="math display">\[
+\dot{K} + \dot{E} = \dot{W} + \dot{Q},
+\]</span></p>
+<p>得到</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \frac{\mathrm{D}}{\mathrm{D}t} \int_{\Omega} \rho \Big( \frac{1}{2}
+\boldsymbol{\mathsf{v}} \cdot \boldsymbol{\mathsf{v}} + e \Big)
+\,\mathrm{d}\Omega
+  &amp;= \int_{\Omega} \big( \rho \boldsymbol{\mathsf{b}} \cdot
+\boldsymbol{\mathsf{v}} + \rho h \big) \,\mathrm{d}\Omega \\
+  &amp;\quad + \int_{\partial\Omega} \big( \boldsymbol{\sigma} \cdot
+\boldsymbol{\mathsf{v}} - \boldsymbol{\mathsf{q}} \big) \cdot
+\boldsymbol{\mathsf{n}} \,\mathrm{d}\Gamma.
+\end{aligned}
+\]</span></p>
+<p>应用输送定理，上式中左端的物质导数可以进入到积分项内，再对上式右端的面积分项应用散度定理，以及区域
+<span class="math inline">\(\Omega\)</span> 的任意性，得到：</p>
+<p><span class="math display">\[
+\Big( \underbrace{\rho \boldsymbol{\mathsf{a}} - \rho
+\boldsymbol{\mathsf{b}} - (\boldsymbol{\sigma} \cdot \nabla)}_{\equiv
+\boldsymbol{\mathsf{0}}} \Big) \cdot \boldsymbol{\mathsf{v}}
++ \rho \Big( \dot{e} - h + \frac{1}{\rho} \nabla \cdot
+\boldsymbol{\mathsf{q}} \Big)
+= \boldsymbol{\sigma} : \nabla \boldsymbol{\mathsf{v}},
+\]</span></p>
+<p>注意到上式左端括号项内是平衡方程，因此有<strong>连续介质力学框架下微分形式的能量守恒定律</strong>：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:first_law_ctn}
+  \rho \Big( \dot{e} - h + \frac{1}{\rho} \nabla \cdot
+\boldsymbol{\mathsf{q}} \Big)
+  = \boldsymbol{\sigma} : \nabla \boldsymbol{\mathsf{v}}.
+\end{equation}
+\]</span></p>
+<p>然而，为将上式的内能和熵或其它的状态变量关联，必须假设该物质点及其邻域是一个总处于平衡态的热力学系统，这就是<strong>局部状态公理</strong>（Axiom
+of Local State）：在任意时刻 <span
+class="math inline">\(t\)</span>，每一个物质点及其周围的邻域可视作一个总处于热力学平衡状态的系统，与一组独立的状态变量
+<span class="math inline">\((\eta,\chi_{1},\ldots,\chi_{N})\)</span>
+关联。因此该点处的内能和熵 <span class="math inline">\(\eta\)</span>
+以及其它状态变量的关系为：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:state_law_inner}
+  \begin{gathered}
+    \dot{e} = \theta \dot{\eta} + \sum_{\alpha=1}^{N} \tau_{\alpha}
+\dot{\chi}_{\alpha}, \\
+    \theta = \frac{\partial e}{\partial \eta}, \quad
+    \tau_{\alpha} = \frac{\partial e}{\partial \chi_{\alpha}}, \quad
+    \alpha = 1, 2, \ldots, N.
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>式 <span class="math inline">\(\eqref{eq:state_law_inner}\)</span>
+给出<strong>状态方程</strong>（state
+law）。内能可视作上一节给出的热力学势，通过对驱动变量求偏导数得到所有的功共轭状态变量。同样地，通过
+Legendre 变换引入 Helmholtz 自由能（另一种热力学势）<span
+class="math inline">\(\psi = e - \theta\eta\)</span>，</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:state_law_helm}
+  \begin{gathered}
+    \dot{\psi} = -\eta \dot{\theta} + \sum_{\alpha=1}^{N} \tau_{\alpha}
+\dot{\chi}_{\alpha}, \\
+    \eta = -\frac{\partial \psi}{\partial \theta}, \quad
+    \tau_{\alpha} = \frac{\partial \psi}{\partial \chi_{\alpha}}, \quad
+    \alpha = 1, 2, \ldots, N.
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>在引入<strong>局部状态公理</strong>之后，物体的内能可写成状态变量的函数，这才能继续引入热力学第二定律。Clausius
+不等式 <span class="math inline">\(\eqref{eq:clausius}\)</span>
+在连续介质力学框架下的微分形式可写成</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:clausius_duhem}
+  \phi = \rho \theta \dot{\eta} - \rho h + \nabla \cdot
+\boldsymbol{\mathsf{q}}
+  - \frac{1}{\theta} \boldsymbol{\mathsf{q}} \cdot \nabla\theta \geq 0,
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\phi\)</span> 定义为耗散能。式
+<span class="math inline">\(\eqref{eq:clausius_duhem}\)</span> 称为
+<strong>Clausius–Duhem 不等式</strong>。可以将状态方程 <span
+class="math inline">\(\eqref{eq:state_law_inner}\)</span>
+代入上式，再联立能量守恒定律 <span
+class="math inline">\(\eqref{eq:first_law_ctn}\)</span>，得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:clausius_duhem_helmholtz}
+  \phi = \boldsymbol{\sigma} : \nabla \boldsymbol{\mathsf{v}}
+  - \rho \sum_{\alpha=1}^{N} \tau_{\alpha} \dot{\chi}_{\alpha}
+  - \frac{1}{\theta} \boldsymbol{\mathsf{q}} \cdot \nabla\theta \geq 0,
+\end{equation}
+\]</span></p>
+<p>式中，<span class="math inline">\(\tau_{\alpha}\)</span> 可通过
+Helmholtz 自由能的状态方程 <span
+class="math inline">\(\eqref{eq:state_law_helm}\)</span> 给出。</p>
+<div class="note success"><p><strong>对文档前言第三个问题的回答</strong></p>
+<p>若只就热力学第一定律，那么连续介质力学框架下无需引入热力学系统以及状态变量的概念，此时内能（密度）只描述物体热量和动能的变化，并不是热力学系统的状态函数。而如果将内能视作由状态变量表示的状态函数，则必须引入局部状态公理，假设物体的每一个点及其邻近总处于热力学平衡态，因而可为每一点关联一组状态变量，在整个区域
+<span class="math inline">\(\Omega\)</span>
+内状态变量构成场变量。相应地，热力学平衡态中的热力学势和状态方程都可以拓展到连续介质，而引入熵（密度）则得到热力学第二定律在连介背景下的表述——Clausius–Duhem
+不等式。</p>
+</div>
+<h2 id="材料本构和状态变量">材料本构和状态变量</h2>
+<p>首先限制材料变形为小变形，此时 <span
+class="math inline">\(\nabla\boldsymbol{\mathsf{v}} =
+\dot{\boldsymbol{\varepsilon}}\)</span>。假设热弹性材料的 Helmholtz
+自由能为</p>
+<p><span class="math display">\[
+w(\boldsymbol{\varepsilon}, \theta) = \rho\psi(\boldsymbol{\varepsilon},
+\theta)
+= \frac{1}{2} \boldsymbol{\varepsilon} : \mathbb{L} :
+\boldsymbol{\varepsilon}
+- \Delta\theta\, \boldsymbol{\beta} : \boldsymbol{\varepsilon}
+- \frac{\rho c_{\varepsilon}}{2\theta_{0}} (\Delta\theta)^{2},
+\]</span></p>
+<p>式中，四阶张量 <span class="math inline">\(\mathbb{L}\)</span>
+是弹性刚度张量，<span class="math inline">\(\Delta\theta = \theta -
+\theta_{0}\)</span>，<span class="math inline">\(\theta_{0}\)</span>
+是参考温度，<span class="math inline">\(\boldsymbol{\beta}\)</span>
+是对称二阶热应力系数张量，<span
+class="math inline">\(c_{\varepsilon}\)</span> 是定应变比热容。状态方程
+<span class="math inline">\(\eqref{eq:state_law_helm}\)</span> 给出</p>
+<p><span class="math display">\[
+\chi_{1} = \boldsymbol{\varepsilon}, \quad
+\rho\tau_{1} = \frac{\partial w}{\partial \boldsymbol{\varepsilon}} =
+\mathbb{L} : \boldsymbol{\varepsilon}
+- \Delta\theta\, \boldsymbol{\beta},
+\]</span></p>
+<p>代入到 Clausius–Duhem 不等式中，得到</p>
+<p><span class="math display">\[
+\phi = \big( \boldsymbol{\sigma} - \mathbb{L} : \boldsymbol{\varepsilon}
++ \Delta\theta\, \boldsymbol{\beta} \big)
+: \dot{\boldsymbol{\varepsilon}} \geq 0,
+\]</span></p>
+<p>对任意的 <span
+class="math inline">\(\dot{\boldsymbol{\varepsilon}}\)</span>
+恒成立。如果假设热弹性无任何耗散，就得到</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:cst_thermo_elas}
+\boldsymbol{\sigma} = \mathbb{L} : \boldsymbol{\varepsilon} -
+\Delta\theta\,\boldsymbol{\beta}.
+\end{equation}
+\]</span></p>
+<p>式 <span class="math inline">\(\eqref{eq:cst_thermo_elas}\)</span>
+给出在热力学一致条件下热弹性材料的应力–应变本构方程。再代入到应力的平衡方程，并施加边界条件，就得到完备的边值问题。然而，对绝大多数非弹性材料，仅靠应变或温度，是无法完整描述材料状态的。例如具有松弛效应的均质材料，当固定应变和温度时，材料的应力状态将不断改变。因此，在除了可观测（控制）的状态变量之外（例如应变或温度），还可设置一组<strong>内变量</strong>
+<span class="math inline">\(\boldsymbol{\xi}\)</span>（internal
+variables）。在时刻 <span
+class="math inline">\(t\)</span>，依赖变量（例如应力 <span
+class="math inline">\(\boldsymbol{\sigma}\)</span>）是关于独立的可观测状态变量和内变量的函数，<span
+class="math inline">\(\boldsymbol{\sigma}=\boldsymbol{\sigma}(\boldsymbol{\varepsilon},\theta,\boldsymbol{\xi})\)</span>。此时，由
+Helmholtz 自由能给出的状态方程还需要额外补充关于内变量 <span
+class="math inline">\(\boldsymbol{\xi}\)</span>
+的演化方程。首先通过热力学一致性得到状态方程：</p>
+<p><span class="math display">\[
+\boldsymbol{\sigma}( \boldsymbol{\varepsilon},\theta,\boldsymbol{\xi} )
+= \frac{\partial w}{\partial \boldsymbol{\varepsilon}}.
+\]</span></p>
+<p>引入 Legendre 变换，<span class="math inline">\(w^{*} =
+\sup_{\boldsymbol{\varepsilon}}
+(\boldsymbol{\sigma}:\boldsymbol{\varepsilon} - w)\)</span>，得到</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}( \boldsymbol{\sigma},\theta,\boldsymbol{\xi} )
+= \frac{\partial w^{*}}{\partial \boldsymbol{\sigma}}.
+\]</span></p>
+<p>一方面，固定内变量 <span
+class="math inline">\(\boldsymbol{\xi}\)</span>，此时材料处于<strong>弹性状态</strong>，有</p>
+<p><span class="math display">\[
+\frac{\partial \boldsymbol{\varepsilon}}{\partial \theta} =
+\mathbb{L}^{-1}:\boldsymbol{\beta}
+\triangleq \boldsymbol{\alpha}, \quad
+\frac{\partial \boldsymbol{\varepsilon}}{\partial \boldsymbol{\sigma}} =
+\mathbb{L}^{-1} \triangleq \mathbb{M},
+\]</span></p>
+<p>因此应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}\)</span>
+可以分解成两部分：弹性应变 <span
+class="math inline">\(\boldsymbol{\varepsilon}^{\mathtt{e}}\)</span>
+和非弹性应变 <span
+class="math inline">\(\boldsymbol{\mu}\)</span>，对状态变量有不同的依赖关系：</p>
+<p><span class="math display">\[
+\boldsymbol{\varepsilon}(\boldsymbol{\sigma}, \theta, \boldsymbol{\xi})
+= \boldsymbol{\varepsilon}^{\mathtt{e}}(\boldsymbol{\sigma}, \theta)
++ \boldsymbol{\mu}(\boldsymbol{\xi}), \quad \implies \quad
+\frac{\partial \boldsymbol{\varepsilon}}{\partial \boldsymbol{\xi}}
+= \frac{\partial \boldsymbol{\mu}}{\partial \boldsymbol{\xi}}.
+\]</span></p>
+<p>另一方面，与 <span class="math inline">\(\boldsymbol{\xi}\)</span>
+关联的热力学力 <span class="math inline">\(\boldsymbol{A}\)</span>
+通过状态方程得到：</p>
+<p><span class="math display">\[
+\begin{aligned}
+  \boldsymbol{A}
+  &amp;= -\frac{\partial w}{\partial
+\boldsymbol{\xi}}(\boldsymbol{\varepsilon}, \theta, \boldsymbol{\xi})
+  = \frac{\partial w^{*}}{\partial
+\boldsymbol{\xi}}(\boldsymbol{\sigma}, \theta, \boldsymbol{\xi}), \\
+  &amp;\implies \frac{\partial \boldsymbol{\varepsilon}}{\partial
+\boldsymbol{\xi}}
+  = \frac{\partial^{2} w^{*}}{\partial \boldsymbol{\sigma}\partial
+\boldsymbol{\xi}}
+  = \frac{\partial \boldsymbol{A}}{\partial \boldsymbol{\sigma}}
+  = \frac{\partial \boldsymbol{\mu}}{\partial \boldsymbol{\xi}}.
+\end{aligned}
+\]</span></p>
+<p>接下来，进一步假设内变量 <span
+class="math inline">\(\boldsymbol{\xi}\)</span>
+的演化方程<strong>只和与之关联的热力学力 <span
+class="math inline">\(\boldsymbol{A}\)</span> 相关</strong>，（这在
+Kestin 和 Rice 1970 中称作“local dependence”）其它状态变量 <span
+class="math inline">\(\boldsymbol{\xi}\)</span> 和 <span
+class="math inline">\(\theta\)</span> 作为参数：</p>
+<p><span class="math display">\[
+\dot{\boldsymbol{\xi}} =
+\boldsymbol{f}(\boldsymbol{A};\theta,\boldsymbol{\xi})
+= \frac{\partial }{\partial \boldsymbol{A}} \int_{0}^{\boldsymbol{A}}
+\boldsymbol{f}(\boldsymbol{A};\theta,\boldsymbol{\xi}) \,\mathrm{d}
+\boldsymbol{A},
+\]</span></p>
+<p>注意到状态变量 <span class="math inline">\(\boldsymbol{A} =
+\boldsymbol{A}(\boldsymbol{\sigma},\theta,\boldsymbol{\xi})\)</span>，上式说明存在一个势函数</p>
+<p><span class="math display">\[
+\mathscr{D}^{*}(\boldsymbol{\sigma},\theta,\boldsymbol{\xi}) \triangleq
+\int_{0}^{\boldsymbol{A}(\boldsymbol{\sigma},\theta,\boldsymbol{\xi})}
+\boldsymbol{f}(\boldsymbol{A};\theta,\boldsymbol{\xi}) \,\mathrm{d}
+\boldsymbol{A},
+\]</span></p>
+<p>使得</p>
+<p><span class="math display">\[
+\frac{\partial \mathscr{D}^{*}}{\partial \boldsymbol{\sigma}}
+= \boldsymbol{f} \cdot \frac{\partial \boldsymbol{A}}{\partial
+\boldsymbol{\sigma}}
+= \dot{\boldsymbol{\xi}} \cdot \frac{\partial
+\boldsymbol{\varepsilon}}{\partial \boldsymbol{\xi}}
+= \dot{\boldsymbol{\mu}}.
+\]</span></p>
+<p>综上所述，在给出 Helmholtz 自由能 <span
+class="math inline">\(\psi(\boldsymbol{\varepsilon}^{\mathtt{e}},
+\theta, \boldsymbol{\xi})\)</span>（这里对应变作分解 <span
+class="math inline">\(\boldsymbol{\varepsilon} =
+\boldsymbol{\varepsilon}^{\mathtt{e}} +
+\boldsymbol{\mu}\)</span>）和耗散势 <span
+class="math inline">\(\mathscr{D}^{*}(\boldsymbol{\sigma}, \theta,
+\boldsymbol{\xi})\)</span> 之后，首先得到状态方程：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:state_law}
+  \begin{gathered}
+    \boldsymbol{\sigma}^{\mathtt{e}} = \rho \frac{\partial
+\psi}{\partial \boldsymbol{\varepsilon}^{\mathtt{e}}}, \quad
+    \boldsymbol{A} = -\rho \frac{\partial \psi}{\partial
+\boldsymbol{\xi}}, \\
+    \eta = -\frac{\partial \psi}{\partial \theta},
+  \end{gathered}
+\end{equation}
+\]</span></p>
+<p>以及补充的演化方程</p>
+<p><span class="math display">\[
+\dot{\boldsymbol{\xi}} \cdot \frac{\partial
+\boldsymbol{\varepsilon}}{\partial \boldsymbol{\xi}}
+= \frac{\partial \mathscr{D}^{*}}{\partial \boldsymbol{\sigma}},
+\]</span></p>
+<p>并且构造的 Helmholtz
+自由能和耗散势满足<strong>热力学一致性条件</strong>（thermodynamic
+admissibility）：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:ta}
+  \phi
+  = \underbrace{(\boldsymbol{\sigma} - \boldsymbol{\sigma}^{\mathtt{e}})
+: \dot{\boldsymbol{\varepsilon}}^{\mathtt{e}}}_{\phi_{\mathtt{v}}}
+  + \underbrace{\boldsymbol{\sigma} : \dot{\boldsymbol{\mu}} +
+\boldsymbol{A} \cdot \dot{\boldsymbol{\xi}}}_{\phi_{\mathtt{p}}}
+  + \underbrace{\theta \boldsymbol{\mathsf{q}} \cdot
+\nabla(1/\theta)}_{\phi_{\mathtt{q}}} \geq 0,
+\end{equation}
+\]</span></p>
+<p>式中，第一项耗散势 <span
+class="math inline">\(\phi_{\mathtt{v}}\)</span> 由粘性应力 <span
+class="math inline">\(\boldsymbol{\sigma} -
+\boldsymbol{\sigma}^{\mathtt{e}}\)</span> 贡献，第二项 <span
+class="math inline">\(\phi_{\mathtt{p}}\)</span>
+由非弹性变形贡献，这两项耗散能之和 <span
+class="math inline">\(\phi_{\mathtt{intr}} = \phi_{\mathtt{v}} +
+\phi_{\mathtt{p}}\)</span> 称为内禀耗散（intrinsic dissipation），第三项
+<span class="math inline">\(\phi_{\mathtt{q}}\)</span>
+称为热耗散（thermal dissipation）。热力学一致性条件要求 <span
+class="math inline">\(\phi_{\mathtt{intr}} + \phi_{\mathtt{q}} \geq
+0\)</span> 在任意物质点对任意热力学过程总是成立的，其充分条件是</p>
+<p><span class="math display">\[
+\phi_{\mathtt{intr}} \geq 0 \quad \text{and} \quad \phi_{\mathtt{q}}
+\geq 0,
+\]</span></p>
+<p>一个满足热耗散总是大于等于零的本构关系为 Fourier 热传导定律：</p>
+<p><span class="math display">\[
+\begin{equation}\label{eq:fourier_law}
+  \boldsymbol{\mathsf{q}} = -\boldsymbol{K} \cdot \nabla\theta,
+\end{equation}
+\]</span></p>
+<p>式中，二阶张量 <span class="math inline">\(\boldsymbol{K}\)</span>
+总是对称正定的。需要注意的是，即使这里将机械场与热传导的耗散势作区分，但根据一般的能量守恒
+<span
+class="math inline">\(\eqref{eq:first_law_ctn}\)</span>，热传导方程中耦合了机械场的能量贡献。</p>
+<div class="note success"><p><strong>对文档前言第四个问题的回答</strong></p>
+<p>热力学第一定律描述的是能量守恒，只用到内能。熵的引入限制热力学过程的方向，由
+Clausius–Duhem
+不等式可得到，对任何热力学过程，熵总是非减的。由内能给出的状态方程可消去
+Clausius–Duhem
+不等式出现的熵，进一步使用能量守恒定律，就可将内能的物质导数替换为功共轭的应力–应变对，此时
+Clausius–Duhem
+不等式中只包含热流–温度梯度、应变率–应力以及其它状态变量组成的广义热力学流–广义热力学力。Helmholtz
+自由能可给出所有的广义热力学流和力之间的本构关系。状态变量可分成广义热力学流和广义热力学力，而对广义热力学流，又可以进一步区分为可观测的状态变量和内变量，可观测状态变量是驱动量，而内变量需要额外补充演化方程，这可以通过耗散势给出（如果存在的话）。最终，在上述热力学框架下，确定材料的本构方程就等价于给出材料的热力学势和耗散势。构造的热力学势和耗散势如果总满足
+Clausius–Duhem 的约束条件，那么则称为热力学一致的。</p>
+</div>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%AE%9A%E5%BE%8B/" rel="tag"># 热力学定律</a>
+              <a href="/tags/Clausius-Duhem-%E4%B8%8D%E7%AD%89%E5%BC%8F/" rel="tag"># Clausius--Duhem 不等式</a>
+              <a href="/tags/%E5%86%85%E5%8F%98%E9%87%8F/" rel="tag"># 内变量</a>
+              <a href="/tags/Legendre-%E5%8F%98%E6%8D%A2/" rel="tag"># Legendre 变换</a>
+              <a href="/tags/%E7%83%AD%E5%8A%9B%E5%AD%A6%E5%8A%BF/" rel="tag"># 热力学势</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mech/mmech/index/" rel="prev" title="细观力学">
+                  <i class="fa fa-angle-left"></i> 细观力学
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mech/continuum/%E5%BC%B9%E6%80%A7%E5%8A%9B%E5%AD%A6%E7%9A%84%E5%8F%98%E5%88%86%E5%8E%9F%E7%90%86/" rel="next" title="弹性力学的变分原理">
+                  弹性力学的变分原理 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  
+  <div class="comments giscus-container">
+  </div>
+  
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>
