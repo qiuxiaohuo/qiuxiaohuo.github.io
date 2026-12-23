@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+% Standalone version of the thesis figure styles (440 TeX pt = 210 + 20 + 210).
+\documentclass[tikz,border=0pt]{standalone}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,fontset=fandol,zihao=false]{ctex}
+\setmainfont{TeXGyreTermesX-Regular.otf}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{figblack}{HTML}{1A1A1A}
+\definecolor{figblue}{HTML}{004488}
+\definecolor{figgray}{HTML}{888888}
+\definecolor{figfilllight}{HTML}{F2F4F7}
+\usetikzlibrary{patterns}
+\definecolor{figred}{HTML}{BB5566}
+\definecolor{figfillwarm}{HTML}{F7EFE2}
+\tikzset{
+  axis/.style={figblack,line width=.6pt,-{Stealth[length=4pt]}},
+  guide/.style={figgray,densely dashed,line width=.45pt},
+  hot/.style={draw=figblue,line width=1.5pt},
+  cold/.style={draw=figblack,line width=1.1pt},
+  fine/.style={font=\small\songti,inner sep=1pt},
+}
+\newcommand{\hotnode}[2]{\filldraw[draw=figblue,fill=figblue] (#1,#2) circle[radius=2.7pt];}
+\newcommand{\coldnode}[2]{\filldraw[draw=figblack,fill=white,line width=.95pt] (#1,#2) circle[radius=2.5pt];}
+% Plot above, element connectivity below. The gap is purely schematic.
+\newcommand{\panel}[1]{%
+  \draw[axis] (22,66)--(22,146) node[left=1pt,inner sep=1pt] {$\Delta T$};
+  \draw[axis] (22,72)--(199,72) node[right,inner sep=1pt] {$x$};
+  \foreach \y/\tick in {72/0,128/1}{
+    \draw (20,\y)--(22,\y) node[left=2pt,fine] {$\tick$};}
+  \draw[guide] (22,128)--(31,128);
+  \draw[guide] (107,136)--(107,49);
+  \draw[hot] (31,128)--(107,128);
+  \draw[hot] (31,34)--(69,34);
+  \draw[cold] (145,34)--(183,34);
+  \node[fine] at (64,51) {分块 $\alpha$};
+  \node[fine] at (153,51) {分块 $\beta$};
+  \ifnum#1=0
+    \path[fill=figfillwarm] (107,72)--(107,128)--(145,72)--cycle;
+    \path[pattern=north east lines,pattern color=figgray] (107,72)--(107,128)--(145,72)--cycle;
+    \draw[guide] (107,49)--(107,34);
+    \draw[figred,line width=1.45pt] (107,128)--(145,72);
+    \draw[cold] (145,72)--(183,72);
+    \draw[figblack,line width=.5pt] (121,100)--(139,113)--(149,113)
+      node[right,fine,text=figblack] {额外温升};
+    \draw[hot] (69,34)--(107,34);
+    \draw[cold] (107,34)--(145,34);
+    \hotnode{107}{34}
+    \node[fine] at (107,10) {共享节点 $A$，$\Delta T_A=1$};
+    \node at (105,161) {不复制边界节点};
+  \else
+    \draw[cold] (107,72)--(183,72);
+    \coldnode{107}{72}
+    \node[fine] at (69,101) {$\varepsilon^{\mathrm{th}}=\kappa$};
+    \node[fine] at (145,101) {$\varepsilon^{\mathrm{th}}=0$};
+    \draw[guide] (98,34)--(107,49)--(116,34);
+    \draw[hot] (69,34)--(98,34);
+    \draw[cold] (116,34)--(145,34);
+    \hotnode{98}{34}\coldnode{116}{34}
+    \node[fine,below=5pt] at (98,34) {$A$};
+    \node[fine,below=5pt] at (116,34) {$A'$};
+    \node[fine] at (107,7) {$x_A=x_{A'},\quad u_A=u_{A'}$};
+    \node at (105,161) {复制边界节点};
+  \fi
+  \foreach \x in {31,69}{\hotnode{\x}{34}}
+  \foreach \x in {145,183}{\coldnode{\x}{34}}
+  \foreach \x in {31,69,107}{\hotnode{\x}{128}}
+  \foreach \x in {145,183}{\coldnode{\x}{72}}
+}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line join=round,line cap=round,
+                    font=\normalsize\songti,text=figblack]
+\ifdefined\SinglePanel
+  \path[use as bounding box] (0,-2) rectangle (210,171);
+  \panel{\SinglePanel}
+\else
+  \path[use as bounding box] (0,-2) rectangle (440,171);
+  \panel{0}
+  \begin{scope}[xshift=230pt]\panel{1}\end{scope}
+\fi
+\end{tikzpicture}
+\end{document}

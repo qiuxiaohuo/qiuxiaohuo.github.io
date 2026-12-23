@@ -1,0 +1,74 @@
+% !TeX program = xelatex
+% Standalone version of the thesis figure styles (330 TeX pt).
+\documentclass[tikz,border=0pt]{standalone}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,fontset=fandol,zihao=false]{ctex}
+\setmainfont{TeXGyreTermesX-Regular.otf}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{figblack}{HTML}{1A1A1A}
+\definecolor{figblue}{HTML}{004488}
+\definecolor{figgray}{HTML}{888888}
+\definecolor{figfilllight}{HTML}{F2F4F7}
+\tikzset{
+  meshline/.style={draw=figgray,line width=.42pt},
+  outline/.style={draw=figblack,line width=.8pt},
+  hidden/.style={outline,dash pattern=on 4pt off 3pt},
+  pics/face/.style={code={\draw[markstyle] (0,5)--(-4.6,-3)--(4.6,-3)--cycle;}},
+  pics/edgepoint/.style={code={\draw[markstyle] (-3.5,-3.5) rectangle (3.5,3.5);}},
+  pics/vertex/.style={code={\draw[markstyle] (0,0) circle[radius=3.7pt];}},
+  markstyle/.style={draw=figblue,line width=1.15pt,fill=white},
+  master/.style={markstyle/.append style={fill=figblue}}
+}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+                    text=figblack,font=\normalsize\songti]
+\path[use as bounding box] (0,-37) rectangle (330,185);
+% Identical triangulations on the two translated faces.
+\foreach \s/\offset in {L/12,R/232}{
+  \begin{scope}[shift={(\offset,0)},x={(86pt,36pt)},y={(0pt,124pt)}]
+    \foreach \id/\u/\v in {
+      A/0/0,B/1/0,C/1/1,D/0/1,
+      a/.33/0,b/.69/0,c/1/.25,d/1/.54,e/1/.78,
+      f/.69/1,g/.33/1,h/0/.78,i/0/.54,j/0/.25,
+      k/.24/.18,l/.57/.24,m/.81/.39,n/.25/.45,
+      P/.51/.54,q/.19/.71,r/.44/.82,t/.76/.74}
+      \coordinate (\s\id) at (\u,\v);
+    \fill[figfilllight] (\s A)--(\s B)--(\s C)--(\s D)--cycle;
+    \foreach \from/\targets in {
+      k/{A,a,j,l,n},l/{a,b,c,m,P,n},m/{c,d,P,t},
+      n/{j,i,q,P},P/{q,r,t},q/{i,h,g,r},r/{g,f,t},t/{f,C,e,d},
+      b/{c},h/{g}}
+      \foreach \dest in \targets
+        \draw[meshline] (\s\from)--(\s\dest);
+  \end{scope}
+}
+% The three edges incident to the far lower left corner are hidden.
+\draw[outline] (LA)--(RA)--(RB)--(RC)--(LC)--(LD)--cycle;
+\draw[outline] (LD)--(RD)--(RC) (RA)--(RD);
+\draw[hidden] (LA)--(LB)--(LC) (LB)--(RB);
+\draw[figblue,line width=.95pt,dash pattern=on 5pt off 2.5pt,
+      preaction={draw=white,solid,line width=2.7pt},
+      -{Stealth[length=6pt]},shorten >=7pt]
+  (LP)--node[above=3pt]{周期平移} (RP);
+\foreach \s in {L,R}{
+  \foreach \p in {A,B,C,D} \pic at (\s\p) {vertex};
+  \foreach \p in {i,d} \pic at (\s\p) {edgepoint};
+  \pic at (\s P) {face};
+}
+% The corner group illustrates periodic equivalence; the solver pins all corners.
+\pic[master] at (LA) {vertex};
+\pic[master] at (Li) {edgepoint};
+\pic[master] at (LP) {face};
+\foreach \s/\name in {L/负面,R/正面}{
+  \draw[figgray,line width=.6pt] ($(\s D)!.5!(\s C)$) -- ++(0,26)
+    node[above=1pt,text=figblack]{\name};
+}
+\foreach \x/\kind/\name in {15/face/面内,76/edgepoint/棱边,137/vertex/角点}{
+  \pic[master] at (\x,-25) {\kind};
+  \pic at (\x+14,-25) {\kind};
+  \node[anchor=west,font=\small] at (\x+21,-25) {\name};
+}
+\draw[figgray,line width=.45pt] (190,-31)--(190,-19);
+\node[font=\small,anchor=west,inner sep=0pt] at (201,-25) {实心为主节点，空心为从节点};
+\end{tikzpicture}
+\end{document}

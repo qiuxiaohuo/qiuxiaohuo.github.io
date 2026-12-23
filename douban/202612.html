@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <meta name="google-site-verification" content="4IgN6N71kznUS9PIMp6itE5oUv0s3hzVzFzFOpC-4Ig">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.css" integrity="sha256-gkQVf8UKZgQ0HyuxL/VnacadJ+D2Kox2TCEBuNQg5+w=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"qiuxiaohuo.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.25.0","exturl":true,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":"giscus","storage":true,"lazyload":true,"nav":null,"activeClass":"giscus"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"manual"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="我歌颂肉体：因为它是岩石 在我们的不肯定中肯定的岛屿。 我歌颂那被压迫的，和被蹂躏的， 有些人的吝啬和有些人的浪费： 那和神一样高，和蛆一样低的肉体。 我们从来没有触到它， 我们畏惧它而且给它们封以一种律条， 但它原是自由的和那远山的花一样，丰富如同 蕴藏的煤一样，把平凡的轮廓露在外面， 它原是一颗种子而不是我们的奴隶。 性别是我们给它的僵死的诅咒， 我们幻化了它的实体而后伤害它， 我们感到了和外">
+<meta property="og:type" content="website">
+<meta property="og:title" content="读书和观影笔记 · 2026 年 12 月">
+<meta property="og:url" content="https://qiuxiaohuo.github.io/douban/202612.html">
+<meta property="og:site_name" content="邱小伙的博客">
+<meta property="og:description" content="我歌颂肉体：因为它是岩石 在我们的不肯定中肯定的岛屿。 我歌颂那被压迫的，和被蹂躏的， 有些人的吝啬和有些人的浪费： 那和神一样高，和蛆一样低的肉体。 我们从来没有触到它， 我们畏惧它而且给它们封以一种律条， 但它原是自由的和那远山的花一样，丰富如同 蕴藏的煤一样，把平凡的轮廓露在外面， 它原是一颗种子而不是我们的奴隶。 性别是我们给它的僵死的诅咒， 我们幻化了它的实体而后伤害它， 我们感到了和外">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-30T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T01:10:23.017Z">
+<meta property="article:author" content="Qiu Xiaohuo">
+<meta property="article:tag" content="力学">
+<meta property="article:tag" content="应用数学">
+<meta property="article:tag" content="计算固体力学">
+<meta property="article:tag" content="计算均质化">
+<meta property="article:tag" content="读书和观影笔记">
+<meta property="article:tag" content="降阶多尺度">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://qiuxiaohuo.github.io/douban/202612">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":"","permalink":"https://qiuxiaohuo.github.io/douban/202612.html","path":"douban/202612.html","title":"读书和观影笔记 · 2026 年 12 月"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>读书和观影笔记 · 2026 年 12 月 | 邱小伙的博客
+</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXPTL8SM4Z"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-BXPTL8SM4Z","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.31/fancybox/fancybox.umd.js" integrity="sha256-a+H7FYzJv6oU2hfsfDGM2Ohw/cR9v+hPfxHCLdmCrE8=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.3.1/pdfobject.min.js","integrity":"sha256-jI72I8ZLVflVOisZIOaLvRew3tyvzeu6aZXFm7P7dEo="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js" defer></script>
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://qiuxiaohuo.github.io/douban/202612.html"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">邱小伙的博客</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">21</span></a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">222</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">91</span></a></li><li class="menu-item menu-item-douban"><a href="/douban/" rel="section"><i class="fa fa-book fa-fw"></i>书影</a></li><li class="menu-item menu-item-log"><a href="/log/" rel="section"><i class="fa fa-calendar fa-fw"></i>日志</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-overview-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Qiu Xiaohuo"
+      src="https://tjupt.org/bitbucket/qiuxiaohuo.jpg">
+  <p class="site-author-name" itemprop="name">Qiu Xiaohuo</p>
+  <div class="site-description" itemprop="description">从父辈那里继承来的东西，必须重新获取，才能真正拥有</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">91</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">21</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">222</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;qiuxiaohuo"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="bWFpbHRvOnFpdXhpYW9odW9AZ21haWwuY29t" title="E-Mail → mailto:qiuxiaohuo@gmail.com"><i class="fa fa-envelope fa-fw"></i>E-Mail</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner page posts-expand">
+
+
+    
+    
+    
+    <div class="post-block" lang="zh-CN"><header class="post-header">
+
+<h1 class="post-title" itemprop="name headline">读书和观影笔记 · 2026 年 12 月
+</h1>
+
+<div class="post-meta-container">
+</div>
+
+</header>
+
+      
+      
+      
+      <div class="post-body">
+          <p>我歌颂肉体：因为它是岩石 在我们的不肯定中肯定的岛屿。</p>
+<p>我歌颂那被压迫的，和被蹂躏的， 有些人的吝啬和有些人的浪费：
+那和神一样高，和蛆一样低的肉体。</p>
+<p>我们从来没有触到它， 我们畏惧它而且给它们封以一种律条，
+但它原是自由的和那远山的花一样，丰富如同
+蕴藏的煤一样，把平凡的轮廓露在外面，
+它原是一颗种子而不是我们的奴隶。</p>
+<p>性别是我们给它的僵死的诅咒， 我们幻化了它的实体而后伤害它，
+我们感到了和外面的不可知的联系 和一片大陆，却又把它隔离</p>
+<p>那压制着它的是它的敌人：思想， （笛卡尔说：我想，所以我存在。）
+但什么是思想它不过是穿破的衣裳越穿越薄弱 越褪色越不能保护它所要保护的，
+自由而活泼的，是那肉体</p>
+<p>我歌颂肉体：因为它是大树的根。
+摇吧，缤纷的枝叶，这里是你稳固的根基。</p>
+<p>一切的事物使我困扰， 一切事物使我们相信而又不能相信，就要得到
+而又不能得到，开始抛弃而又抛弃不开， 但肉体是我们已经得到的，这里。
+这里是黑暗的憩息。</p>
+<p>是在这块岩石上，成立我们和世界的距离，
+是在这块岩石上，自然寄托了它一点东西，
+风雨和太阳，时间和空间，都由于它的大胆的 网罗而投在我们怀里。</p>
+<p>但是我们害怕它，歪曲它，幽禁它；
+因为我们还没有把它的生命认为我们的生命；
+还没有把它的发展纳入我们的历史，
+因为它的秘密远在我们所有的语言之外。</p>
+<p>我歌颂肉体：因为光明要从黑暗站出来，
+你沉默而丰富的刹那，美的真实，我的上帝。</p>
+<p>——《我歌颂肉体》，穆旦</p>
+<p>这个妖女索要自由、安宁、财富， 我们就一把又一把地献出，
+丧失的越多，她的歌声越婉转， 终至「丧失」变成了我们的幸福。</p>
+<p>——《妖女的歌》（节选），穆旦</p>
+<p>我爱在淡淡的太阳短命的日子， 临窗把喜爱的工作静静做完；
+才到下午四点，便又冷又昏黄， 我将用一杯酒灌溉我的心田；
+人生本来是一个严酷的冬天。</p>
+<p>我爱在枯草的山坡，死寂的原野， 独自凭吊已埋葬的火热一年，
+看着冰冻的小河还在冰下面流， 不知低语着什么，只是听不见。
+人生本来是一个严酷的冬天。</p>
+<p>我爱在冬晚围着温暖的炉火， 和两三昔日的好友会心闲谈，
+听着北风吹着门窗沙沙地响， 而我们回忆着快乐无忧的往年。
+人生本来是一个严酷的冬天。</p>
+<p>我爱在雪花飘飞的不眠之夜， 把已死去或尚存的亲人珍念，
+当茫茫白雪铺下遗忘的世界， 我愿意感情的热流溢于心间。
+人生本来是一个严酷的冬天。</p>
+<p>——《冬》，穆旦</p>
+<blockquote>
+<p>喜爱穆旦，因为在那个万念俱灰的时代，我仍能从他身上看到幻想的尊严。</p>
+</blockquote>
+<hr />
+<p>莱昂.博纳在表现圣徒德尼的殉道场面时，在断头的部位画了一簇光。这恰恰就是为我们所剩下的东西：当我们的认知功能外化了，从某种意义上讲，我们也就注定要变得聪明起来。「装得满满的」脑袋（知识）和「健全的」脑袋（软件）都一股脑儿甩出外面来了，掉进了电脑这个便携式脑袋之中。留给我们的是创造性和创造力。幸好，这一点恰是彰显了人类的特征。</p>
+<p>我倒是认为，我们今天处在相同的情形中：看到一个新的载体冒出，人人都觉得完蛋了；可是，鉴于数字化今后将承担过去由我们的大脑来完成的一系列功能，我们最好还是动动脑筋，想一想这个我们还要继续开发下去的新大脑。</p>
+<p>现在大家都忘了，但书籍出现时，那些博学之士就是这般惊恐万状的：这么多随手可取的本本，学生怎么可能学会在其中挑选呢？口述时代的记忆完全不同于印刷时代的记忆，随着数字时代的到来，我们的神经元肯定也发生了变化。我不说这是好还是坏，我只是说出现了一种「知识学的」或「认识论上的」变化：对资讯的获取改变了我们的知识，对知识的获取改变了我们的认识。</p>
+<p>一种新的精神能力降临了。前面的两次符号革命解放了思想：文字革命发生时，人们发明了几何学；印刷术革命发生时，人们发明了实验科学，因为这时人们的脑子空出来了，可以用来观察正在坠落的物体。发明印刷术的时代，物理学家是个什么样的人呢？是个学者，他必须把亚里士多德的物理学和斯多葛学派的物理学熟记在心。也因为这个缘故，他工作时，脑袋是完全被塞满了的。后来，突然有一天，亚里士多德的著作被印出了，斯多葛学派的著作也印成书了……而这位物理学家，他究竟做了什么？他只是看着苹果掉了下来。作为从前的那种旧式的物理学家，他本来成了个无用的人，可是，他却发明了数学物理。</p>
+<p>莱布尼茨当时就已开始担心，这种不断增长的规模会给我们造成混乱，把我们推入一种新的野蛮状态。还是听听他
+1680
+年讲过的一番话吧：「我担心，我们将长久陷于因过失而落到的这种混乱和贫乏的境地。我甚至害怕，我们无畏地耗尽好奇心之后，不仅没能够从我们的探索中获得身心愉悦所需的好处，反而对科学产生反感，人们甚至可能彻底绝望而跌回到野蛮时代。书籍泛滥成灾，还在不停增加，结果起了推波助澜的作用。因为，这种混乱到头来会变得几乎难以克制，作者多如牛毛，哪一天真的汗牛充栋了，就会使作者们全都陷入整个被人遗忘的危险，那种在研究工作中给人以激励的对荣誉的期待也会突然中断；从前人们以当上作者为荣，到那时，也许就会羞于自己的作者身份了。」</p>
+<ul>
+<li><p>从前，教师是书籍里的知识与学生的头脑之间的中介人，如果知识突然转到了学生这一边，教师就不再是任何东西的中介人了。</p></li>
+<li><p>那很好啊！我不是权威的拥护者。我甚至认为它正在消失。「权威」这个词，正如「作者」一词，来自一个拉丁语动词，augeo，auctum，意思是增长。我只向使我得到增长的权威鞠躬。</p></li>
+<li><p>普鲁斯特把阅读定义为「孤独深处的交流产生的奇迹」。随着「数字人类」的诞生，难道不会出现一种危险，丧失或毁掉一些宝贵的经验，比如从头到尾读一本书的经验？</p></li>
+<li><p>丧失……今天，所有人都怕<strong>失去</strong>点儿什么。让我给您讲讲我的朋友，史前史专家安德烈.勒鲁瓦-古尔汉是如何回答这类焦虑的。他蹲在地上，一边摇晃着双臂一边对我说：「我们曾经是四足动物，从某个时候，我们站了起来。哎呦，这下可麻烦了！两条下肢<strong>失去</strong>了部分支撑功能，这损失多可怕呀。是啊，可是我们发明了手！哎呦，手跟爪子可不是一回事！除非有一点，在人四肢行走时，嘴巴曾经行使抓取功能。一旦手收回了抓取功能，口就<strong>失去</strong>了这个作用。是啊！可是，手和口被解放之后，人又发明了工具和话语！」换句话说，在为一种功能的丧失唉声叹气之前，还是让我们先观察观察一种转变能给我们赢得什么吧。</p></li>
+</ul>
+<p>——《拇指一代》，米歇尔·塞尔</p>
+<blockquote>
+<p>不要怀着对落日的温情，继续对前 AI
+时代恋恋不舍了！不要在为我之前掌握的「独门秘技」而沾沾自喜了！在 AI
+时代，我所崇尚的专家知识，也许都将扁平化。AI
+的神力将知识间所有的壁垒都推平了。我必须思考：当 AI
+把我从之前繁琐的计算任务中解放出来之后，当 AI 可以消耗 10% token 和 5
+分钟的时间，就能完成我之前要学习一个月才能掌握的数学工具，才能做的事情，我现在能做什么？</p>
+</blockquote>
+<hr />
+<p><a href="/douban/">← 返回书影笔记目录</a></p>
+
+      </div>
+      
+      
+      
+    </div>
+
+    
+    
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Qiu Xiaohuo</span>
+  </div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & <span class="exturl" data-url="aHR0cHM6Ly90aGVtZS1uZXh0LmpzLm9yZw==">NexT.Gemini</span> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+  <span class="exturl github-corner" data-url="aHR0cHM6Ly9naXRodWIuY29tL3FpdXhpYW9odW8=" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></span>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="giscus" type="application/json">{"enable":true,"repo":"qiuxiaohuo/qiuxiaohuo.github.io","repo_id":"R_kgDOKWFQwA","category":"Announcements","category_id":"DIC_kwDOKWFQwM4C_yot","mapping":"pathname","strict":0,"reactions_enabled":1,"emit_metadata":0,"theme":"preferred_color_scheme","lang":"zh-CN","crossorigin":"anonymous","input_position":"bottom","loading":"lazy"}</script>
+
+<script>
+document.addEventListener('page:loaded', () => {
+  if (!CONFIG.page.comments) return;
+
+  NexT.utils.loadComments('.giscus-container')
+    .then(() => NexT.utils.getScript('https://giscus.app/client.js', {
+      attributes: {
+        async                   : true,
+        crossOrigin             : 'anonymous',
+        'data-repo'             : CONFIG.giscus.repo,
+        'data-repo-id'          : CONFIG.giscus.repo_id,
+        'data-category'         : CONFIG.giscus.category,
+        'data-category-id'      : CONFIG.giscus.category_id,
+        'data-mapping'          : CONFIG.giscus.mapping,
+        'data-strict'           : CONFIG.giscus.strict,
+        'data-reactions-enabled': CONFIG.giscus.reactions_enabled,
+        'data-emit-metadata'    : CONFIG.giscus.emit_metadata,
+        'data-theme'            : CONFIG.giscus.theme,
+        'data-lang'             : CONFIG.giscus.lang,
+        'data-input-position'   : CONFIG.giscus.input_position,
+        'data-loading'          : CONFIG.giscus.loading
+      },
+      parentNode: document.querySelector('.giscus-container')
+    }));
+});
+</script>
+
+</body>
+</html>
